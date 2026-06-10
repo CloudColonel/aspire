@@ -510,6 +510,18 @@ Handles are opaque references to .NET objects. They carry an ATS type ID for ide
 
 Type validation happens at runtime when the CLR invokes the method. Invalid type combinations produce `TYPE_MISMATCH` errors.
 
+#### Builder → resource handle conversion (one-way)
+
+A capability parameter typed as a **resource** (`IResource` or a concrete resource type) also accepts a **resource builder** handle: the dispatcher reads the builder's underlying resource and binds that (`PolyglotCapabilityInvocationException.TryConvertHandle`). The reverse is **not** true — a parameter typed as a resource *builder* (`IResourceBuilder<T>`) cannot be satisfied by a bare resource handle, because a resource has no canonical builder to recover. The conversion is one-directional by design.
+
+This matters for **deferred run-time callbacks**. Build-time guest calls (`builder.addX(...)`, `builder.withY(...)`) carry *builder* handles, but callbacks that run later — an args callback, a Dockerfile-builder callback — are invoked with the *resource* handle. Combined with the no-overloading rule (one capability per target type + method name; see [Collision Detection](#collision-detection)), this constrains how a capability that must be reachable from both phases is exported:
+
+- A capability exported on **`IResource`** is reachable from both phases: build-time builder handles convert down to the resource, and run-time resource handles match directly. This is the more permissive target.
+- A capability exported on **`IResourceBuilder<T>`** is reachable only at build time; a deferred callback handing it a resource handle fails with `TYPE_MISMATCH`.
+- Exporting the *same* method name on **both** `IResource` and `IResourceBuilder<T>` is invalid for this pattern. ATS cannot represent the overload, so only one projection survives and it shadows the other — do not rely on which one wins. When a capability must work from deferred callbacks, export it on `IResource` only and, if a builder-targeted convenience is desirable, keep it as a non-exported helper that delegates to the resource-targeted capability.
+
+The built-in [resource annotation](./polyglot-integrations.md#resource-annotations-cross-language-resource-state) capabilities (`withSerializedAnnotation` / `getSerializedAnnotation` / `hasSerializedAnnotation`) follow exactly this rule: they are exported on `IResource` so an integration can write annotation state during composition and read it back from a deferred run-time callback.
+
 ### DTOs
 
 Data transfer objects for passing structured data. Must be marked `[AspireDto]`:

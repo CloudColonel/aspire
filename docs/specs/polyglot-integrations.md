@@ -23,8 +23,9 @@ This document specifies how Aspire supports **integrations authored in any langu
 13. [Package Mechanics](#package-mechanics)
 14. [.NET Integrations Under The Same Model](#net-integrations-under-the-same-model)
 15. [Runtime Flow](#runtime-flow)
-16. [Current Limitations](#current-limitations)
-17. [Future Work](#future-work)
+16. [Resource Annotations](#resource-annotations-cross-language-resource-state)
+17. [Current Limitations](#current-limitations)
+18. [Future Work](#future-work)
 
 ---
 
@@ -476,6 +477,77 @@ Projection and runtime dispatch share the same capability ID throughout, and the
 
 ---
 
+## Resource Annotations (Cross-Language Resource State)
+
+> **Terminology.** This spec uses "annotation" in two unrelated senses.
+>
+> - **Export annotation** — `[AspireExport]` / `AspireExport(...)` / a language-native decorator that marks a capability for cross-language projection. This is the meaning everywhere else in this document.
+> - **Resource annotation** — named, serialized state attached to a resource in the AppHost application model. This is the subject of *this* section only.
+>
+> They are different mechanisms. This section always means the latter and qualifies it as "resource annotation".
+
+An integration frequently needs to stash a piece of its own state on a resource during composition and read it back later — from a different capability, from a deferred callback, or from a **different integration in a different language** that extends the same resource. Resource annotations are the language-neutral primitive for that.
+
+A resource annotation is:
+
+- **Named** — keyed by a stable string ID that namespaces the value.
+- **Single-valued** — one payload per ID, replace semantics. It is application-model state attached to a resource, not an append log, and not a persistent or distributed runtime store.
+- **Serialized by value** — the storage and transport are a JSON string (`AtsAnnotation(annotationId, json)`), never a live object. That is what makes it cross-language: a value written in one language is read in another as long as both sides share the ID and the payload schema.
+
+### Declaration
+
+A resource annotation is declared as a stable ID paired with a payload DTO type — `AnnotationDefinition<TData>` in C#, the structurally-identical `AnnotationDefinition<T>` in TypeScript. The declaration carries no live state; it only binds an ID to a payload shape so typed accessors can serialize and deserialize the value without exposing the JSON-string storage that backs it.
+
+### The primitive (exported) and typed sugar (per-language)
+
+Three capabilities are projected onto every resource and form the language-neutral wire contract:
+
+| Capability | Behavior |
+|---|---|
+| `withSerializedAnnotation(annotationId, json)` | Store or replace the payload. |
+| `getSerializedAnnotation(annotationId): string` | Read the payload; throws when absent. |
+| `hasSerializedAnnotation(annotationId): bool` | Presence check — lets one language read state that another may or may not have set. |
+
+On top of the string primitive, each language adds **typed sugar** that serializes a declared DTO:
+
+- **C#** — `WithAnnotation` / `GetAnnotation` / `TryGetAnnotation`, serializing with camelCase property names and string enum values.
+- **TypeScript** — `setAnnotation` / `getAnnotation` / `tryGetAnnotation` over a structural `SerializedAnnotationStore` (every generated resource wrapper satisfies it without nominal inheritance), using `JSON.stringify` / `JSON.parse`.
+
+Because both sides agree on camelCase JSON for JSON-compatible payload shapes, a DTO written from C# deserializes into the matching TypeScript interface and vice-versa. The cross-language guarantee is limited to JSON-compatible values: top-level `undefined` is rejected on the TypeScript side, and ordinary JSON semantics apply to nested values.
+
+### Must be exported on the resource, not the builder
+
+The exported capabilities target `IResource`, **not** `IResourceBuilder<T>`. Build-time guest calls carry resource-builder handles, but deferred run-time callbacks (an args callback, a Dockerfile-builder callback) are invoked with a bare resource handle. ATS has no overloading, and the dispatcher only converts a builder handle *down* to its resource (never a resource *up* to a builder), so a resource-targeted capability is the one shape reachable from both phases. Exporting the same method on both targets is invalid — one projection shadows the other. See [Handles](./polyglot-apphost.md#handles) for the full dispatch rule.
+
+### Example
+
+The Deno integration stores its computed app state during composition and reads it back from a deferred args callback to build the final `deno` command line:
+
+```typescript
+// One declaration shared by writers and readers.
+const denoAppStateAnnotation = defineAnnotation<DenoAppState>("spike.deno/state");
+
+// During composition — the store is a resource builder handle.
+await setAnnotation(store, denoAppStateAnnotation, state);
+
+// Later, inside a deferred run-time args callback — the store is a bare resource handle
+// (generated resource and resource-builder wrappers both satisfy SerializedAnnotationStore).
+const resource = await context.resource();
+const state = await getAnnotation(resource, denoAppStateAnnotation);
+
+const args = await context.args();
+await args.clear();
+for (const arg of getRunArgs(state)) {
+    await args.add(arg); // e.g. ["task", "serve"] or ["run", "--allow-net", "main.ts"]
+}
+```
+
+A C# integration could write the same `spike.deno/state` annotation with `WithAnnotation`, and the TypeScript callback above would read it unchanged — the value crosses the language boundary as camelCase JSON.
+
+This flow is validated end-to-end by `aspire run`: the Deno resource launches with run args computed from annotation state read back at run time. The deferred Dockerfile/publish callbacks read annotation state through the same primitive and are covered by the same resource-target handle requirement, but warrant dedicated lower-level regression coverage.
+
+---
+
 ## Current Limitations
 
 Authoring (unmarked libraries):
@@ -511,6 +583,7 @@ CLI ergonomics that still assume .NET (verified, not speculative):
 Runtime projection:
 
 - External integrations project capabilities but cannot yet contribute new handle or DTO type catalogs beyond what ATS already knows about.
+- The resource annotation primitive (`AtsAnnotation`, `AnnotationDefinition<T>`, the serialized `withSerializedAnnotation` / `getSerializedAnnotation` / `hasSerializedAnnotation` capabilities, and the typed `WithAnnotation` / `GetAnnotation` / `TryGetAnnotation` sugar) is internal spike surface today, not public product API.
 - End-to-end automated coverage for the external projection path still needs to be added beyond spike validation.
 
 ---
@@ -538,6 +611,7 @@ Runtime and dispatch:
 
 - Let integration hosts contribute handle and DTO type definitions alongside capabilities.
 - Add stronger validation for incoming metadata so bad projections fail fast with useful diagnostics.
+- Decide whether to promote the resource annotation primitive from internal spike surface to public product API, and add a lower-level regression test that asserts the annotation capabilities project as resource-target only (no builder-target duplicate that could shadow them) and are invokable from both build-time builder handles and run-time resource handles.
 - Dedicated AppHost server and end-to-end tests for multi-language, multi-host projection scenarios.
 - Revisit process grouping if/when a concrete cost shows up (e.g. many npm integrations in the same workspace). The seam will be a method on `ILanguageSupport`; the shape should be driven by real use cases, not speculation.
 
