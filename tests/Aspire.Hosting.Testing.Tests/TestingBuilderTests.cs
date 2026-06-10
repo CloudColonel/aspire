@@ -27,6 +27,7 @@ public class TestingBuilderTests(ITestOutputHelper output)
 {
     private static readonly TimeSpan s_appAliveCheckTimeout = TimeSpan.FromMinutes(1);
     private const string AspireUserSecretsIdConfigKey = "ASPIRE_USER_SECRETS_ID";
+    private const string IsolateUserSecretsConfigKey = "ASPIRE_ISOLATE_USER_SECRETS";
 
     [Fact]
     [ActiveIssue("https://github.com/dotnet/dnceng/issues/6232", typeof(PlatformDetection), nameof(PlatformDetection.IsRunningOnAzdoBuildMachine))]
@@ -146,7 +147,7 @@ public class TestingBuilderTests(ITestOutputHelper output)
         {
             await using var builder = await DistributedApplicationTestingBuilder.CreateAsync(
                 typeof(Projects.TestingAppHost1_AppHost),
-                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}"],
+                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}", $"{IsolateUserSecretsConfigKey}=true"],
                 (_, _) => { });
 
             isolatedUserSecretsFilePath = builder.UserSecretsManager.FilePath;
@@ -180,7 +181,7 @@ public class TestingBuilderTests(ITestOutputHelper output)
         try
         {
             using var builder = DistributedApplicationTestingBuilder.Create(
-                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}"],
+                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}", $"{IsolateUserSecretsConfigKey}=true"],
                 (_, _) => { },
                 typeof(Projects.TestingAppHost1_AppHost).Assembly);
 
@@ -203,6 +204,65 @@ public class TestingBuilderTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void ConfigureBuilderDefaultsToIsolatedUserSecretsWhenUserSecretsIdIsImplicit()
+    {
+        var applicationOptions = new DistributedApplicationOptions();
+        var hostBuilderOptions = new HostApplicationBuilderSettings();
+
+        DistributedApplicationFactory.ConfigureBuilder(
+            [],
+            applicationOptions,
+            hostBuilderOptions,
+            typeof(Projects.TestingAppHost1_AppHost).Assembly,
+            (_, _) => { });
+
+        var configuration = new ConfigurationManager();
+        configuration.AddCommandLine(applicationOptions.Args ?? []);
+        configuration.AddConfiguration(hostBuilderOptions.Configuration!);
+
+        Assert.Equal("true", configuration[IsolateUserSecretsConfigKey]);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void CreatePreservesExplicitUserSecretsStoreByDefault(bool directArgs)
+    {
+        var sourceUserSecretsId = Guid.NewGuid().ToString();
+        var sourceManager = CreateUserSecretsManager(sourceUserSecretsId);
+        DeleteUserSecretsFile(sourceManager.FilePath);
+        string[] args = directArgs ? [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}"] : [];
+        Action<DistributedApplicationOptions, HostApplicationBuilderSettings> configureBuilder = directArgs
+            ? (_, _) => { }
+            : (_, settings) =>
+            {
+                settings.Configuration ??= new();
+                settings.Configuration.AddInMemoryCollection(
+                    new Dictionary<string, string?>
+                    {
+                        [AspireUserSecretsIdConfigKey] = sourceUserSecretsId
+                    });
+            };
+
+        try
+        {
+            using var builder = DistributedApplicationTestingBuilder.Create(
+                args,
+                configureBuilder,
+                typeof(Projects.TestingAppHost1_AppHost).Assembly);
+
+            Assert.Equal(sourceUserSecretsId, builder.Configuration[AspireUserSecretsIdConfigKey]);
+            Assert.Equal(sourceManager.FilePath, builder.UserSecretsManager.FilePath);
+            Assert.True(builder.UserSecretsManager.TrySetSecret("ExplicitStoreProbe", "persisted"));
+            Assert.Equal("persisted", GetUserSecrets(sourceManager.FilePath)["ExplicitStoreProbe"]);
+        }
+        finally
+        {
+            DeleteUserSecretsFile(sourceManager.FilePath);
+        }
+    }
+
+    [Fact]
     public async Task CreateAsyncCommandLineConfigurationOverridesCopiedIsolatedUserSecretsStore()
     {
         var sourceUserSecretsId = Guid.NewGuid().ToString();
@@ -215,7 +275,7 @@ public class TestingBuilderTests(ITestOutputHelper output)
         {
             await using var builder = await DistributedApplicationTestingBuilder.CreateAsync(
                 typeof(Projects.TestingAppHost1_AppHost),
-                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}", $"{probeKey}=command-line"],
+                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}", $"{IsolateUserSecretsConfigKey}=true", $"{probeKey}=command-line"],
                 (_, _) => { });
 
             isolatedUserSecretsFilePath = builder.UserSecretsManager.FilePath;
@@ -243,11 +303,11 @@ public class TestingBuilderTests(ITestOutputHelper output)
         try
         {
             using var firstBuilder = DistributedApplicationTestingBuilder.Create(
-                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}"],
+                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}", $"{IsolateUserSecretsConfigKey}=true"],
                 (_, _) => { },
                 typeof(Projects.TestingAppHost1_AppHost).Assembly);
             using var secondBuilder = DistributedApplicationTestingBuilder.Create(
-                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}"],
+                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}", $"{IsolateUserSecretsConfigKey}=true"],
                 (_, _) => { },
                 typeof(Projects.TestingAppHost1_AppHost).Assembly);
 
@@ -289,7 +349,7 @@ public class TestingBuilderTests(ITestOutputHelper output)
         try
         {
             using var builder = DistributedApplicationTestingBuilder.Create(
-                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}"],
+                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}", $"{IsolateUserSecretsConfigKey}=true"],
                 (_, _) => { },
                 typeof(Projects.TestingAppHost1_AppHost).Assembly);
 
@@ -337,7 +397,7 @@ public class TestingBuilderTests(ITestOutputHelper output)
             string? persistedValue = null;
 
             using (var builder = DistributedApplicationTestingBuilder.Create(
-                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}"],
+                [$"{AspireUserSecretsIdConfigKey}={sourceUserSecretsId}", $"{IsolateUserSecretsConfigKey}=true"],
                 (_, _) => { },
                 appHostAssembly))
             {

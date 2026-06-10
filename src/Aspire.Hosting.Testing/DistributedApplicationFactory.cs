@@ -201,7 +201,6 @@ public class DistributedApplicationFactory(Type entryPoint, string[] args) : IDi
         SetDefault("DcpPublisher:ContainerRuntimeInitializationTimeout", "00:00:30");
         SetDefault("DcpPublisher:RandomizePorts", "true");
         SetDefault("DcpPublisher:WaitForResourceCleanup", "true");
-        SetDefault(KnownConfigNames.IsolateUserSecrets, "true");
 
         // Make sure we have a dashboard URL and OTLP endpoint URL.
         SetDefault(KnownConfigNames.AspNetCoreUrls, "http://localhost:8080");
@@ -318,8 +317,23 @@ public class DistributedApplicationFactory(Type entryPoint, string[] args) : IDi
             }
         }
 
+        // Preserve the explicit ASPIRE_USER_SECRETS_ID contract: callers that provide a
+        // store are asking the AppHost to persist state there across runs. Otherwise,
+        // isolate the AppHost assembly's default user-secrets store so testing builders
+        // don't mutate developer secrets or race each other when generating parameters.
+        if (!HasConfiguredValue(KnownConfigNames.AspireUserSecretsId) &&
+            !HasConfiguredValue(KnownConfigNames.IsolateUserSecrets))
+        {
+            additionalConfig[KnownConfigNames.IsolateUserSecrets] = "true";
+        }
+
         hostBuilderOptions.Configuration ??= new();
         hostBuilderOptions.Configuration.AddInMemoryCollection(additionalConfig);
+
+        bool HasConfiguredValue(string key) =>
+            existingConfig[key] is not null ||
+            additionalConfig.ContainsKey(key) ||
+            Environment.GetEnvironmentVariable(key) is not null;
 
         void SetDefault(string key, string? value)
         {
