@@ -12,10 +12,16 @@ import {
     defineIntegration,
     type AspireTypeRef,
 } from '../.modules/base.js';
+import {
+    defineAnnotation,
+    getAnnotation,
+    setAnnotation,
+    type SerializedAnnotationStore,
+} from './annotations.js';
 
 const defaultDenoImage = 'denoland/deno:alpine-2.5.6';
 const defaultPermissions = ['--allow-net', '--allow-env'];
-const denoStateMetadataName = 'spike.deno/state';
+const denoAppStateAnnotation = defineAnnotation<DenoAppState>('spike.deno/state');
 
 const builderType: AspireTypeRef = {
     typeId: 'Aspire.Hosting/Aspire.Hosting.IDistributedApplicationBuilder',
@@ -123,16 +129,6 @@ interface DenoAppState
     runtimeImage: string;
     buildImage: string;
     dockerfileBaseImageConfigured: boolean;
-}
-
-interface IntegrationMetadataReader
-{
-    getIntegrationMetadata(name: string): Promise<string>;
-}
-
-interface IntegrationMetadataWriter extends IntegrationMetadataReader
-{
-    withIntegrationMetadata(name: string, value: string): PromiseLike<unknown>;
 }
 
 interface DenoDockerfileState extends DenoAppState
@@ -475,10 +471,9 @@ function getRunArgs(state: DenoAppState): string[]
     return ['run', ...state.permissions, state.scriptPath, ...state.args];
 }
 
-async function readState(resource: IntegrationMetadataReader): Promise<DenoAppState>
+async function readState(store: SerializedAnnotationStore): Promise<DenoAppState>
 {
-    const serialized = await resource.getIntegrationMetadata(denoStateMetadataName);
-    const state = JSON.parse(serialized) as DenoAppState;
+    const state = await getAnnotation(store, denoAppStateAnnotation);
 
     state.args ??= [];
     state.argsConfigured ??= state.args.length > 0;
@@ -493,17 +488,17 @@ async function readState(resource: IntegrationMetadataReader): Promise<DenoAppSt
     return state;
 }
 
-async function readDockerfileState(resource: IntegrationMetadataReader): Promise<DenoDockerfileState>
+async function readDockerfileState(store: SerializedAnnotationStore): Promise<DenoDockerfileState>
 {
-    const state = await readState(resource) as DenoDockerfileState;
+    const state = await readState(store) as DenoDockerfileState;
     state.cache ??= true;
 
     return state;
 }
 
-async function writeState(resource: IntegrationMetadataWriter, state: DenoAppState): Promise<void>
+async function writeState(store: SerializedAnnotationStore, state: DenoAppState): Promise<void>
 {
-    await resource.withIntegrationMetadata(denoStateMetadataName, JSON.stringify(state));
+    await setAnnotation(store, denoAppStateAnnotation, state);
 }
 
 function validateExistingDockerfileOptions(

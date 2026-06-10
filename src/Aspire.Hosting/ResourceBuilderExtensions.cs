@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Aspire.Dashboard.Model;
 using Aspire.Hosting.ApplicationModel;
@@ -35,6 +36,18 @@ public static class ResourceBuilderExtensions
     private const string ConnectionStringEnvironmentName = "ConnectionStrings__";
     private const string PersistenceExperimentalDiagnosticId = "ASPIREPERSISTENCE001";
     private static readonly MethodInfo s_dispatchCustomWithReferenceMethod = typeof(ResourceBuilderExtensions).GetMethod(nameof(DispatchCustomWithReference), BindingFlags.NonPublic | BindingFlags.Static)!;
+
+    // Mirrors the ATS marshaller's JSON options (camelCase, enums-as-strings, cycle-safe) so that a
+    // typed annotation written from C# produces the exact JSON shape that the generated TypeScript
+    // DTO interfaces expect, and vice versa. Aspire.Hosting cannot reference the marshaller (it lives
+    // in the higher-level Aspire.Hosting.RemoteHost), so the options are duplicated here intentionally.
+    private static readonly JsonSerializerOptions s_annotationJsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Converters = { new JsonStringEnumConverter() },
+        ReferenceHandler = ReferenceHandler.IgnoreCycles
+    };
 
     /// <summary>
     /// Configures a resource to use a session lifetime.
@@ -693,62 +706,170 @@ public static class ResourceBuilderExtensions
     }
 
     /// <summary>
-    /// Stores serialized integration metadata on a resource.
+    /// Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
     /// </summary>
     /// <typeparam name="T">The resource type.</typeparam>
     /// <param name="builder">The resource builder.</param>
-    /// <param name="name">The integration-scoped metadata name.</param>
-    /// <param name="value">The serialized metadata value.</param>
+    /// <param name="annotationId">The stable annotation identifier.</param>
+    /// <param name="json">The serialized JSON payload.</param>
     /// <returns>The resource builder.</returns>
     /// <ats-returns>The resource builder.</ats-returns>
     [AspireExport]
-    internal static IResourceBuilder<T> WithIntegrationMetadata<T>(this IResourceBuilder<T> builder, string name, string value)
+    internal static IResourceBuilder<T> WithSerializedAnnotation<T>(this IResourceBuilder<T> builder, string annotationId, string json)
         where T : IResource
     {
         ArgumentNullException.ThrowIfNull(builder);
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        ArgumentNullException.ThrowIfNull(value);
+        ArgumentException.ThrowIfNullOrWhiteSpace(annotationId);
+        ArgumentNullException.ThrowIfNull(json);
 
-        RemoveIntegrationMetadata(builder.Resource, name);
-        builder.Resource.Annotations.Add(new IntegrationMetadataAnnotation(name, value));
+        RemoveSerializedAnnotation(builder.Resource, annotationId);
+        builder.Resource.Annotations.Add(new AtsAnnotation(annotationId, json));
 
         return builder;
     }
 
     /// <summary>
-    /// Gets serialized integration metadata from a resource builder.
+    /// Gets a serialized ATS annotation payload from a resource builder.
     /// </summary>
     /// <typeparam name="T">The resource type.</typeparam>
     /// <param name="builder">The resource builder.</param>
-    /// <param name="name">The integration-scoped metadata name.</param>
-    /// <returns>The serialized metadata value.</returns>
-    [AspireExport("getBuilderIntegrationMetadata", MethodName = "getIntegrationMetadata")]
-    internal static string GetIntegrationMetadata<T>(this IResourceBuilder<T> builder, string name)
+    /// <param name="annotationId">The stable annotation identifier.</param>
+    /// <returns>The serialized JSON payload.</returns>
+    [AspireExport("getBuilderSerializedAnnotation", MethodName = "getSerializedAnnotation")]
+    internal static string GetSerializedAnnotation<T>(this IResourceBuilder<T> builder, string annotationId)
         where T : IResource
     {
         ArgumentNullException.ThrowIfNull(builder);
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
 
-        return GetIntegrationMetadata(builder.Resource, name);
+        return GetSerializedAnnotation(builder.Resource, annotationId);
     }
 
     /// <summary>
-    /// Gets serialized integration metadata from a resource.
+    /// Gets a serialized ATS annotation payload from a resource.
     /// </summary>
     /// <param name="resource">The resource.</param>
-    /// <param name="name">The integration-scoped metadata name.</param>
-    /// <returns>The serialized metadata value.</returns>
-    [AspireExport("getResourceIntegrationMetadata", MethodName = "getIntegrationMetadata")]
-    internal static string GetIntegrationMetadata(this IResource resource, string name)
+    /// <param name="annotationId">The stable annotation identifier.</param>
+    /// <returns>The serialized JSON payload.</returns>
+    [AspireExport("getResourceSerializedAnnotation", MethodName = "getSerializedAnnotation")]
+    internal static string GetSerializedAnnotation(this IResource resource, string annotationId)
     {
         ArgumentNullException.ThrowIfNull(resource);
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentException.ThrowIfNullOrWhiteSpace(annotationId);
 
-        return resource.Annotations
-            .OfType<IntegrationMetadataAnnotation>()
-            .LastOrDefault(annotation => string.Equals(annotation.Name, name, StringComparison.Ordinal))
-            ?.Value
-            ?? throw new InvalidOperationException($"Resource '{resource.Name}' does not contain integration metadata named '{name}'.");
+        return TryGetSerializedAnnotation(resource, annotationId)
+            ?? throw new InvalidOperationException($"Resource '{resource.Name}' does not contain an annotation with ID '{annotationId}'.");
+    }
+
+    /// <summary>
+    /// Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+    /// </summary>
+    /// <typeparam name="T">The resource type.</typeparam>
+    /// <param name="builder">The resource builder.</param>
+    /// <param name="annotationId">The stable annotation identifier.</param>
+    /// <returns><see langword="true"/> if the annotation exists; otherwise, <see langword="false"/>.</returns>
+    [AspireExport("hasBuilderSerializedAnnotation", MethodName = "hasSerializedAnnotation")]
+    internal static bool HasSerializedAnnotation<T>(this IResourceBuilder<T> builder, string annotationId)
+        where T : IResource
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        return HasSerializedAnnotation(builder.Resource, annotationId);
+    }
+
+    /// <summary>
+    /// Determines whether a resource has a serialized ATS annotation with the specified ID.
+    /// </summary>
+    /// <param name="resource">The resource.</param>
+    /// <param name="annotationId">The stable annotation identifier.</param>
+    /// <returns><see langword="true"/> if the annotation exists; otherwise, <see langword="false"/>.</returns>
+    [AspireExport("hasResourceSerializedAnnotation", MethodName = "hasSerializedAnnotation")]
+    internal static bool HasSerializedAnnotation(this IResource resource, string annotationId)
+    {
+        ArgumentNullException.ThrowIfNull(resource);
+        ArgumentException.ThrowIfNullOrWhiteSpace(annotationId);
+
+        return TryGetSerializedAnnotation(resource, annotationId) is not null;
+    }
+
+    /// <summary>
+    /// Stores a typed ATS annotation on a resource, serializing the payload declared by <paramref name="definition"/>.
+    /// </summary>
+    /// <typeparam name="T">The resource type.</typeparam>
+    /// <typeparam name="TData">The annotation payload type.</typeparam>
+    /// <param name="builder">The resource builder.</param>
+    /// <param name="definition">The annotation declaration.</param>
+    /// <param name="data">The annotation payload.</param>
+    /// <returns>The resource builder.</returns>
+    internal static IResourceBuilder<T> WithAnnotation<T, TData>(this IResourceBuilder<T> builder, AnnotationDefinition<TData> definition, TData data)
+        where T : IResource
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+        ArgumentNullException.ThrowIfNull(definition);
+        ArgumentNullException.ThrowIfNull(data);
+
+        var json = JsonSerializer.Serialize(data, s_annotationJsonOptions);
+
+        return builder.WithSerializedAnnotation(definition.Id, json);
+    }
+
+    /// <summary>
+    /// Gets a typed ATS annotation from a resource builder, deserializing the payload declared by <paramref name="definition"/>.
+    /// </summary>
+    /// <typeparam name="T">The resource type.</typeparam>
+    /// <typeparam name="TData">The annotation payload type.</typeparam>
+    /// <param name="builder">The resource builder.</param>
+    /// <param name="definition">The annotation declaration.</param>
+    /// <returns>The deserialized annotation payload.</returns>
+    internal static TData GetAnnotation<T, TData>(this IResourceBuilder<T> builder, AnnotationDefinition<TData> definition)
+        where T : IResource
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        return GetAnnotation(builder.Resource, definition);
+    }
+
+    /// <summary>
+    /// Gets a typed ATS annotation from a resource, deserializing the payload declared by <paramref name="definition"/>.
+    /// </summary>
+    /// <typeparam name="TData">The annotation payload type.</typeparam>
+    /// <param name="resource">The resource.</param>
+    /// <param name="definition">The annotation declaration.</param>
+    /// <returns>The deserialized annotation payload.</returns>
+    internal static TData GetAnnotation<TData>(this IResource resource, AnnotationDefinition<TData> definition)
+    {
+        ArgumentNullException.ThrowIfNull(resource);
+        ArgumentNullException.ThrowIfNull(definition);
+
+        var json = resource.GetSerializedAnnotation(definition.Id);
+
+        return JsonSerializer.Deserialize<TData>(json, s_annotationJsonOptions)
+            ?? throw new InvalidOperationException($"Annotation '{definition.Id}' on resource '{resource.Name}' deserialized to null.");
+    }
+
+    /// <summary>
+    /// Attempts to get a typed ATS annotation from a resource, deserializing the payload declared by <paramref name="definition"/>.
+    /// </summary>
+    /// <typeparam name="TData">The annotation payload type.</typeparam>
+    /// <param name="resource">The resource.</param>
+    /// <param name="definition">The annotation declaration.</param>
+    /// <param name="data">When this method returns <see langword="true"/>, the deserialized annotation payload.</param>
+    /// <returns><see langword="true"/> if the annotation exists; otherwise, <see langword="false"/>.</returns>
+    internal static bool TryGetAnnotation<TData>(this IResource resource, AnnotationDefinition<TData> definition, [NotNullWhen(true)] out TData? data)
+    {
+        ArgumentNullException.ThrowIfNull(resource);
+        ArgumentNullException.ThrowIfNull(definition);
+
+        var json = TryGetSerializedAnnotation(resource, definition.Id);
+        if (json is null)
+        {
+            data = default;
+            return false;
+        }
+
+        data = JsonSerializer.Deserialize<TData>(json, s_annotationJsonOptions)
+            ?? throw new InvalidOperationException($"Annotation '{definition.Id}' on resource '{resource.Name}' deserialized to null.");
+
+        return true;
     }
 
     /// <summary>
@@ -772,11 +893,19 @@ public static class ResourceBuilderExtensions
         });
     }
 
-    private static void RemoveIntegrationMetadata(IResource resource, string name)
+    private static string? TryGetSerializedAnnotation(IResource resource, string annotationId)
+    {
+        return resource.Annotations
+            .OfType<AtsAnnotation>()
+            .LastOrDefault(annotation => string.Equals(annotation.AnnotationId, annotationId, StringComparison.Ordinal))
+            ?.Json;
+    }
+
+    private static void RemoveSerializedAnnotation(IResource resource, string annotationId)
     {
         var existingAnnotations = resource.Annotations
-            .OfType<IntegrationMetadataAnnotation>()
-            .Where(annotation => string.Equals(annotation.Name, name, StringComparison.Ordinal))
+            .OfType<AtsAnnotation>()
+            .Where(annotation => string.Equals(annotation.AnnotationId, annotationId, StringComparison.Ordinal))
             .ToArray();
 
         foreach (var annotation in existingAnnotations)
