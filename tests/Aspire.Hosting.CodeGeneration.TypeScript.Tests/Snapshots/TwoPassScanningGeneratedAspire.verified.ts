@@ -11981,17 +11981,17 @@ export interface ContainerRegistryResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ContainerRegistryResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -12279,17 +12279,17 @@ export interface ContainerRegistryResourcePromise extends PromiseLike<ContainerR
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ContainerRegistryResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -12680,48 +12680,46 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
         return new ContainerRegistryResourcePromiseImpl(this._withParentProcessLifetimeInternal(parentProcessId), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<ContainerRegistryResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<ContainerRegistryResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new ContainerRegistryResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ContainerRegistryResourcePromise {
-        return new ContainerRegistryResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -13764,8 +13762,8 @@ class ContainerRegistryResourcePromiseImpl implements ContainerRegistryResourceP
         return new ContainerRegistryResourcePromiseImpl(this._promise.then(obj => obj.withParentProcessLifetime(parentProcessId)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): ContainerRegistryResourcePromise {
-        return new ContainerRegistryResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -14256,17 +14254,17 @@ export interface ContainerResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ContainerResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -15029,17 +15027,17 @@ export interface ContainerResourcePromise extends PromiseLike<ContainerResource>
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ContainerResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -16274,48 +16272,46 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
         return new ContainerResourcePromiseImpl(this._withArgsInternal(args), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<ContainerResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<ContainerResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new ContainerResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ContainerResourcePromise {
-        return new ContainerResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -18306,8 +18302,8 @@ class ContainerResourcePromiseImpl implements ContainerResourcePromise {
         return new ContainerResourcePromiseImpl(this._promise.then(obj => obj.withArgs(args)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): ContainerResourcePromise {
-        return new ContainerResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -18759,17 +18755,17 @@ export interface CSharpAppResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): CSharpAppResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -19360,17 +19356,17 @@ export interface CSharpAppResourcePromise extends PromiseLike<CSharpAppResource>
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): CSharpAppResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -20187,48 +20183,46 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
         return new CSharpAppResourcePromiseImpl(this._withArgsInternal(args), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<CSharpAppResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<CSharpAppResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new CSharpAppResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): CSharpAppResourcePromise {
-        return new CSharpAppResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -22159,8 +22153,8 @@ class CSharpAppResourcePromiseImpl implements CSharpAppResourcePromise {
         return new CSharpAppResourcePromiseImpl(this._promise.then(obj => obj.withArgs(args)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): CSharpAppResourcePromise {
-        return new CSharpAppResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -22650,17 +22644,17 @@ export interface DotnetToolResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): DotnetToolResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -23281,17 +23275,17 @@ export interface DotnetToolResourcePromise extends PromiseLike<DotnetToolResourc
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): DotnetToolResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -24214,48 +24208,46 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
         return new DotnetToolResourcePromiseImpl(this._withArgsInternal(args), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<DotnetToolResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<DotnetToolResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new DotnetToolResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): DotnetToolResourcePromise {
-        return new DotnetToolResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -26196,8 +26188,8 @@ class DotnetToolResourcePromiseImpl implements DotnetToolResourcePromise {
         return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.withArgs(args)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): DotnetToolResourcePromise {
-        return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -26657,17 +26649,17 @@ export interface ExecutableResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ExecutableResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -27255,17 +27247,17 @@ export interface ExecutableResourcePromise extends PromiseLike<ExecutableResourc
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ExecutableResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -28084,48 +28076,46 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
         return new ExecutableResourcePromiseImpl(this._withArgsInternal(args), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<ExecutableResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<ExecutableResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new ExecutableResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ExecutableResourcePromise {
-        return new ExecutableResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -30042,8 +30032,8 @@ class ExecutableResourcePromiseImpl implements ExecutableResourcePromise {
         return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.withArgs(args)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): ExecutableResourcePromise {
-        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -30451,17 +30441,17 @@ export interface ExternalServiceResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ExternalServiceResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -30754,17 +30744,17 @@ export interface ExternalServiceResourcePromise extends PromiseLike<ExternalServ
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ExternalServiceResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -31179,48 +31169,46 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
         return new ExternalServiceResourcePromiseImpl(this._withParentProcessLifetimeInternal(parentProcessId), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<ExternalServiceResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<ExternalServiceResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new ExternalServiceResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ExternalServiceResourcePromise {
-        return new ExternalServiceResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -32267,8 +32255,8 @@ class ExternalServiceResourcePromiseImpl implements ExternalServiceResourcePromi
         return new ExternalServiceResourcePromiseImpl(this._promise.then(obj => obj.withParentProcessLifetime(parentProcessId)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): ExternalServiceResourcePromise {
-        return new ExternalServiceResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -32553,17 +32541,17 @@ export interface ParameterResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ParameterResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -32864,17 +32852,17 @@ export interface ParameterResourcePromise extends PromiseLike<ParameterResource>
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ParameterResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -33307,48 +33295,46 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
         return new ParameterResourcePromiseImpl(this._withParentProcessLifetimeInternal(parentProcessId), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<ParameterResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<ParameterResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new ParameterResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ParameterResourcePromise {
-        return new ParameterResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -34399,8 +34385,8 @@ class ParameterResourcePromiseImpl implements ParameterResourcePromise {
         return new ParameterResourcePromiseImpl(this._promise.then(obj => obj.withParentProcessLifetime(parentProcessId)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): ParameterResourcePromise {
-        return new ParameterResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -34721,17 +34707,17 @@ export interface ProjectResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ProjectResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -35322,17 +35308,17 @@ export interface ProjectResourcePromise extends PromiseLike<ProjectResource> {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ProjectResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -36150,48 +36136,46 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
         return new ProjectResourcePromiseImpl(this._withArgsInternal(args), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<ProjectResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<ProjectResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new ProjectResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): ProjectResourcePromise {
-        return new ProjectResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -38122,8 +38106,8 @@ class ProjectResourcePromiseImpl implements ProjectResourcePromise {
         return new ProjectResourcePromiseImpl(this._promise.then(obj => obj.withArgs(args)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): ProjectResourcePromise {
-        return new ProjectResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -38749,17 +38733,17 @@ export interface TestDatabaseResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestDatabaseResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -39522,17 +39506,17 @@ export interface TestDatabaseResourcePromise extends PromiseLike<TestDatabaseRes
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestDatabaseResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -40766,48 +40750,46 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
         return new TestDatabaseResourcePromiseImpl(this._withArgsInternal(args), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<TestDatabaseResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<TestDatabaseResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new TestDatabaseResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestDatabaseResourcePromise {
-        return new TestDatabaseResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -42798,8 +42780,8 @@ class TestDatabaseResourcePromiseImpl implements TestDatabaseResourcePromise {
         return new TestDatabaseResourcePromiseImpl(this._promise.then(obj => obj.withArgs(args)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): TestDatabaseResourcePromise {
-        return new TestDatabaseResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -43428,17 +43410,17 @@ export interface TestRedisResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestRedisResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -44265,17 +44247,17 @@ export interface TestRedisResourcePromise extends PromiseLike<TestRedisResource>
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestRedisResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -45586,48 +45568,46 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
         return new TestRedisResourcePromiseImpl(this._withArgsInternal(args), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<TestRedisResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<TestRedisResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new TestRedisResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestRedisResourcePromise {
-        return new TestRedisResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -47849,8 +47829,8 @@ class TestRedisResourcePromiseImpl implements TestRedisResourcePromise {
         return new TestRedisResourcePromiseImpl(this._promise.then(obj => obj.withArgs(args)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): TestRedisResourcePromise {
-        return new TestRedisResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -48528,17 +48508,17 @@ export interface TestVaultResource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestVaultResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -49303,17 +49283,17 @@ export interface TestVaultResourcePromise extends PromiseLike<TestVaultResource>
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestVaultResourcePromise;
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -50549,48 +50529,46 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
         return new TestVaultResourcePromiseImpl(this._withArgsInternal(args), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<TestVaultResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<TestVaultResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new TestVaultResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
-    withSerializedAnnotation(annotationId: string, json: string): TestVaultResourcePromise {
-        return new TestVaultResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }
@@ -52596,8 +52574,8 @@ class TestVaultResourcePromiseImpl implements TestVaultResourcePromise {
         return new TestVaultResourcePromiseImpl(this._promise.then(obj => obj.withArgs(args)), this._client);
     }
 
-    withSerializedAnnotation(annotationId: string, json: string): TestVaultResourcePromise {
-        return new TestVaultResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
+    withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
+        return new ResourcePromiseImpl(this._promise.then(obj => obj.withSerializedAnnotation(annotationId, json)), this._client);
     }
 
     getSerializedAnnotation(annotationId: string): Promise<string> {
@@ -53324,17 +53302,17 @@ export interface Resource {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
     withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -53622,17 +53600,17 @@ export interface ResourcePromise extends PromiseLike<Resource> {
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
     withSerializedAnnotation(annotationId: string, json: string): ResourcePromise;
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     getSerializedAnnotation(annotationId: string): Promise<string>;
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
@@ -54024,48 +54002,46 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
         return new ResourcePromiseImpl(this._withParentProcessLifetimeInternal(parentProcessId), this._client);
     }
 
-    /** @internal */
-    private async _withSerializedAnnotationInternal(annotationId: string, json: string): Promise<Resource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId, json };
-        const result = await this._client.invokeCapability<IResourceHandle>(
-            'Aspire.Hosting/withSerializedAnnotation',
-            rpcArgs
-        );
-        return new ResourceImpl(result, this._client);
-    }
-
     /**
      * Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
      * @param annotationId The stable annotation identifier.
      * @param json The serialized JSON payload.
-     * @returns The resource builder.
+     * @returns The resource.
      */
     withSerializedAnnotation(annotationId: string, json: string): ResourcePromise {
-        return new ResourcePromiseImpl(this._withSerializedAnnotationInternal(annotationId, json), this._client);
+        const promise = (async () => {
+            const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId, json };
+            const handle = await this._client.invokeCapability<IResourceHandle>(
+                'Aspire.Hosting/withSerializedAnnotation',
+                rpcArgs
+            );
+            return new ResourceImpl(handle, this._client);
+        })();
+        return new ResourcePromiseImpl(promise, this._client);
     }
 
     /**
-     * Gets a serialized ATS annotation payload from a resource builder.
+     * Gets a serialized ATS annotation payload from a resource.
      * @param annotationId The stable annotation identifier.
      * @returns The serialized JSON payload.
      */
     async getSerializedAnnotation(annotationId: string): Promise<string> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<string>(
-            'Aspire.Hosting/getBuilderSerializedAnnotation',
+            'Aspire.Hosting/getSerializedAnnotation',
             rpcArgs
         );
     }
 
     /**
-     * Determines whether a resource builder has a serialized ATS annotation with the specified ID.
+     * Determines whether a resource has a serialized ATS annotation with the specified ID.
      * @param annotationId The stable annotation identifier.
      * @returns `true` if the annotation exists; otherwise, `false`.
      */
     async hasSerializedAnnotation(annotationId: string): Promise<boolean> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, annotationId };
+        const rpcArgs: Record<string, unknown> = { resource: this._handle, annotationId };
         return await this._client.invokeCapability<boolean>(
-            'Aspire.Hosting/hasBuilderSerializedAnnotation',
+            'Aspire.Hosting/hasSerializedAnnotation',
             rpcArgs
         );
     }

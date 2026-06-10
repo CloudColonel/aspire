@@ -705,27 +705,55 @@ public static class ResourceBuilderExtensions
         return builder.WithArgs(context => context.Args.AddRange(args));
     }
 
+    // The exported annotation capabilities below intentionally target IResource (not IResourceBuilder<T>).
+    // ATS has no method overloading, so the scanner can only project one capability per (target type,
+    // method name) pair. The capability dispatcher can bridge an incoming resource builder handle down to
+    // its underlying resource (see PolyglotCapabilityInvocationException.TryConvertHandle), but it cannot
+    // bridge a bare resource handle up to a builder. Deferred run-time callbacks (for example, an args or
+    // Dockerfile-builder callback) are handed a resource handle, not a builder, so a builder-targeted
+    // capability would fail those calls with a TYPE_MISMATCH. Targeting IResource makes the single exported
+    // capability usable from both build-time builder handles and run-time resource handles.
+    //
+    // The builder-targeted overloads are kept as non-exported C# conveniences for ergonomic authoring and
+    // chaining; only the IResource overloads carry [AspireExport].
+
     /// <summary>
-    /// Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
+    /// Stores a serialized ATS annotation payload on a resource builder, replacing any existing annotation with the same ID.
     /// </summary>
     /// <typeparam name="T">The resource type.</typeparam>
     /// <param name="builder">The resource builder.</param>
     /// <param name="annotationId">The stable annotation identifier.</param>
     /// <param name="json">The serialized JSON payload.</param>
     /// <returns>The resource builder.</returns>
-    /// <ats-returns>The resource builder.</ats-returns>
-    [AspireExport]
     internal static IResourceBuilder<T> WithSerializedAnnotation<T>(this IResourceBuilder<T> builder, string annotationId, string json)
         where T : IResource
     {
         ArgumentNullException.ThrowIfNull(builder);
+
+        builder.Resource.WithSerializedAnnotation(annotationId, json);
+
+        return builder;
+    }
+
+    /// <summary>
+    /// Stores a serialized ATS annotation payload on a resource, replacing any existing annotation with the same ID.
+    /// </summary>
+    /// <param name="resource">The resource.</param>
+    /// <param name="annotationId">The stable annotation identifier.</param>
+    /// <param name="json">The serialized JSON payload.</param>
+    /// <returns>The resource.</returns>
+    /// <ats-returns>The resource.</ats-returns>
+    [AspireExport]
+    internal static IResource WithSerializedAnnotation(this IResource resource, string annotationId, string json)
+    {
+        ArgumentNullException.ThrowIfNull(resource);
         ArgumentException.ThrowIfNullOrWhiteSpace(annotationId);
         ArgumentNullException.ThrowIfNull(json);
 
-        RemoveSerializedAnnotation(builder.Resource, annotationId);
-        builder.Resource.Annotations.Add(new AtsAnnotation(annotationId, json));
+        RemoveSerializedAnnotation(resource, annotationId);
+        resource.Annotations.Add(new AtsAnnotation(annotationId, json));
 
-        return builder;
+        return resource;
     }
 
     /// <summary>
@@ -735,7 +763,6 @@ public static class ResourceBuilderExtensions
     /// <param name="builder">The resource builder.</param>
     /// <param name="annotationId">The stable annotation identifier.</param>
     /// <returns>The serialized JSON payload.</returns>
-    [AspireExport("getBuilderSerializedAnnotation", MethodName = "getSerializedAnnotation")]
     internal static string GetSerializedAnnotation<T>(this IResourceBuilder<T> builder, string annotationId)
         where T : IResource
     {
@@ -750,7 +777,7 @@ public static class ResourceBuilderExtensions
     /// <param name="resource">The resource.</param>
     /// <param name="annotationId">The stable annotation identifier.</param>
     /// <returns>The serialized JSON payload.</returns>
-    [AspireExport("getResourceSerializedAnnotation", MethodName = "getSerializedAnnotation")]
+    [AspireExport]
     internal static string GetSerializedAnnotation(this IResource resource, string annotationId)
     {
         ArgumentNullException.ThrowIfNull(resource);
@@ -767,7 +794,6 @@ public static class ResourceBuilderExtensions
     /// <param name="builder">The resource builder.</param>
     /// <param name="annotationId">The stable annotation identifier.</param>
     /// <returns><see langword="true"/> if the annotation exists; otherwise, <see langword="false"/>.</returns>
-    [AspireExport("hasBuilderSerializedAnnotation", MethodName = "hasSerializedAnnotation")]
     internal static bool HasSerializedAnnotation<T>(this IResourceBuilder<T> builder, string annotationId)
         where T : IResource
     {
@@ -782,7 +808,7 @@ public static class ResourceBuilderExtensions
     /// <param name="resource">The resource.</param>
     /// <param name="annotationId">The stable annotation identifier.</param>
     /// <returns><see langword="true"/> if the annotation exists; otherwise, <see langword="false"/>.</returns>
-    [AspireExport("hasResourceSerializedAnnotation", MethodName = "hasSerializedAnnotation")]
+    [AspireExport]
     internal static bool HasSerializedAnnotation(this IResource resource, string annotationId)
     {
         ArgumentNullException.ThrowIfNull(resource);
