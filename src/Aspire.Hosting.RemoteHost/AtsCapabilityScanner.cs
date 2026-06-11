@@ -1884,7 +1884,7 @@ public static class AtsCapabilityScanner
                 }
 
                 // Get return type
-                var returnTypeRef = CreateTypeRef(method.ReturnType, enumCollector: null, assemblyExportedTypeCache);
+                var returnTypeRef = CreateReturnTypeRef(method, assemblyExportedTypeCache);
 
                 var obsoleteData = AttributeDataReader.GetObsoleteData(method);
 
@@ -2058,7 +2058,7 @@ public static class AtsCapabilityScanner
         }
 
         // Get return type
-        var returnTypeRef = CreateTypeRef(method.ReturnType, enumCollector: null, assemblyExportedTypeCache);
+        var returnTypeRef = CreateReturnTypeRef(method, assemblyExportedTypeCache);
         var returnTypeId = MapToAtsTypeId(method.ReturnType, assemblyExportedTypeCache);
 
         // Only set ReturnsBuilder if the return type is actually a resource builder type
@@ -2134,13 +2134,19 @@ public static class AtsCapabilityScanner
             (callbackParameters, callbackReturnType) = ExtractCallbackSignature(paramType, assemblyExportedTypeCache);
         }
 
-        // Check if nullable (Nullable<T>)
-        var isNullable = Nullable.GetUnderlyingType(paramType) != null;
+        var parameterNullability = new NullabilityInfoContext().Create(param);
+        var (nullableDeclaredType, nullabilityState) = GetEffectiveNullability(paramType, parameterNullability);
+        var isNullable = nullabilityState == NullabilityState.Nullable ||
+            Nullable.GetUnderlyingType(nullableDeclaredType) is not null;
 
         // For callbacks, create a callback type ref
         var finalTypeRef = isCallback
             ? new AtsTypeRef { TypeId = "callback", Category = AtsTypeCategory.Callback }
             : typeRef;
+        if (finalTypeRef is not null)
+        {
+            finalTypeRef = WithNullability(finalTypeRef, nullableDeclaredType, nullabilityState);
+        }
 
         return new AtsParameterInfo
         {
@@ -2154,6 +2160,37 @@ public static class AtsCapabilityScanner
             Documentation = documentation,
             DefaultValue = param.HasDefaultValue ? param.DefaultValue : null
         };
+    }
+
+    private static AtsTypeRef? CreateReturnTypeRef(MethodInfo method, AssemblyExportedTypeCache assemblyExportedTypeCache)
+    {
+        var returnTypeRef = CreateTypeRef(method.ReturnType, enumCollector: null, assemblyExportedTypeCache);
+        if (returnTypeRef is null)
+        {
+            return null;
+        }
+
+        var returnNullability = new NullabilityInfoContext().Create(method.ReturnParameter);
+        var (nullableDeclaredType, nullabilityState) = GetEffectiveNullability(method.ReturnType, returnNullability);
+        return WithNullability(returnTypeRef, nullableDeclaredType, nullabilityState);
+    }
+
+    private static (Type DeclaredType, NullabilityState State) GetEffectiveNullability(Type declaredType, NullabilityInfo nullabilityInfo)
+    {
+        if (declaredType.IsGenericType)
+        {
+            var genericTypeDefinition = declaredType.GetGenericTypeDefinition();
+            if (genericTypeDefinition == typeof(Task<>) || genericTypeDefinition == typeof(ValueTask<>))
+            {
+                var genericArguments = declaredType.GetGenericArguments();
+                if (genericArguments.Length == 1 && nullabilityInfo.GenericTypeArguments.Length == 1)
+                {
+                    return (genericArguments[0], nullabilityInfo.GenericTypeArguments[0].ReadState);
+                }
+            }
+        }
+
+        return (declaredType, nullabilityInfo.ReadState);
     }
 
     /// <summary>

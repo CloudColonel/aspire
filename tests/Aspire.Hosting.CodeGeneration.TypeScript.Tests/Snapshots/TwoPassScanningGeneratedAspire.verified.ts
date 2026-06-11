@@ -1396,29 +1396,34 @@ export interface AddCSharpAppOptions {
 
 export interface AddDockerfileBuilderOptions {
     /** The stage representing the image to be published in a multi-stage Dockerfile. */
-    stage?: string;
+    stage?: string | null;
 }
 
 export interface AddDockerfileFactoryOptions {
     /** The stage representing the image to be published in a multi-stage Dockerfile. */
-    stage?: string;
+    stage?: string | null;
 }
 
 export interface AddDockerfileOptions {
     /** Path to the Dockerfile relative to the `contextPath`. Defaults to "Dockerfile" if not specified. */
-    dockerfilePath?: string;
+    dockerfilePath?: string | null;
     /** The stage representing the image to be published in a multi-stage Dockerfile. */
-    stage?: string;
+    stage?: string | null;
+}
+
+export interface AddExecutableOptions {
+    /** The arguments to the executable. */
+    args?: string[];
 }
 
 export interface AddForEndpointOptions {
     /** The optional display text to show for the URL. */
-    displayText?: string;
+    displayText?: string | null;
 }
 
 export interface AddOptions {
     /** The optional display text to show for the URL. */
-    displayText?: string;
+    displayText?: string | null;
 }
 
 export interface AddParameterFromConfigurationOptions {
@@ -1427,7 +1432,7 @@ export interface AddParameterFromConfigurationOptions {
 }
 
 export interface AddParameterOptions {
-    value?: string;
+    value?: string | null;
     publishValueAsDefault?: boolean;
     secret?: boolean;
 }
@@ -1449,25 +1454,27 @@ export interface AddStepOptions {
 }
 
 export interface AddTestChildDatabaseOptions {
-    databaseName?: string;
+    databaseName?: string | null;
 }
 
 export interface AddTestRedisOptions {
-    port?: number;
+    port?: number | null;
 }
 
 export interface AppendFormattedOptions {
+    /** The formatted string to be appended to the interpolated string. */
+    value?: string | null;
     /** The format to be applied to the value. e.g., "uri" */
-    format?: string;
+    format?: string | null;
 }
 
 export interface AppendValueProviderOptions {
     /** Optional format specifier. */
-    format?: string;
+    format?: string | null;
 }
 
 export interface ArgOptions {
-    defaultValue?: string;
+    defaultValue?: string | null;
 }
 
 export interface BuildOptions {
@@ -1493,32 +1500,32 @@ export interface CompleteTaskMarkdownOptions {
 }
 
 export interface CompleteTaskOptions {
-    completionMessage?: string;
+    completionMessage?: string | null;
     completionState?: string;
     cancellationToken?: AbortSignal | CancellationToken;
 }
 
 export interface CopyFromOptions {
-    chown?: string;
+    chown?: string | null;
 }
 
 export interface CopyOptions {
-    chown?: string;
+    chown?: string | null;
 }
 
 export interface CreateCertificateFileOptions {
     /** The inline PEM-encoded contents of the certificate. Mutually exclusive with `sourcePath`. */
-    contents?: string;
+    contents?: string | null;
     /** An absolute path to a PEM file on the host to copy. Mutually exclusive with `contents`. */
-    sourcePath?: string;
+    sourcePath?: string | null;
     /** The owner UID, or `null` to inherit. */
-    owner?: number;
+    owner?: number | null;
     /** The group GID, or `null` to inherit. */
-    group?: number;
+    group?: number | null;
     /** The Unix file mode as an integer (for example `0o644`), or `null` to inherit. */
-    mode?: number;
+    mode?: number | null;
     /** Whether to ignore errors creating this file. */
-    continueOnError?: boolean;
+    continueOnError?: boolean | null;
 }
 
 export interface CreateChoiceInputOptions {
@@ -1530,26 +1537,26 @@ export interface CreateChoiceInputOptions {
 
 export interface CreateDirectoryOptions {
     /** The owner UID, or `null` to inherit. */
-    owner?: number;
+    owner?: number | null;
     /** The group GID, or `null` to inherit. */
-    group?: number;
+    group?: number | null;
     /** The Unix file mode as an integer (for example `0o755`), or `null` to inherit. */
-    mode?: number;
+    mode?: number | null;
 }
 
 export interface CreateFileOptions {
     /** The inline UTF-8 contents of the file. Mutually exclusive with `sourcePath`. */
-    contents?: string;
+    contents?: string | null;
     /** An absolute path to a file on the host to copy. Mutually exclusive with `contents`. */
-    sourcePath?: string;
+    sourcePath?: string | null;
     /** The owner UID, or `null` to inherit. */
-    owner?: number;
+    owner?: number | null;
     /** The group GID, or `null` to inherit. */
-    group?: number;
+    group?: number | null;
     /** The Unix file mode as an integer (for example `0o644`), or `null` to inherit. */
-    mode?: number;
+    mode?: number | null;
     /** Whether to ignore errors creating this file. */
-    continueOnError?: boolean;
+    continueOnError?: boolean | null;
 }
 
 export interface CreateMarkdownTaskOptions {
@@ -1568,7 +1575,7 @@ export interface ExecuteCommandAsyncOptions {
 }
 
 export interface FromOptions {
-    stageName?: string;
+    stageName?: string | null;
 }
 
 export interface GetStatusAsyncOptions {
@@ -1580,14 +1587,26 @@ export interface GetValueAsyncOptions {
     cancellationToken?: AbortSignal | CancellationToken;
 }
 
+export interface PromptInputOptions {
+    message?: string | null;
+    options?: InteractionInputsDialogOptions;
+    cancellationToken?: AbortSignal | CancellationToken;
+}
+
+export interface PromptInputsOptions {
+    message?: string | null;
+    options?: InteractionInputsDialogOptions;
+    cancellationToken?: AbortSignal | CancellationToken;
+}
+
 export interface PublishAsDockerFileOptions {
     /** Optional action to configure the container resource */
     configure?: (obj: ContainerResource) => Promise<void>;
 }
 
 export interface PublishResourceUpdateOptions {
-    state?: string;
-    stateStyle?: string;
+    state?: string | null;
+    stateStyle?: string | null;
 }
 
 export interface RunOptions {
@@ -1598,6 +1617,18 @@ export interface RunOptions {
 export interface SaveStateJsonOptions {
     /** The cancellation token. */
     cancellationToken?: AbortSignal | CancellationToken;
+}
+
+export interface SetValueAsyncOptions {
+    /** The value to use for this parameter. */
+    value?: string | null;
+    /** The cancellation token to observe while applying the value. */
+    cancellationToken?: AbortSignal | CancellationToken;
+}
+
+export interface SetValueOptions {
+    /** The value to assign. */
+    value?: string | null;
 }
 
 export interface UpdateTaskMarkdownOptions {
@@ -1614,7 +1645,7 @@ export interface WaitForCompletionOptions {
 }
 
 export interface WaitForOptions {
-    waitBehavior?: WaitBehavior;
+    waitBehavior?: WaitBehavior | null;
 }
 
 export interface WaitForReadyAsyncOptions {
@@ -1622,11 +1653,11 @@ export interface WaitForReadyAsyncOptions {
 }
 
 export interface WaitForResourceStateOptions {
-    targetState?: string;
+    targetState?: string | null;
 }
 
 export interface WaitForStartOptions {
-    waitBehavior?: WaitBehavior;
+    waitBehavior?: WaitBehavior | null;
 }
 
 export interface WithBindMountOptions {
@@ -1641,7 +1672,7 @@ export interface WithCommandOptions {
 
 export interface WithContainerCertificatePathsOptions {
     /** The destination path in the container where custom certificates will be copied. */
-    customCertificatesDestination?: string;
+    customCertificatesDestination?: string | null;
     /** Default certificate bundle paths in the container that will be replaced. */
     defaultCertificateBundlePaths?: string[];
     /** Default certificate directory paths in the container that may be appended. */
@@ -1649,7 +1680,7 @@ export interface WithContainerCertificatePathsOptions {
 }
 
 export interface WithDataVolumeOptions {
-    name?: string;
+    name?: string | null;
     isReadOnly?: boolean;
 }
 
@@ -1660,26 +1691,26 @@ export interface WithDescriptionOptions {
 
 export interface WithDockerfileBaseImageOptions {
     /** The base image to use for the build stage. If null, uses the default build image. */
-    buildImage?: string;
+    buildImage?: string | null;
     /** The base image to use for the runtime stage. If null, uses the default runtime image. */
-    runtimeImage?: string;
+    runtimeImage?: string | null;
 }
 
 export interface WithDockerfileBuilderOptions {
     /** The stage representing the image to be published in a multi-stage Dockerfile. */
-    stage?: string;
+    stage?: string | null;
 }
 
 export interface WithDockerfileFactoryOptions {
     /** The stage representing the image to be published in a multi-stage Dockerfile. */
-    stage?: string;
+    stage?: string | null;
 }
 
 export interface WithDockerfileOptions {
     /** Path to the Dockerfile relative to the `contextPath`. Defaults to "Dockerfile" if not specified. */
-    dockerfilePath?: string;
+    dockerfilePath?: string | null;
     /** The stage representing the image to be published in a multi-stage Dockerfile. */
-    stage?: string;
+    stage?: string | null;
 }
 
 export interface WithEndpointCallbackOptions {
@@ -1688,65 +1719,65 @@ export interface WithEndpointCallbackOptions {
 
 export interface WithEndpointOptions {
     /** An optional port. This is the port that will be given to other resource to communicate with this resource. */
-    port?: number;
+    port?: number | null;
     /** This is the port the resource is listening on. If the endpoint is used for the container, it is the container port. */
-    targetPort?: number;
+    targetPort?: number | null;
     /** An optional scheme e.g. (http/https). Defaults to the `protocol` argument if it is defined or "tcp" otherwise. */
-    scheme?: string;
+    scheme?: string | null;
     /** An optional name of the endpoint. Defaults to the scheme name if not specified. */
-    name?: string;
+    name?: string | null;
     /** An optional name of the environment variable that will be used to inject the `targetPort`. If the target port is null one will be dynamically generated and assigned to the environment variable. */
-    env?: string;
+    env?: string | null;
     /** Specifies if the endpoint will be proxied by DCP. Defaults to `null`. */
-    isProxied?: boolean;
+    isProxied?: boolean | null;
     /** Indicates that this endpoint should be exposed externally at publish time. */
-    isExternal?: boolean;
+    isExternal?: boolean | null;
     /** Network protocol: TCP or UDP are supported today, others possibly in future. */
-    protocol?: ProtocolType;
+    protocol?: ProtocolType | null;
 }
 
 export interface WithHiddenOnCompletionOptions {
     /** The completion exit code to treat as successful. Defaults to `0`. */
-    exitCode?: number;
+    exitCode?: number | null;
     /** Completion exit codes to treat as successful. If no values are provided, `0` is used. */
     exitCodes?: number[];
 }
 
 export interface WithHttpEndpointCallbackOptions {
-    name?: string;
+    name?: string | null;
     createIfNotExists?: boolean;
 }
 
 export interface WithHttpEndpointOptions {
     /** An optional port. This is the port that will be given to other resource to communicate with this resource. */
-    port?: number;
+    port?: number | null;
     /** This is the port the resource is listening on. If the endpoint is used for the container, it is the container port. */
-    targetPort?: number;
+    targetPort?: number | null;
     /** An optional name of the endpoint. Defaults to "http" if not specified. */
-    name?: string;
+    name?: string | null;
     /** An optional name of the environment variable to inject. */
-    env?: string;
+    env?: string | null;
     /** Specifies if the endpoint will be proxied by DCP. Defaults to `null`. */
-    isProxied?: boolean;
+    isProxied?: boolean | null;
 }
 
 export interface WithHttpHealthCheckOptions {
     /** The relative path to test. */
-    path?: string;
+    path?: string | null;
     /** The result code to interpret as healthy. */
-    statusCode?: number;
+    statusCode?: number | null;
     /** The name of the endpoint to derive the base address from. */
-    endpointName?: string;
+    endpointName?: string | null;
 }
 
 export interface WithHttpProbeOptions {
-    path?: string;
-    initialDelaySeconds?: number;
-    periodSeconds?: number;
-    timeoutSeconds?: number;
-    failureThreshold?: number;
-    successThreshold?: number;
-    endpointName?: string;
+    path?: string | null;
+    initialDelaySeconds?: number | null;
+    periodSeconds?: number | null;
+    timeoutSeconds?: number | null;
+    failureThreshold?: number | null;
+    successThreshold?: number | null;
+    endpointName?: string | null;
 }
 
 export interface WithHttpsDeveloperCertificateOptions {
@@ -1755,21 +1786,21 @@ export interface WithHttpsDeveloperCertificateOptions {
 }
 
 export interface WithHttpsEndpointCallbackOptions {
-    name?: string;
+    name?: string | null;
     createIfNotExists?: boolean;
 }
 
 export interface WithHttpsEndpointOptions {
     /** An optional host port. */
-    port?: number;
+    port?: number | null;
     /** This is the port the resource is listening on. If the endpoint is used for the container, it is the container port. */
-    targetPort?: number;
+    targetPort?: number | null;
     /** An optional name of the endpoint. Defaults to "https" if not specified. */
-    name?: string;
+    name?: string | null;
     /** An optional name of the environment variable to inject. */
-    env?: string;
+    env?: string | null;
     /** Specifies if the endpoint will be proxied by DCP. Defaults to `null`. */
-    isProxied?: boolean;
+    isProxied?: boolean | null;
 }
 
 export interface WithIconNameOptions {
@@ -1779,24 +1810,29 @@ export interface WithIconNameOptions {
 
 export interface WithImageOptions {
     /** Tag value. */
-    tag?: string;
+    tag?: string | null;
+}
+
+export interface WithImageRegistryOptions {
+    /** Registry value. */
+    registry?: string | null;
 }
 
 export interface WithMcpServerOptions {
     /** An optional path to append to the endpoint URL when forming the MCP server address. Defaults to `"/mcp"`. */
-    path?: string;
+    path?: string | null;
     /** An optional name of the endpoint that hosts the MCP server. If not specified, defaults to the first HTTPS or HTTP endpoint. */
-    endpointName?: string;
+    endpointName?: string | null;
 }
 
 export interface WithMergeLoggingOptions {
     enableConsole?: boolean;
-    maxFiles?: number;
+    maxFiles?: number | null;
 }
 
 export interface WithMergeLoggingPathOptions {
     enableConsole?: boolean;
-    maxFiles?: number;
+    maxFiles?: number | null;
 }
 
 export interface WithOptionalCallbackOptions {
@@ -1804,12 +1840,12 @@ export interface WithOptionalCallbackOptions {
 }
 
 export interface WithOptionalStringOptions {
-    value?: string;
+    value?: string | null;
     enabled?: boolean;
 }
 
 export interface WithOtlpExporterOptions {
-    protocol?: OtlpProtocol;
+    protocol?: OtlpProtocol | null;
 }
 
 export interface WithPersistenceOptions {
@@ -1824,32 +1860,42 @@ export interface WithPipelineStepFactoryOptions {
     /** Optional tags that categorize this step. */
     tags?: string[];
     /** An optional human-readable description of the step. */
-    description?: string;
+    description?: string | null;
 }
 
 export interface WithReferenceOptions {
-    connectionName?: string;
+    connectionName?: string | null;
     optional?: boolean;
-    name?: string;
+    name?: string | null;
 }
 
 export interface WithRequiredCommandOptions {
     /** An optional help link URL to guide users when the command is missing. */
-    helpLink?: string;
+    helpLink?: string | null;
 }
 
 export interface WithRequiredCommandValidationOptions {
     /** An optional help link URL to guide users when the command is missing or fails validation. */
-    helpLink?: string;
+    helpLink?: string | null;
+}
+
+export interface WithRequiredOptions {
+    /** A value indicating whether the parameter must have a value before it can be resolved. */
+    required?: boolean;
 }
 
 export interface WithUrlOptions {
-    displayText?: string;
+    displayText?: string | null;
+}
+
+export interface WithValueOptions {
+    /** The value to assign. */
+    value?: string | null;
 }
 
 export interface WithVolumeOptions {
     /** The volume name. If null, an anonymous volume is created. */
-    name?: string;
+    name?: string | null;
     /** Whether the volume is read-only. */
     isReadOnly?: boolean;
 }
@@ -3874,7 +3920,7 @@ class DockerfileBuilderImpl implements DockerfileBuilder {
     toJSON(): MarshalledHandle { return this._handle.toJSON(); }
 
     /** @internal */
-    async _argInternal(name: string, defaultValue?: string): Promise<DockerfileBuilder> {
+    async _argInternal(name: string, defaultValue?: string | null): Promise<DockerfileBuilder> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, name };
         if (defaultValue !== undefined) rpcArgs.defaultValue = defaultValue;
         const result = await this._client.invokeCapability<DockerfileBuilderHandle>(
@@ -3894,7 +3940,7 @@ class DockerfileBuilderImpl implements DockerfileBuilder {
     }
 
     /** @internal */
-    async _fromInternal(image: string, stageName?: string): Promise<DockerfileStage> {
+    async _fromInternal(image: string, stageName?: string | null): Promise<DockerfileStage> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, image };
         if (stageName !== undefined) rpcArgs.stageName = stageName;
         const result = await this._client.invokeCapability<DockerfileStageHandle>(
@@ -4246,7 +4292,7 @@ class DockerfileStageImpl implements DockerfileStage {
     toJSON(): MarshalledHandle { return this._handle.toJSON(); }
 
     /** @internal */
-    async _argInternal(name: string, defaultValue?: string): Promise<DockerfileStage> {
+    async _argInternal(name: string, defaultValue?: string | null): Promise<DockerfileStage> {
         const rpcArgs: Record<string, unknown> = { stage: this._handle, name };
         if (defaultValue !== undefined) rpcArgs.defaultValue = defaultValue;
         const result = await this._client.invokeCapability<DockerfileStageHandle>(
@@ -4296,7 +4342,7 @@ class DockerfileStageImpl implements DockerfileStage {
     }
 
     /** @internal */
-    async _copyInternal(source: string, destination: string, chown?: string): Promise<DockerfileStage> {
+    async _copyInternal(source: string, destination: string, chown?: string | null): Promise<DockerfileStage> {
         const rpcArgs: Record<string, unknown> = { stage: this._handle, source, destination };
         if (chown !== undefined) rpcArgs.chown = chown;
         const result = await this._client.invokeCapability<DockerfileStageHandle>(
@@ -4316,7 +4362,7 @@ class DockerfileStageImpl implements DockerfileStage {
     }
 
     /** @internal */
-    async _copyFromInternal(from: string, source: string, destination: string, chown?: string): Promise<DockerfileStage> {
+    async _copyFromInternal(from: string, source: string, destination: string, chown?: string | null): Promise<DockerfileStage> {
         const rpcArgs: Record<string, unknown> = { stage: this._handle, from, source, destination };
         if (chown !== undefined) rpcArgs.chown = chown;
         const result = await this._client.invokeCapability<DockerfileStageHandle>(
@@ -4604,7 +4650,7 @@ export interface EndpointReference {
      * @param options Additional options.
      * @returns The URL of the endpoint.
      */
-    getValueAsync(options?: GetValueAsyncOptions): Promise<string>;
+    getValueAsync(options?: GetValueAsyncOptions): Promise<string | null>;
     /**
      * Gets the specified property expression of the endpoint.
      * @param property The `EndpointProperty` enum value to use in the reference.
@@ -4671,7 +4717,7 @@ export interface EndpointReferencePromise extends PromiseLike<EndpointReference>
      * @param options Additional options.
      * @returns The URL of the endpoint.
      */
-    getValueAsync(options?: GetValueAsyncOptions): Promise<string>;
+    getValueAsync(options?: GetValueAsyncOptions): Promise<string | null>;
     /**
      * Gets the specified property expression of the endpoint.
      * @param property The `EndpointProperty` enum value to use in the reference.
@@ -4817,11 +4863,11 @@ class EndpointReferenceImpl implements EndpointReference {
      * @param options Additional options.
      * @returns The URL of the endpoint.
      */
-    async getValueAsync(options?: GetValueAsyncOptions): Promise<string> {
+    async getValueAsync(options?: GetValueAsyncOptions): Promise<string | null> {
         const cancellationToken = options?.cancellationToken;
         const rpcArgs: Record<string, unknown> = { context: this._handle };
         if (cancellationToken !== undefined) rpcArgs.cancellationToken = CancellationToken.fromValue(cancellationToken);
-        return await this._client.invokeCapability<string>(
+        return await this._client.invokeCapability<string | null>(
             'Aspire.Hosting.ApplicationModel/EndpointReference.getValueAsync',
             rpcArgs
         );
@@ -4942,7 +4988,7 @@ class EndpointReferencePromiseImpl implements EndpointReferencePromise {
         return this._promise.then(obj => obj.url());
     }
 
-    getValueAsync(options?: GetValueAsyncOptions): Promise<string> {
+    getValueAsync(options?: GetValueAsyncOptions): Promise<string | null> {
         return this._promise.then(obj => obj.getValueAsync(options));
     }
 
@@ -6641,10 +6687,10 @@ export interface InteractionInputBuilder {
     withChoiceOptions(choices: InteractionChoiceOption[]): InteractionInputBuilderPromise;
     /**
      * Sets the value of the input.
-     * @param value The value to assign.
+     * @param options Additional options.
      * @returns The same builder handle.
      */
-    withValue(value: string): InteractionInputBuilderPromise;
+    withValue(options?: WithValueOptions): InteractionInputBuilderPromise;
     /**
      * Attaches a callback that dynamically loads or updates the input after the prompt starts.
      * @param callback The callback invoked to load the input. Use the supplied context to read other inputs and update this input.
@@ -6663,10 +6709,10 @@ export interface InteractionInputBuilderPromise extends PromiseLike<InteractionI
     withChoiceOptions(choices: InteractionChoiceOption[]): InteractionInputBuilderPromise;
     /**
      * Sets the value of the input.
-     * @param value The value to assign.
+     * @param options Additional options.
      * @returns The same builder handle.
      */
-    withValue(value: string): InteractionInputBuilderPromise;
+    withValue(options?: WithValueOptions): InteractionInputBuilderPromise;
     /**
      * Attaches a callback that dynamically loads or updates the input after the prompt starts.
      * @param callback The callback invoked to load the input. Use the supplied context to read other inputs and update this input.
@@ -6713,8 +6759,9 @@ class InteractionInputBuilderImpl implements InteractionInputBuilder {
     }
 
     /** @internal */
-    async _withValueInternal(value: string): Promise<InteractionInputBuilder> {
-        const rpcArgs: Record<string, unknown> = { context: this._handle, value };
+    async _withValueInternal(value?: string | null): Promise<InteractionInputBuilder> {
+        const rpcArgs: Record<string, unknown> = { context: this._handle };
+        if (value !== undefined) rpcArgs.value = value;
         const result = await this._client.invokeCapability<InteractionInputBuilderHandle>(
             'Aspire.Hosting.Ats/withValue',
             rpcArgs
@@ -6724,10 +6771,11 @@ class InteractionInputBuilderImpl implements InteractionInputBuilder {
 
     /**
      * Sets the value of the input.
-     * @param value The value to assign.
+     * @param options Additional options.
      * @returns The same builder handle.
      */
-    withValue(value: string): InteractionInputBuilderPromise {
+    withValue(options?: WithValueOptions): InteractionInputBuilderPromise {
+        const value = options?.value;
         return new InteractionInputBuilderPromiseImpl(this._withValueInternal(value), this._client);
     }
 
@@ -6778,8 +6826,8 @@ class InteractionInputBuilderPromiseImpl implements InteractionInputBuilderPromi
         return new InteractionInputBuilderPromiseImpl(this._promise.then(obj => obj.withChoiceOptions(choices)), this._client);
     }
 
-    withValue(value: string): InteractionInputBuilderPromise {
-        return new InteractionInputBuilderPromiseImpl(this._promise.then(obj => obj.withValue(value)), this._client);
+    withValue(options?: WithValueOptions): InteractionInputBuilderPromise {
+        return new InteractionInputBuilderPromiseImpl(this._promise.then(obj => obj.withValue(options)), this._client);
     }
 
     withDynamicLoading(callback: (arg: InteractionInputLoadContext) => Promise<void>, options?: DynamicLoadingOptions): InteractionInputBuilderPromise {
@@ -6932,9 +6980,9 @@ export interface InteractionLoadingInput {
     setChoiceOptions(choices: InteractionChoiceOption[]): InteractionLoadingInputPromise;
     /**
      * Sets the value of the input.
-     * @param value The value to assign.
+     * @param options Additional options.
      */
-    setValue(value: string): InteractionLoadingInputPromise;
+    setValue(options?: SetValueOptions): InteractionLoadingInputPromise;
 }
 
 export interface InteractionLoadingInputPromise extends PromiseLike<InteractionLoadingInput> {
@@ -6950,9 +6998,9 @@ export interface InteractionLoadingInputPromise extends PromiseLike<InteractionL
     setChoiceOptions(choices: InteractionChoiceOption[]): InteractionLoadingInputPromise;
     /**
      * Sets the value of the input.
-     * @param value The value to assign.
+     * @param options Additional options.
      */
-    setValue(value: string): InteractionLoadingInputPromise;
+    setValue(options?: SetValueOptions): InteractionLoadingInputPromise;
 }
 
 // ============================================================================
@@ -7003,8 +7051,9 @@ class InteractionLoadingInputImpl implements InteractionLoadingInput {
     }
 
     /** @internal */
-    async _setValueInternal(value: string): Promise<InteractionLoadingInput> {
-        const rpcArgs: Record<string, unknown> = { context: this._handle, value };
+    async _setValueInternal(value?: string | null): Promise<InteractionLoadingInput> {
+        const rpcArgs: Record<string, unknown> = { context: this._handle };
+        if (value !== undefined) rpcArgs.value = value;
         await this._client.invokeCapability<void>(
             'Aspire.Hosting.Ats/setValue',
             rpcArgs
@@ -7014,9 +7063,10 @@ class InteractionLoadingInputImpl implements InteractionLoadingInput {
 
     /**
      * Sets the value of the input.
-     * @param value The value to assign.
+     * @param options Additional options.
      */
-    setValue(value: string): InteractionLoadingInputPromise {
+    setValue(options?: SetValueOptions): InteractionLoadingInputPromise {
+        const value = options?.value;
         return new InteractionLoadingInputPromiseImpl(this._setValueInternal(value), this._client);
     }
 
@@ -7045,8 +7095,8 @@ class InteractionLoadingInputPromiseImpl implements InteractionLoadingInputPromi
         return new InteractionLoadingInputPromiseImpl(this._promise.then(obj => obj.setChoiceOptions(choices)), this._client);
     }
 
-    setValue(value: string): InteractionLoadingInputPromise {
-        return new InteractionLoadingInputPromiseImpl(this._promise.then(obj => obj.setValue(value)), this._client);
+    setValue(options?: SetValueOptions): InteractionLoadingInputPromise {
+        return new InteractionLoadingInputPromiseImpl(this._promise.then(obj => obj.setValue(options)), this._client);
     }
 
 }
@@ -8359,10 +8409,9 @@ export interface ReferenceExpressionBuilder {
     appendLiteral(value: string): ReferenceExpressionBuilderPromise;
     /**
      * Appends a formatted value to the expression.
-     * @param value The formatted string to be appended to the interpolated string.
      * @param options Additional options.
      */
-    appendFormatted(value: string, options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise;
+    appendFormatted(options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise;
     /**
      * Appends a value provider to the reference expression
      * @param valueProvider The value provider to append.
@@ -8383,10 +8432,9 @@ export interface ReferenceExpressionBuilderPromise extends PromiseLike<Reference
     appendLiteral(value: string): ReferenceExpressionBuilderPromise;
     /**
      * Appends a formatted value to the expression.
-     * @param value The formatted string to be appended to the interpolated string.
      * @param options Additional options.
      */
-    appendFormatted(value: string, options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise;
+    appendFormatted(options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise;
     /**
      * Appends a value provider to the reference expression
      * @param valueProvider The value provider to append.
@@ -8434,8 +8482,9 @@ class ReferenceExpressionBuilderImpl implements ReferenceExpressionBuilder {
     }
 
     /** @internal */
-    async _appendFormattedInternal(value: string, format?: string): Promise<ReferenceExpressionBuilder> {
-        const rpcArgs: Record<string, unknown> = { context: this._handle, value };
+    async _appendFormattedInternal(value?: string | null, format?: string | null): Promise<ReferenceExpressionBuilder> {
+        const rpcArgs: Record<string, unknown> = { context: this._handle };
+        if (value !== undefined) rpcArgs.value = value;
         if (format !== undefined) rpcArgs.format = format;
         await this._client.invokeCapability<void>(
             'Aspire.Hosting.ApplicationModel/appendFormatted',
@@ -8446,16 +8495,16 @@ class ReferenceExpressionBuilderImpl implements ReferenceExpressionBuilder {
 
     /**
      * Appends a formatted value to the expression.
-     * @param value The formatted string to be appended to the interpolated string.
      * @param options Additional options.
      */
-    appendFormatted(value: string, options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise {
+    appendFormatted(options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise {
+        const value = options?.value;
         const format = options?.format;
         return new ReferenceExpressionBuilderPromiseImpl(this._appendFormattedInternal(value, format), this._client);
     }
 
     /** @internal */
-    async _appendValueProviderInternal(valueProvider: any, format?: string): Promise<ReferenceExpressionBuilder> {
+    async _appendValueProviderInternal(valueProvider: any, format?: string | null): Promise<ReferenceExpressionBuilder> {
         const rpcArgs: Record<string, unknown> = { context: this._handle, valueProvider };
         if (format !== undefined) rpcArgs.format = format;
         await this._client.invokeCapability<void>(
@@ -8509,8 +8558,8 @@ class ReferenceExpressionBuilderPromiseImpl implements ReferenceExpressionBuilde
         return new ReferenceExpressionBuilderPromiseImpl(this._promise.then(obj => obj.appendLiteral(value)), this._client);
     }
 
-    appendFormatted(value: string, options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise {
-        return new ReferenceExpressionBuilderPromiseImpl(this._promise.then(obj => obj.appendFormatted(value, options)), this._client);
+    appendFormatted(options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise {
+        return new ReferenceExpressionBuilderPromiseImpl(this._promise.then(obj => obj.appendFormatted(options)), this._client);
     }
 
     appendValueProvider(valueProvider: any, options?: AppendValueProviderOptions): ReferenceExpressionBuilderPromise {
@@ -9073,7 +9122,7 @@ class ResourceNotificationServiceImpl implements ResourceNotificationService {
     toJSON(): MarshalledHandle { return this._handle.toJSON(); }
 
     /** @internal */
-    async _waitForResourceStateInternal(resourceName: string, targetState?: string): Promise<ResourceNotificationService> {
+    async _waitForResourceStateInternal(resourceName: string, targetState?: string | null): Promise<ResourceNotificationService> {
         const rpcArgs: Record<string, unknown> = { notificationService: this._handle, resourceName };
         if (targetState !== undefined) rpcArgs.targetState = targetState;
         await this._client.invokeCapability<void>(
@@ -9136,7 +9185,7 @@ class ResourceNotificationServiceImpl implements ResourceNotificationService {
     }
 
     /** @internal */
-    async _publishResourceUpdateInternal(resource: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, state?: string, stateStyle?: string): Promise<ResourceNotificationService> {
+    async _publishResourceUpdateInternal(resource: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, state?: string | null, stateStyle?: string | null): Promise<ResourceNotificationService> {
         resource = isPromiseLike(resource) ? await resource : resource;
         const rpcArgs: Record<string, unknown> = { notificationService: this._handle, resource };
         if (state !== undefined) rpcArgs.state = state;
@@ -9592,7 +9641,7 @@ class ResourceUrlsEditorImpl implements ResourceUrlsEditor {
     }
 
     /** @internal */
-    async _addInternal(url: string | ReferenceExpression, displayText?: string): Promise<ResourceUrlsEditor> {
+    async _addInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<ResourceUrlsEditor> {
         const rpcArgs: Record<string, unknown> = { context: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         await this._client.invokeCapability<void>(
@@ -9613,7 +9662,7 @@ class ResourceUrlsEditorImpl implements ResourceUrlsEditor {
     }
 
     /** @internal */
-    async _addForEndpointInternal(endpoint: Awaitable<EndpointReference>, url: string | ReferenceExpression, displayText?: string): Promise<ResourceUrlsEditor> {
+    async _addForEndpointInternal(endpoint: Awaitable<EndpointReference>, url: string | ReferenceExpression, displayText?: string | null): Promise<ResourceUrlsEditor> {
         endpoint = isPromiseLike(endpoint) ? await endpoint : endpoint;
         const rpcArgs: Record<string, unknown> = { context: this._handle, endpoint, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
@@ -10293,13 +10342,13 @@ export interface Configuration {
      * @param key The configuration key (e.g., "ConnectionStrings:Default").
      * @returns The configuration value, or null if not found.
      */
-    getConfigValue(key: string): Promise<string>;
+    getConfigValue(key: string): Promise<string | null>;
     /**
      * Gets a connection string by name.
      * @param name The connection string name.
      * @returns The connection string value, or null if not found.
      */
-    getConnectionString(name: string): Promise<string>;
+    getConnectionString(name: string): Promise<string | null>;
     /**
      * Gets a configuration section by key.
      * @param key The configuration key.
@@ -10325,13 +10374,13 @@ export interface ConfigurationPromise extends PromiseLike<Configuration> {
      * @param key The configuration key (e.g., "ConnectionStrings:Default").
      * @returns The configuration value, or null if not found.
      */
-    getConfigValue(key: string): Promise<string>;
+    getConfigValue(key: string): Promise<string | null>;
     /**
      * Gets a connection string by name.
      * @param name The connection string name.
      * @returns The connection string value, or null if not found.
      */
-    getConnectionString(name: string): Promise<string>;
+    getConnectionString(name: string): Promise<string | null>;
     /**
      * Gets a configuration section by key.
      * @param key The configuration key.
@@ -10367,9 +10416,9 @@ class ConfigurationImpl implements Configuration {
      * @param key The configuration key (e.g., "ConnectionStrings:Default").
      * @returns The configuration value, or null if not found.
      */
-    async getConfigValue(key: string): Promise<string> {
+    async getConfigValue(key: string): Promise<string | null> {
         const rpcArgs: Record<string, unknown> = { configuration: this._handle, key };
-        return await this._client.invokeCapability<string>(
+        return await this._client.invokeCapability<string | null>(
             'Aspire.Hosting/getConfigValue',
             rpcArgs
         );
@@ -10380,9 +10429,9 @@ class ConfigurationImpl implements Configuration {
      * @param name The connection string name.
      * @returns The connection string value, or null if not found.
      */
-    async getConnectionString(name: string): Promise<string> {
+    async getConnectionString(name: string): Promise<string | null> {
         const rpcArgs: Record<string, unknown> = { configuration: this._handle, name };
-        return await this._client.invokeCapability<string>(
+        return await this._client.invokeCapability<string | null>(
             'Aspire.Hosting/getConnectionString',
             rpcArgs
         );
@@ -10449,11 +10498,11 @@ class ConfigurationPromiseImpl implements ConfigurationPromise {
         return this._promise.then(onfulfilled, onrejected);
     }
 
-    getConfigValue(key: string): Promise<string> {
+    getConfigValue(key: string): Promise<string | null> {
         return this._promise.then(obj => obj.getConfigValue(key));
     }
 
-    getConnectionString(name: string): Promise<string> {
+    getConnectionString(name: string): Promise<string | null> {
         return this._promise.then(obj => obj.getConnectionString(name));
     }
 
@@ -10682,10 +10731,10 @@ export interface DistributedApplicationBuilder {
      * @param name The name of the resource.
      * @param command The executable path. This can be a fully qualified path or a executable to run from the shell/command line.
      * @param workingDirectory The working directory of the executable.
-     * @param args The arguments to the executable.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    addExecutable(name: string, command: string, workingDirectory: string, args: string[]): ExecutableResourcePromise;
+    addExecutable(name: string, command: string, workingDirectory: string, options?: AddExecutableOptions): ExecutableResourcePromise;
     /** Adds an external service resource */
     addExternalService(name: string, url: string | ParameterResource | Awaitable<ParameterResource>): ExternalServiceResourcePromise;
     /**
@@ -10903,10 +10952,10 @@ export interface DistributedApplicationBuilderPromise extends PromiseLike<Distri
      * @param name The name of the resource.
      * @param command The executable path. This can be a fully qualified path or a executable to run from the shell/command line.
      * @param workingDirectory The working directory of the executable.
-     * @param args The arguments to the executable.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    addExecutable(name: string, command: string, workingDirectory: string, args: string[]): ExecutableResourcePromise;
+    addExecutable(name: string, command: string, workingDirectory: string, options?: AddExecutableOptions): ExecutableResourcePromise;
     /** Adds an external service resource */
     addExternalService(name: string, url: string | ParameterResource | Awaitable<ParameterResource>): ExternalServiceResourcePromise;
     /**
@@ -11151,7 +11200,7 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
     }
 
     /** @internal */
-    async _addDockerfileInternal(name: string, contextPath: string, dockerfilePath?: string, stage?: string): Promise<ContainerResource> {
+    async _addDockerfileInternal(name: string, contextPath: string, dockerfilePath?: string | null, stage?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, name, contextPath };
         if (dockerfilePath !== undefined) rpcArgs.dockerfilePath = dockerfilePath;
         if (stage !== undefined) rpcArgs.stage = stage;
@@ -11176,7 +11225,7 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
     }
 
     /** @internal */
-    async _addDockerfileFactoryInternal(name: string, contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string): Promise<ContainerResource> {
+    async _addDockerfileFactoryInternal(name: string, contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string | null): Promise<ContainerResource> {
         const dockerfileFactoryId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileFactoryContextHandle;
             const arg = new DockerfileFactoryContextImpl(argHandle, this._client);
@@ -11209,7 +11258,7 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
     }
 
     /** @internal */
-    async _addDockerfileBuilderInternal(name: string, contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string): Promise<ContainerResource> {
+    async _addDockerfileBuilderInternal(name: string, contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string | null): Promise<ContainerResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileBuilderCallbackContextHandle;
             const arg = new DockerfileBuilderCallbackContextImpl(argHandle, this._client);
@@ -11275,8 +11324,9 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
     }
 
     /** @internal */
-    async _addExecutableInternal(name: string, command: string, workingDirectory: string, args: string[]): Promise<ExecutableResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, name, command, workingDirectory, args };
+    async _addExecutableInternal(name: string, command: string, workingDirectory: string, args?: string[]): Promise<ExecutableResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle, name, command, workingDirectory };
+        if (args !== undefined) rpcArgs.args = args;
         const result = await this._client.invokeCapability<ExecutableResourceHandle>(
             'Aspire.Hosting/addExecutable',
             rpcArgs
@@ -11293,10 +11343,11 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
      * @param name The name of the resource.
      * @param command The executable path. This can be a fully qualified path or a executable to run from the shell/command line.
      * @param workingDirectory The working directory of the executable.
-     * @param args The arguments to the executable.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    addExecutable(name: string, command: string, workingDirectory: string, args: string[]): ExecutableResourcePromise {
+    addExecutable(name: string, command: string, workingDirectory: string, options?: AddExecutableOptions): ExecutableResourcePromise {
+        const args = options?.args;
         return new ExecutableResourcePromiseImpl(this._addExecutableInternal(name, command, workingDirectory, args), this._client);
     }
 
@@ -11317,7 +11368,7 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
     }
 
     /** @internal */
-    async _addParameterInternal(name: string, value?: string, publishValueAsDefault?: boolean, secret?: boolean): Promise<ParameterResource> {
+    async _addParameterInternal(name: string, value?: string | null, publishValueAsDefault?: boolean, secret?: boolean): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, name };
         if (value !== undefined) rpcArgs.value = value;
         if (publishValueAsDefault !== undefined) rpcArgs.publishValueAsDefault = publishValueAsDefault;
@@ -11618,7 +11669,7 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
     }
 
     /** @internal */
-    async _addTestRedisInternal(name: string, port?: number): Promise<TestRedisResource> {
+    async _addTestRedisInternal(name: string, port?: number | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, name };
         if (port !== undefined) rpcArgs.port = port;
         const result = await this._client.invokeCapability<TestRedisResourceHandle>(
@@ -11723,8 +11774,8 @@ class DistributedApplicationBuilderPromiseImpl implements DistributedApplication
         return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.addDotnetTool(name, packageId)), this._client);
     }
 
-    addExecutable(name: string, command: string, workingDirectory: string, args: string[]): ExecutableResourcePromise {
-        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.addExecutable(name, command, workingDirectory, args)), this._client);
+    addExecutable(name: string, command: string, workingDirectory: string, options?: AddExecutableOptions): ExecutableResourcePromise {
+        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.addExecutable(name, command, workingDirectory, options)), this._client);
     }
 
     addExternalService(name: string, url: string | ParameterResource | Awaitable<ParameterResource>): ExternalServiceResourcePromise {
@@ -12603,12 +12654,12 @@ export interface InteractionService {
      * Prompts the user for a single input.
      * @param options Additional options.
      */
-    promptInput(title: string, message: string, input: Awaitable<InteractionInputBuilder>, options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputInteractionResult>;
+    promptInput(title: string, input: Awaitable<InteractionInputBuilder>, options?: PromptInputOptions): Promise<InputInteractionResult>;
     /**
      * Prompts the user for multiple inputs.
      * @param options Additional options.
      */
-    promptInputs(title: string, message: string, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): InputsInteractionResultPromise;
+    promptInputs(title: string, inputs: InteractionInputBuilder[], options?: PromptInputsOptions): InputsInteractionResultPromise;
     /**
      * Creates a single-line text input.
      * @param options Additional options.
@@ -12662,12 +12713,12 @@ export interface InteractionServicePromise extends PromiseLike<InteractionServic
      * Prompts the user for a single input.
      * @param options Additional options.
      */
-    promptInput(title: string, message: string, input: Awaitable<InteractionInputBuilder>, options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputInteractionResult>;
+    promptInput(title: string, input: Awaitable<InteractionInputBuilder>, options?: PromptInputOptions): Promise<InputInteractionResult>;
     /**
      * Prompts the user for multiple inputs.
      * @param options Additional options.
      */
-    promptInputs(title: string, message: string, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): InputsInteractionResultPromise;
+    promptInputs(title: string, inputs: InteractionInputBuilder[], options?: PromptInputsOptions): InputsInteractionResultPromise;
     /**
      * Creates a single-line text input.
      * @param options Additional options.
@@ -12763,9 +12814,12 @@ class InteractionServiceImpl implements InteractionService {
 
     /**
      * Prompts the user for a single input.
-     * @param options Additional options.
+     * @param optionsBag Additional options.
      */
-    async promptInput(title: string, message: string, input: Awaitable<InteractionInputBuilder>, options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputInteractionResult> {
+    async promptInput(title: string, input: Awaitable<InteractionInputBuilder>, optionsBag?: PromptInputOptions): Promise<InputInteractionResult> {
+        const message = optionsBag?.message;
+        const options = optionsBag?.options;
+        const cancellationToken = optionsBag?.cancellationToken;
         input = isPromiseLike(input) ? await input : input;
         const __optionsForRpc = options === undefined || options === null ? options : { ...options };
         if (__optionsForRpc !== undefined && __optionsForRpc !== null) {
@@ -12780,7 +12834,8 @@ class InteractionServiceImpl implements InteractionService {
                 __optionsForRpcData["validationCallback"] = ____optionsForRpcValidationCallbackId;
             }
         }
-        const rpcArgs: Record<string, unknown> = { interactionService: this._handle, title, message, input };
+        const rpcArgs: Record<string, unknown> = { interactionService: this._handle, title, input };
+        if (message !== undefined) rpcArgs.message = message;
         if (options !== undefined) rpcArgs.options = __optionsForRpc;
         if (cancellationToken !== undefined) rpcArgs.cancellationToken = CancellationToken.fromValue(cancellationToken);
         return await this._client.invokeCapability<InputInteractionResult>(
@@ -12790,7 +12845,7 @@ class InteractionServiceImpl implements InteractionService {
     }
 
     /** @internal */
-    async _promptInputsInternal(title: string, message: string, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputsInteractionResult> {
+    async _promptInputsInternal(title: string, message?: string | null, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputsInteractionResult> {
         const __optionsForRpc = options === undefined || options === null ? options : { ...options };
         if (__optionsForRpc !== undefined && __optionsForRpc !== null) {
             const __optionsForRpcData = __optionsForRpc as Record<string, unknown>;
@@ -12804,7 +12859,8 @@ class InteractionServiceImpl implements InteractionService {
                 __optionsForRpcData["validationCallback"] = ____optionsForRpcValidationCallbackId;
             }
         }
-        const rpcArgs: Record<string, unknown> = { interactionService: this._handle, title, message, inputs };
+        const rpcArgs: Record<string, unknown> = { interactionService: this._handle, title, inputs };
+        if (message !== undefined) rpcArgs.message = message;
         if (options !== undefined) rpcArgs.options = __optionsForRpc;
         if (cancellationToken !== undefined) rpcArgs.cancellationToken = CancellationToken.fromValue(cancellationToken);
         const result = await this._client.invokeCapability<InputsInteractionResultHandle>(
@@ -12816,9 +12872,12 @@ class InteractionServiceImpl implements InteractionService {
 
     /**
      * Prompts the user for multiple inputs.
-     * @param options Additional options.
+     * @param optionsBag Additional options.
      */
-    promptInputs(title: string, message: string, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): InputsInteractionResultPromise {
+    promptInputs(title: string, inputs: InteractionInputBuilder[], optionsBag?: PromptInputsOptions): InputsInteractionResultPromise {
+        const message = optionsBag?.message;
+        const options = optionsBag?.options;
+        const cancellationToken = optionsBag?.cancellationToken;
         return new InputsInteractionResultPromiseImpl(this._promptInputsInternal(title, message, inputs, options, cancellationToken), this._client);
     }
 
@@ -12954,12 +13013,12 @@ class InteractionServicePromiseImpl implements InteractionServicePromise {
         return this._promise.then(obj => obj.promptNotification(title, message, options, cancellationToken));
     }
 
-    promptInput(title: string, message: string, input: Awaitable<InteractionInputBuilder>, options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputInteractionResult> {
-        return this._promise.then(obj => obj.promptInput(title, message, input, options, cancellationToken));
+    promptInput(title: string, input: Awaitable<InteractionInputBuilder>, options?: PromptInputOptions): Promise<InputInteractionResult> {
+        return this._promise.then(obj => obj.promptInput(title, input, options));
     }
 
-    promptInputs(title: string, message: string, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): InputsInteractionResultPromise {
-        return new InputsInteractionResultPromiseImpl(this._promise.then(obj => obj.promptInputs(title, message, inputs, options, cancellationToken)), this._client);
+    promptInputs(title: string, inputs: InteractionInputBuilder[], options?: PromptInputsOptions): InputsInteractionResultPromise {
+        return new InputsInteractionResultPromiseImpl(this._promise.then(obj => obj.promptInputs(title, inputs, options)), this._client);
     }
 
     createTextInput(name: string, options?: CreateInteractionInputOptions): InteractionInputBuilderPromise {
@@ -13548,7 +13607,7 @@ class ReportingTaskImpl implements ReportingTask {
     }
 
     /** @internal */
-    async _completeTaskInternal(completionMessage?: string, completionState?: string, cancellationToken?: AbortSignal | CancellationToken): Promise<ReportingTask> {
+    async _completeTaskInternal(completionMessage?: string | null, completionState?: string, cancellationToken?: AbortSignal | CancellationToken): Promise<ReportingTask> {
         const rpcArgs: Record<string, unknown> = { reportingTask: this._handle };
         if (completionMessage !== undefined) rpcArgs.completionMessage = completionMessage;
         if (completionState !== undefined) rpcArgs.completionState = completionState;
@@ -14852,7 +14911,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<ContainerRegistryResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<ContainerRegistryResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -14887,7 +14946,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<ContainerRegistryResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<ContainerRegistryResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<ContainerRegistryResourceHandle>(
@@ -14914,7 +14973,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<ContainerRegistryResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<ContainerRegistryResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -15049,7 +15108,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<ContainerRegistryResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<ContainerRegistryResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<ContainerRegistryResourceHandle>(
@@ -15465,7 +15524,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<ContainerRegistryResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<ContainerRegistryResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -15507,7 +15566,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<ContainerRegistryResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<ContainerRegistryResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -15717,7 +15776,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<ContainerRegistryResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<ContainerRegistryResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -16016,7 +16075,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<ContainerRegistryResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ContainerRegistryResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -16038,7 +16097,7 @@ class ContainerRegistryResourceImpl extends ResourceBuilderBase<ContainerRegistr
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<ContainerRegistryResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ContainerRegistryResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -16376,10 +16435,10 @@ export interface ContainerResource {
     withImageTag(tag: string): ContainerResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): ContainerResourcePromise;
+    withImageRegistry(options?: WithImageRegistryOptions): ContainerResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -17185,10 +17244,10 @@ export interface ContainerResourcePromise extends PromiseLike<ContainerResource>
     withImageTag(tag: string): ContainerResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): ContainerResourcePromise;
+    withImageRegistry(options?: WithImageRegistryOptions): ContainerResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -18057,8 +18116,9 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withImageRegistryInternal(registry: string): Promise<ContainerResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, registry };
+    private async _withImageRegistryInternal(registry?: string | null): Promise<ContainerResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle };
+        if (registry !== undefined) rpcArgs.registry = registry;
         const result = await this._client.invokeCapability<ContainerResourceHandle>(
             'Aspire.Hosting/withImageRegistry',
             rpcArgs
@@ -18068,15 +18128,16 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
 
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): ContainerResourcePromise {
+    withImageRegistry(options?: WithImageRegistryOptions): ContainerResourcePromise {
+        const registry = options?.registry;
         return new ContainerResourcePromiseImpl(this._withImageRegistryInternal(registry), this._client);
     }
 
     /** @internal */
-    private async _withImageInternal(image: string, tag?: string): Promise<ContainerResource> {
+    private async _withImageInternal(image: string, tag?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, image };
         if (tag !== undefined) rpcArgs.tag = tag;
         const result = await this._client.invokeCapability<ContainerResourceHandle>(
@@ -18202,7 +18263,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileInternal(contextPath: string, dockerfilePath?: string, stage?: string): Promise<ContainerResource> {
+    private async _withDockerfileInternal(contextPath: string, dockerfilePath?: string | null, stage?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, contextPath };
         if (dockerfilePath !== undefined) rpcArgs.dockerfilePath = dockerfilePath;
         if (stage !== undefined) rpcArgs.stage = stage;
@@ -18226,7 +18287,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileFactoryInternal(contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string): Promise<ContainerResource> {
+    private async _withDockerfileFactoryInternal(contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string | null): Promise<ContainerResource> {
         const dockerfileFactoryId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileFactoryContextHandle;
             const arg = new DockerfileFactoryContextImpl(argHandle, this._client);
@@ -18336,7 +18397,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withContainerCertificatePathsInternal(customCertificatesDestination?: string, defaultCertificateBundlePaths?: string[], defaultCertificateDirectoryPaths?: string[]): Promise<ContainerResource> {
+    private async _withContainerCertificatePathsInternal(customCertificatesDestination?: string | null, defaultCertificateBundlePaths?: string[], defaultCertificateDirectoryPaths?: string[]): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (customCertificatesDestination !== undefined) rpcArgs.customCertificatesDestination = customCertificatesDestination;
         if (defaultCertificateBundlePaths !== undefined) rpcArgs.defaultCertificateBundlePaths = defaultCertificateBundlePaths;
@@ -18418,7 +18479,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileBuilderInternal(contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string): Promise<ContainerResource> {
+    private async _withDockerfileBuilderInternal(contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string | null): Promise<ContainerResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileBuilderCallbackContextHandle;
             const arg = new DockerfileBuilderCallbackContextImpl(argHandle, this._client);
@@ -18466,7 +18527,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<ContainerResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -18525,7 +18586,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<ContainerResource> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -18551,7 +18612,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<ContainerResource> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<ContainerResourceHandle>(
@@ -18592,7 +18653,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<ContainerResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<ContainerResourceHandle>(
@@ -18619,7 +18680,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<ContainerResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<ContainerResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -18832,7 +18893,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<ContainerResource> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<ContainerResource> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -18882,7 +18943,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<ContainerResource> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<ContainerResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -18909,7 +18970,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<ContainerResource> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<ContainerResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -18936,7 +18997,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<ContainerResource> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -18995,7 +19056,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<ContainerResource> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -19027,7 +19088,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<ContainerResource> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -19136,7 +19197,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<ContainerResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<ContainerResourceHandle>(
@@ -19198,7 +19259,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<ContainerResource> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<ContainerResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -19219,7 +19280,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<ContainerResource> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<ContainerResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -19300,7 +19361,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<ContainerResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -19838,7 +19899,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<ContainerResource> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -19909,7 +19970,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<ContainerResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -20023,7 +20084,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<ContainerResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<ContainerResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -20081,7 +20142,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withVolumeInternal(target: string, name?: string, isReadOnly?: boolean): Promise<ContainerResource> {
+    private async _withVolumeInternal(target: string, name?: string | null, isReadOnly?: boolean): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { resource: this._handle, target };
         if (name !== undefined) rpcArgs.name = name;
         if (isReadOnly !== undefined) rpcArgs.isReadOnly = isReadOnly;
@@ -20288,7 +20349,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<ContainerResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -20622,7 +20683,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<ContainerResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -20644,7 +20705,7 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<ContainerResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ContainerResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -20730,8 +20791,8 @@ class ContainerResourcePromiseImpl implements ContainerResourcePromise {
         return new ContainerResourcePromiseImpl(this._promise.then(obj => obj.withImageTag(tag)), this._client);
     }
 
-    withImageRegistry(registry: string): ContainerResourcePromise {
-        return new ContainerResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(registry)), this._client);
+    withImageRegistry(options?: WithImageRegistryOptions): ContainerResourcePromise {
+        return new ContainerResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(options)), this._client);
     }
 
     withImage(image: string, options?: WithImageOptions): ContainerResourcePromise {
@@ -22462,7 +22523,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<CSharpAppResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -22497,7 +22558,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<CSharpAppResource> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -22523,7 +22584,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<CSharpAppResource> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<CSharpAppResourceHandle>(
@@ -22610,7 +22671,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<CSharpAppResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<CSharpAppResourceHandle>(
@@ -22637,7 +22698,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<CSharpAppResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<CSharpAppResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -22850,7 +22911,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<CSharpAppResource> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<CSharpAppResource> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -22900,7 +22961,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<CSharpAppResource> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<CSharpAppResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -22927,7 +22988,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<CSharpAppResource> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<CSharpAppResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -22954,7 +23015,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<CSharpAppResource> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -23013,7 +23074,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<CSharpAppResource> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -23045,7 +23106,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<CSharpAppResource> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -23154,7 +23215,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<CSharpAppResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<CSharpAppResourceHandle>(
@@ -23236,7 +23297,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<CSharpAppResource> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<CSharpAppResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -23257,7 +23318,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<CSharpAppResource> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<CSharpAppResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -23338,7 +23399,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<CSharpAppResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -23876,7 +23937,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<CSharpAppResource> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -23947,7 +24008,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<CSharpAppResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -24061,7 +24122,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<CSharpAppResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<CSharpAppResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -24314,7 +24375,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<CSharpAppResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -24648,7 +24709,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<CSharpAppResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -24670,7 +24731,7 @@ class CSharpAppResourceImpl extends ResourceBuilderBase<CSharpAppResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<CSharpAppResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<CSharpAppResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -25206,10 +25267,10 @@ export interface DotnetToolResource {
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param configure Optional action to configure the container resource
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): DotnetToolResourcePromise;
+    publishAsDockerFile(options?: PublishAsDockerFileOptions): DotnetToolResourcePromise;
     /**
      * Sets the command for the executable resource.
      * @param command Command.
@@ -25852,10 +25913,10 @@ export interface DotnetToolResourcePromise extends PromiseLike<DotnetToolResourc
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param configure Optional action to configure the container resource
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): DotnetToolResourcePromise;
+    publishAsDockerFile(options?: PublishAsDockerFileOptions): DotnetToolResourcePromise;
     /**
      * Sets the command for the executable resource.
      * @param command Command.
@@ -26464,7 +26525,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<DotnetToolResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -26610,13 +26671,14 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _publishAsDockerFileInternal(configure: (obj: ContainerResource) => Promise<void>): Promise<DotnetToolResource> {
-        const configureId = registerCallback(async (objData: unknown) => {
+    private async _publishAsDockerFileInternal(configure?: (obj: ContainerResource) => Promise<void>): Promise<DotnetToolResource> {
+        const configureId = configure ? registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as ContainerResourceHandle;
             const obj = new ContainerResourceImpl(objHandle, this._client);
             await configure(obj);
-        });
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, configure: configureId };
+        }) : undefined;
+        const rpcArgs: Record<string, unknown> = { builder: this._handle };
+        if (configure !== undefined) rpcArgs.configure = configureId;
         const result = await this._client.invokeCapability<DotnetToolResourceHandle>(
             'Aspire.Hosting/publishAsDockerFile',
             rpcArgs
@@ -26630,10 +26692,11 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param configure Optional action to configure the container resource
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): DotnetToolResourcePromise {
+    publishAsDockerFile(options?: PublishAsDockerFileOptions): DotnetToolResourcePromise {
+        const configure = options?.configure;
         return new DotnetToolResourcePromiseImpl(this._publishAsDockerFileInternal(configure), this._client);
     }
 
@@ -26676,7 +26739,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<DotnetToolResource> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -26702,7 +26765,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<DotnetToolResource> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<DotnetToolResourceHandle>(
@@ -26722,7 +26785,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<DotnetToolResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<DotnetToolResourceHandle>(
@@ -26749,7 +26812,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<DotnetToolResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<DotnetToolResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -26962,7 +27025,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<DotnetToolResource> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<DotnetToolResource> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -27012,7 +27075,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<DotnetToolResource> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<DotnetToolResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -27039,7 +27102,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<DotnetToolResource> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<DotnetToolResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -27066,7 +27129,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<DotnetToolResource> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -27125,7 +27188,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<DotnetToolResource> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -27157,7 +27220,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<DotnetToolResource> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -27266,7 +27329,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<DotnetToolResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<DotnetToolResourceHandle>(
@@ -27328,7 +27391,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<DotnetToolResource> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<DotnetToolResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -27349,7 +27412,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<DotnetToolResource> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<DotnetToolResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -27430,7 +27493,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<DotnetToolResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -27968,7 +28031,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<DotnetToolResource> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -28039,7 +28102,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<DotnetToolResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -28153,7 +28216,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<DotnetToolResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<DotnetToolResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -28387,7 +28450,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<DotnetToolResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -28721,7 +28784,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<DotnetToolResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -28743,7 +28806,7 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<DotnetToolResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<DotnetToolResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -28845,8 +28908,8 @@ class DotnetToolResourcePromiseImpl implements DotnetToolResourcePromise {
         return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.withToolIgnoreFailedSources()), this._client);
     }
 
-    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): DotnetToolResourcePromise {
-        return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.publishAsDockerFile(configure)), this._client);
+    publishAsDockerFile(options?: PublishAsDockerFileOptions): DotnetToolResourcePromise {
+        return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.publishAsDockerFile(options)), this._client);
     }
 
     withExecutableCommand(command: string): DotnetToolResourcePromise {
@@ -29269,10 +29332,10 @@ export interface ExecutableResource {
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param configure Optional action to configure the container resource
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): ExecutableResourcePromise;
+    publishAsDockerFile(options?: PublishAsDockerFileOptions): ExecutableResourcePromise;
     /**
      * Sets the command for the executable resource.
      * @param command Command.
@@ -29882,10 +29945,10 @@ export interface ExecutableResourcePromise extends PromiseLike<ExecutableResourc
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param configure Optional action to configure the container resource
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): ExecutableResourcePromise;
+    publishAsDockerFile(options?: PublishAsDockerFileOptions): ExecutableResourcePromise;
     /**
      * Sets the command for the executable resource.
      * @param command Command.
@@ -30501,7 +30564,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<ExecutableResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -30536,13 +30599,14 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _publishAsDockerFileInternal(configure: (obj: ContainerResource) => Promise<void>): Promise<ExecutableResource> {
-        const configureId = registerCallback(async (objData: unknown) => {
+    private async _publishAsDockerFileInternal(configure?: (obj: ContainerResource) => Promise<void>): Promise<ExecutableResource> {
+        const configureId = configure ? registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as ContainerResourceHandle;
             const obj = new ContainerResourceImpl(objHandle, this._client);
             await configure(obj);
-        });
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, configure: configureId };
+        }) : undefined;
+        const rpcArgs: Record<string, unknown> = { builder: this._handle };
+        if (configure !== undefined) rpcArgs.configure = configureId;
         const result = await this._client.invokeCapability<ExecutableResourceHandle>(
             'Aspire.Hosting/publishAsDockerFile',
             rpcArgs
@@ -30556,10 +30620,11 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param configure Optional action to configure the container resource
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): ExecutableResourcePromise {
+    publishAsDockerFile(options?: PublishAsDockerFileOptions): ExecutableResourcePromise {
+        const configure = options?.configure;
         return new ExecutableResourcePromiseImpl(this._publishAsDockerFileInternal(configure), this._client);
     }
 
@@ -30602,7 +30667,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<ExecutableResource> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -30628,7 +30693,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<ExecutableResource> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<ExecutableResourceHandle>(
@@ -30648,7 +30713,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<ExecutableResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<ExecutableResourceHandle>(
@@ -30675,7 +30740,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<ExecutableResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<ExecutableResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -30888,7 +30953,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<ExecutableResource> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<ExecutableResource> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -30938,7 +31003,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<ExecutableResource> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<ExecutableResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -30965,7 +31030,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<ExecutableResource> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<ExecutableResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -30992,7 +31057,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<ExecutableResource> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -31051,7 +31116,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<ExecutableResource> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -31083,7 +31148,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<ExecutableResource> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -31192,7 +31257,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<ExecutableResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<ExecutableResourceHandle>(
@@ -31254,7 +31319,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<ExecutableResource> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<ExecutableResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -31275,7 +31340,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<ExecutableResource> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<ExecutableResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -31356,7 +31421,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<ExecutableResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -31894,7 +31959,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<ExecutableResource> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -31965,7 +32030,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<ExecutableResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -32079,7 +32144,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<ExecutableResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<ExecutableResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -32313,7 +32378,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<ExecutableResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -32647,7 +32712,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<ExecutableResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -32669,7 +32734,7 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<ExecutableResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ExecutableResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -32747,8 +32812,8 @@ class ExecutableResourcePromiseImpl implements ExecutableResourcePromise {
         return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.withDockerfileBaseImage(options)), this._client);
     }
 
-    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): ExecutableResourcePromise {
-        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.publishAsDockerFile(configure)), this._client);
+    publishAsDockerFile(options?: PublishAsDockerFileOptions): ExecutableResourcePromise {
+        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.publishAsDockerFile(options)), this._client);
     }
 
     withExecutableCommand(command: string): ExecutableResourcePromise {
@@ -33807,7 +33872,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<ExternalServiceResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<ExternalServiceResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -33842,7 +33907,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<ExternalServiceResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<ExternalServiceResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -33866,7 +33931,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<ExternalServiceResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<ExternalServiceResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<ExternalServiceResourceHandle>(
@@ -33893,7 +33958,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<ExternalServiceResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<ExternalServiceResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -34028,7 +34093,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<ExternalServiceResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<ExternalServiceResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<ExternalServiceResourceHandle>(
@@ -34444,7 +34509,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<ExternalServiceResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<ExternalServiceResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -34486,7 +34551,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<ExternalServiceResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<ExternalServiceResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -34696,7 +34761,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<ExternalServiceResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<ExternalServiceResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -34995,7 +35060,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<ExternalServiceResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ExternalServiceResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -35017,7 +35082,7 @@ class ExternalServiceResourceImpl extends ResourceBuilderBase<ExternalServiceRes
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<ExternalServiceResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ExternalServiceResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -35363,6 +35428,20 @@ export interface ParameterResource {
      */
     withDescription(description: string, options?: WithDescriptionOptions): ParameterResourcePromise;
     /**
+     * Marks the parameter resource as optional.
+     *
+     * Optional parameters that do not have values are not prompted for during run or publish operations.
+     * When referenced as environment variables or other value providers, unset optional parameters resolve to `null`.
+     * @returns The configured resource builder.
+     */
+    withOptional(): ParameterResourcePromise;
+    /**
+     * Sets whether the parameter resource requires a value.
+     * @param options Additional options.
+     * @returns The configured resource builder.
+     */
+    withRequired(options?: WithRequiredOptions): ParameterResourcePromise;
+    /**
      * Sets a custom input for the parameter resource from a polyglot app host.
      * @param options Options used to customize the input for the parameter.
      * @returns Resource builder for the parameter.
@@ -35593,6 +35672,23 @@ export interface ParameterResource {
      * @returns The execution configuration builder.
      */
     createExecutionConfiguration(): ExecutionConfigurationBuilderPromise;
+    /**
+     * Gets the current value for this parameter without waiting for unresolved input.
+     *
+     * This method returns `null` for unresolved parameters, parameters with initialization errors, and optional
+     * parameters that resolved without a value.
+     * @returns The current parameter value, or `null` if the parameter does not currently have a non-empty value.
+     */
+    tryGetCurrentValue(): Promise<string | null>;
+    /**
+     * Sets or replaces the value for this parameter.
+     *
+     * Setting a value directly on the resource updates dashboard state after the resource has been observed by the host.
+     * It does not save the value to deployment state. Required parameters set to `null` or an empty string
+     * are faulted with `MissingParameterValueException`, while optional parameters can be cleared to `null`.
+     * @param options Additional options.
+     */
+    setValueAsync(options?: SetValueAsyncOptions): Promise<void>;
     /**
      * Configures container build options for a compute resource using an async callback.
      * @param callback An async callback to configure container build options.
@@ -35693,6 +35789,20 @@ export interface ParameterResourcePromise extends PromiseLike<ParameterResource>
      */
     withDescription(description: string, options?: WithDescriptionOptions): ParameterResourcePromise;
     /**
+     * Marks the parameter resource as optional.
+     *
+     * Optional parameters that do not have values are not prompted for during run or publish operations.
+     * When referenced as environment variables or other value providers, unset optional parameters resolve to `null`.
+     * @returns The configured resource builder.
+     */
+    withOptional(): ParameterResourcePromise;
+    /**
+     * Sets whether the parameter resource requires a value.
+     * @param options Additional options.
+     * @returns The configured resource builder.
+     */
+    withRequired(options?: WithRequiredOptions): ParameterResourcePromise;
+    /**
      * Sets a custom input for the parameter resource from a polyglot app host.
      * @param options Options used to customize the input for the parameter.
      * @returns Resource builder for the parameter.
@@ -35924,6 +36034,23 @@ export interface ParameterResourcePromise extends PromiseLike<ParameterResource>
      */
     createExecutionConfiguration(): ExecutionConfigurationBuilderPromise;
     /**
+     * Gets the current value for this parameter without waiting for unresolved input.
+     *
+     * This method returns `null` for unresolved parameters, parameters with initialization errors, and optional
+     * parameters that resolved without a value.
+     * @returns The current parameter value, or `null` if the parameter does not currently have a non-empty value.
+     */
+    tryGetCurrentValue(): Promise<string | null>;
+    /**
+     * Sets or replaces the value for this parameter.
+     *
+     * Setting a value directly on the resource updates dashboard state after the resource has been observed by the host.
+     * It does not save the value to deployment state. Required parameters set to `null` or an empty string
+     * are faulted with `MissingParameterValueException`, while optional parameters can be cleared to `null`.
+     * @param options Additional options.
+     */
+    setValueAsync(options?: SetValueAsyncOptions): Promise<void>;
+    /**
      * Configures container build options for a compute resource using an async callback.
      * @param callback An async callback to configure container build options.
      * @returns A reference to the `IResourceBuilder`1`.
@@ -36021,7 +36148,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<ParameterResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -36078,6 +36205,48 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
+    private async _withOptionalInternal(): Promise<ParameterResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle };
+        const result = await this._client.invokeCapability<ParameterResourceHandle>(
+            'Aspire.Hosting/withOptional',
+            rpcArgs
+        );
+        return new ParameterResourceImpl(result, this._client);
+    }
+
+    /**
+     * Marks the parameter resource as optional.
+     *
+     * Optional parameters that do not have values are not prompted for during run or publish operations.
+     * When referenced as environment variables or other value providers, unset optional parameters resolve to `null`.
+     * @returns The configured resource builder.
+     */
+    withOptional(): ParameterResourcePromise {
+        return new ParameterResourcePromiseImpl(this._withOptionalInternal(), this._client);
+    }
+
+    /** @internal */
+    private async _withRequiredInternal(required?: boolean): Promise<ParameterResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle };
+        if (required !== undefined) rpcArgs.required = required;
+        const result = await this._client.invokeCapability<ParameterResourceHandle>(
+            'Aspire.Hosting/withRequired',
+            rpcArgs
+        );
+        return new ParameterResourceImpl(result, this._client);
+    }
+
+    /**
+     * Sets whether the parameter resource requires a value.
+     * @param options Additional options.
+     * @returns The configured resource builder.
+     */
+    withRequired(options?: WithRequiredOptions): ParameterResourcePromise {
+        const required = options?.required;
+        return new ParameterResourcePromiseImpl(this._withRequiredInternal(required), this._client);
+    }
+
+    /** @internal */
     private async _withCustomInputInternal(options: ParameterCustomInputOptions): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, options };
         const result = await this._client.invokeCapability<ParameterResourceHandle>(
@@ -36097,7 +36266,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<ParameterResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<ParameterResourceHandle>(
@@ -36124,7 +36293,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<ParameterResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<ParameterResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -36259,7 +36428,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<ParameterResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<ParameterResourceHandle>(
@@ -36675,7 +36844,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<ParameterResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -36717,7 +36886,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<ParameterResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<ParameterResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -36902,6 +37071,41 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
         return new ExecutionConfigurationBuilderPromiseImpl(promise, this._client);
     }
 
+    /**
+     * Gets the current value for this parameter without waiting for unresolved input.
+     *
+     * This method returns `null` for unresolved parameters, parameters with initialization errors, and optional
+     * parameters that resolved without a value.
+     * @returns The current parameter value, or `null` if the parameter does not currently have a non-empty value.
+     */
+    async tryGetCurrentValue(): Promise<string | null> {
+        const rpcArgs: Record<string, unknown> = { context: this._handle };
+        return await this._client.invokeCapability<string | null>(
+            'Aspire.Hosting.ApplicationModel/ParameterResource.tryGetCurrentValue',
+            rpcArgs
+        );
+    }
+
+    /**
+     * Sets or replaces the value for this parameter.
+     *
+     * Setting a value directly on the resource updates dashboard state after the resource has been observed by the host.
+     * It does not save the value to deployment state. Required parameters set to `null` or an empty string
+     * are faulted with `MissingParameterValueException`, while optional parameters can be cleared to `null`.
+     * @param options Additional options.
+     */
+    async setValueAsync(options?: SetValueAsyncOptions): Promise<void> {
+        const value = options?.value;
+        const cancellationToken = options?.cancellationToken;
+        const rpcArgs: Record<string, unknown> = { context: this._handle };
+        if (value !== undefined) rpcArgs.value = value;
+        if (cancellationToken !== undefined) rpcArgs.cancellationToken = CancellationToken.fromValue(cancellationToken);
+        return await this._client.invokeCapability<void>(
+            'Aspire.Hosting.ApplicationModel/ParameterResource.setValueAsync',
+            rpcArgs
+        );
+    }
+
     /** @internal */
     private async _withContainerBuildOptionsInternal(callback: (arg: ContainerBuildOptionsCallbackContext) => Promise<void>): Promise<ParameterResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
@@ -36927,7 +37131,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<ParameterResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -37226,7 +37430,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<ParameterResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -37248,7 +37452,7 @@ class ParameterResourceImpl extends ResourceBuilderBase<ParameterResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<ParameterResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ParameterResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -37328,6 +37532,14 @@ class ParameterResourcePromiseImpl implements ParameterResourcePromise {
 
     withDescription(description: string, options?: WithDescriptionOptions): ParameterResourcePromise {
         return new ParameterResourcePromiseImpl(this._promise.then(obj => obj.withDescription(description, options)), this._client);
+    }
+
+    withOptional(): ParameterResourcePromise {
+        return new ParameterResourcePromiseImpl(this._promise.then(obj => obj.withOptional()), this._client);
+    }
+
+    withRequired(options?: WithRequiredOptions): ParameterResourcePromise {
+        return new ParameterResourcePromiseImpl(this._promise.then(obj => obj.withRequired(options)), this._client);
     }
 
     withCustomInput(options: ParameterCustomInputOptions): ParameterResourcePromise {
@@ -37460,6 +37672,14 @@ class ParameterResourcePromiseImpl implements ParameterResourcePromise {
 
     createExecutionConfiguration(): ExecutionConfigurationBuilderPromise {
         return new ExecutionConfigurationBuilderPromiseImpl(this._promise.then(obj => obj.createExecutionConfiguration()), this._client);
+    }
+
+    tryGetCurrentValue(): Promise<string | null> {
+        return this._promise.then(obj => obj.tryGetCurrentValue());
+    }
+
+    setValueAsync(options?: SetValueAsyncOptions): Promise<void> {
+        return this._promise.then(obj => obj.setValueAsync(options));
     }
 
     withContainerBuildOptions(callback: (arg: ContainerBuildOptionsCallbackContext) => Promise<void>): ParameterResourcePromise {
@@ -38844,7 +39064,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<ProjectResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -38879,7 +39099,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<ProjectResource> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -38905,7 +39125,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<ProjectResource> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<ProjectResourceHandle>(
@@ -38992,7 +39212,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<ProjectResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<ProjectResourceHandle>(
@@ -39019,7 +39239,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<ProjectResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<ProjectResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -39232,7 +39452,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<ProjectResource> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<ProjectResource> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -39282,7 +39502,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<ProjectResource> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<ProjectResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -39309,7 +39529,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<ProjectResource> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<ProjectResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -39336,7 +39556,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<ProjectResource> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -39395,7 +39615,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<ProjectResource> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -39427,7 +39647,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<ProjectResource> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -39536,7 +39756,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<ProjectResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<ProjectResourceHandle>(
@@ -39618,7 +39838,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<ProjectResource> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<ProjectResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -39639,7 +39859,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<ProjectResource> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<ProjectResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -39720,7 +39940,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<ProjectResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -40258,7 +40478,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<ProjectResource> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -40329,7 +40549,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<ProjectResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -40443,7 +40663,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<ProjectResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<ProjectResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -40696,7 +40916,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<ProjectResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -41030,7 +41250,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<ProjectResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -41052,7 +41272,7 @@ class ProjectResourceImpl extends ResourceBuilderBase<ProjectResourceHandle> imp
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<ProjectResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<ProjectResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -41553,10 +41773,10 @@ export interface TestDatabaseResource {
     withImageTag(tag: string): TestDatabaseResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestDatabaseResourcePromise;
+    withImageRegistry(options?: WithImageRegistryOptions): TestDatabaseResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -42362,10 +42582,10 @@ export interface TestDatabaseResourcePromise extends PromiseLike<TestDatabaseRes
     withImageTag(tag: string): TestDatabaseResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestDatabaseResourcePromise;
+    withImageRegistry(options?: WithImageRegistryOptions): TestDatabaseResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -43233,8 +43453,9 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withImageRegistryInternal(registry: string): Promise<TestDatabaseResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, registry };
+    private async _withImageRegistryInternal(registry?: string | null): Promise<TestDatabaseResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle };
+        if (registry !== undefined) rpcArgs.registry = registry;
         const result = await this._client.invokeCapability<TestDatabaseResourceHandle>(
             'Aspire.Hosting/withImageRegistry',
             rpcArgs
@@ -43244,15 +43465,16 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
 
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestDatabaseResourcePromise {
+    withImageRegistry(options?: WithImageRegistryOptions): TestDatabaseResourcePromise {
+        const registry = options?.registry;
         return new TestDatabaseResourcePromiseImpl(this._withImageRegistryInternal(registry), this._client);
     }
 
     /** @internal */
-    private async _withImageInternal(image: string, tag?: string): Promise<TestDatabaseResource> {
+    private async _withImageInternal(image: string, tag?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, image };
         if (tag !== undefined) rpcArgs.tag = tag;
         const result = await this._client.invokeCapability<TestDatabaseResourceHandle>(
@@ -43378,7 +43600,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withDockerfileInternal(contextPath: string, dockerfilePath?: string, stage?: string): Promise<TestDatabaseResource> {
+    private async _withDockerfileInternal(contextPath: string, dockerfilePath?: string | null, stage?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, contextPath };
         if (dockerfilePath !== undefined) rpcArgs.dockerfilePath = dockerfilePath;
         if (stage !== undefined) rpcArgs.stage = stage;
@@ -43402,7 +43624,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withDockerfileFactoryInternal(contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string): Promise<TestDatabaseResource> {
+    private async _withDockerfileFactoryInternal(contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string | null): Promise<TestDatabaseResource> {
         const dockerfileFactoryId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileFactoryContextHandle;
             const arg = new DockerfileFactoryContextImpl(argHandle, this._client);
@@ -43512,7 +43734,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withContainerCertificatePathsInternal(customCertificatesDestination?: string, defaultCertificateBundlePaths?: string[], defaultCertificateDirectoryPaths?: string[]): Promise<TestDatabaseResource> {
+    private async _withContainerCertificatePathsInternal(customCertificatesDestination?: string | null, defaultCertificateBundlePaths?: string[], defaultCertificateDirectoryPaths?: string[]): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (customCertificatesDestination !== undefined) rpcArgs.customCertificatesDestination = customCertificatesDestination;
         if (defaultCertificateBundlePaths !== undefined) rpcArgs.defaultCertificateBundlePaths = defaultCertificateBundlePaths;
@@ -43594,7 +43816,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withDockerfileBuilderInternal(contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string): Promise<TestDatabaseResource> {
+    private async _withDockerfileBuilderInternal(contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string | null): Promise<TestDatabaseResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileBuilderCallbackContextHandle;
             const arg = new DockerfileBuilderCallbackContextImpl(argHandle, this._client);
@@ -43642,7 +43864,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<TestDatabaseResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -43701,7 +43923,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<TestDatabaseResource> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -43727,7 +43949,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<TestDatabaseResource> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<TestDatabaseResourceHandle>(
@@ -43768,7 +43990,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<TestDatabaseResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<TestDatabaseResourceHandle>(
@@ -43795,7 +44017,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<TestDatabaseResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<TestDatabaseResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -44008,7 +44230,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<TestDatabaseResource> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<TestDatabaseResource> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -44058,7 +44280,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<TestDatabaseResource> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<TestDatabaseResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -44085,7 +44307,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<TestDatabaseResource> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<TestDatabaseResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -44112,7 +44334,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<TestDatabaseResource> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -44171,7 +44393,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<TestDatabaseResource> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -44203,7 +44425,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<TestDatabaseResource> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -44312,7 +44534,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<TestDatabaseResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<TestDatabaseResourceHandle>(
@@ -44374,7 +44596,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<TestDatabaseResource> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<TestDatabaseResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -44395,7 +44617,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<TestDatabaseResource> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<TestDatabaseResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -44476,7 +44698,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<TestDatabaseResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -45014,7 +45236,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<TestDatabaseResource> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -45085,7 +45307,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<TestDatabaseResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -45199,7 +45421,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<TestDatabaseResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<TestDatabaseResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -45257,7 +45479,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withVolumeInternal(target: string, name?: string, isReadOnly?: boolean): Promise<TestDatabaseResource> {
+    private async _withVolumeInternal(target: string, name?: string | null, isReadOnly?: boolean): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { resource: this._handle, target };
         if (name !== undefined) rpcArgs.name = name;
         if (isReadOnly !== undefined) rpcArgs.isReadOnly = isReadOnly;
@@ -45464,7 +45686,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<TestDatabaseResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -45798,7 +46020,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<TestDatabaseResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -45820,7 +46042,7 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<TestDatabaseResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -45906,8 +46128,8 @@ class TestDatabaseResourcePromiseImpl implements TestDatabaseResourcePromise {
         return new TestDatabaseResourcePromiseImpl(this._promise.then(obj => obj.withImageTag(tag)), this._client);
     }
 
-    withImageRegistry(registry: string): TestDatabaseResourcePromise {
-        return new TestDatabaseResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(registry)), this._client);
+    withImageRegistry(options?: WithImageRegistryOptions): TestDatabaseResourcePromise {
+        return new TestDatabaseResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(options)), this._client);
     }
 
     withImage(image: string, options?: WithImageOptions): TestDatabaseResourcePromise {
@@ -46389,10 +46611,10 @@ export interface TestRedisResource {
     withImageTag(tag: string): TestRedisResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestRedisResourcePromise;
+    withImageRegistry(options?: WithImageRegistryOptions): TestRedisResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -47262,10 +47484,10 @@ export interface TestRedisResourcePromise extends PromiseLike<TestRedisResource>
     withImageTag(tag: string): TestRedisResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestRedisResourcePromise;
+    withImageRegistry(options?: WithImageRegistryOptions): TestRedisResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -48197,8 +48419,9 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withImageRegistryInternal(registry: string): Promise<TestRedisResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, registry };
+    private async _withImageRegistryInternal(registry?: string | null): Promise<TestRedisResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle };
+        if (registry !== undefined) rpcArgs.registry = registry;
         const result = await this._client.invokeCapability<TestRedisResourceHandle>(
             'Aspire.Hosting/withImageRegistry',
             rpcArgs
@@ -48208,15 +48431,16 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
 
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestRedisResourcePromise {
+    withImageRegistry(options?: WithImageRegistryOptions): TestRedisResourcePromise {
+        const registry = options?.registry;
         return new TestRedisResourcePromiseImpl(this._withImageRegistryInternal(registry), this._client);
     }
 
     /** @internal */
-    private async _withImageInternal(image: string, tag?: string): Promise<TestRedisResource> {
+    private async _withImageInternal(image: string, tag?: string | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, image };
         if (tag !== undefined) rpcArgs.tag = tag;
         const result = await this._client.invokeCapability<TestRedisResourceHandle>(
@@ -48342,7 +48566,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileInternal(contextPath: string, dockerfilePath?: string, stage?: string): Promise<TestRedisResource> {
+    private async _withDockerfileInternal(contextPath: string, dockerfilePath?: string | null, stage?: string | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, contextPath };
         if (dockerfilePath !== undefined) rpcArgs.dockerfilePath = dockerfilePath;
         if (stage !== undefined) rpcArgs.stage = stage;
@@ -48366,7 +48590,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileFactoryInternal(contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string): Promise<TestRedisResource> {
+    private async _withDockerfileFactoryInternal(contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string | null): Promise<TestRedisResource> {
         const dockerfileFactoryId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileFactoryContextHandle;
             const arg = new DockerfileFactoryContextImpl(argHandle, this._client);
@@ -48476,7 +48700,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withContainerCertificatePathsInternal(customCertificatesDestination?: string, defaultCertificateBundlePaths?: string[], defaultCertificateDirectoryPaths?: string[]): Promise<TestRedisResource> {
+    private async _withContainerCertificatePathsInternal(customCertificatesDestination?: string | null, defaultCertificateBundlePaths?: string[], defaultCertificateDirectoryPaths?: string[]): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (customCertificatesDestination !== undefined) rpcArgs.customCertificatesDestination = customCertificatesDestination;
         if (defaultCertificateBundlePaths !== undefined) rpcArgs.defaultCertificateBundlePaths = defaultCertificateBundlePaths;
@@ -48558,7 +48782,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileBuilderInternal(contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string): Promise<TestRedisResource> {
+    private async _withDockerfileBuilderInternal(contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string | null): Promise<TestRedisResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileBuilderCallbackContextHandle;
             const arg = new DockerfileBuilderCallbackContextImpl(argHandle, this._client);
@@ -48606,7 +48830,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<TestRedisResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -48665,7 +48889,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<TestRedisResource> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -48691,7 +48915,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<TestRedisResource> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<TestRedisResourceHandle>(
@@ -48732,7 +48956,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<TestRedisResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<TestRedisResourceHandle>(
@@ -48759,7 +48983,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<TestRedisResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<TestRedisResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -48992,7 +49216,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<TestRedisResource> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<TestRedisResource> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -49058,7 +49282,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<TestRedisResource> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<TestRedisResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -49085,7 +49309,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<TestRedisResource> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<TestRedisResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -49112,7 +49336,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<TestRedisResource> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -49171,7 +49395,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<TestRedisResource> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -49203,7 +49427,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<TestRedisResource> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -49312,7 +49536,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<TestRedisResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<TestRedisResourceHandle>(
@@ -49374,7 +49598,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<TestRedisResource> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<TestRedisResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -49395,7 +49619,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<TestRedisResource> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<TestRedisResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -49476,7 +49700,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<TestRedisResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -50014,7 +50238,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<TestRedisResource> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -50085,7 +50309,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<TestRedisResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -50199,7 +50423,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<TestRedisResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<TestRedisResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -50257,7 +50481,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withVolumeInternal(target: string, name?: string, isReadOnly?: boolean): Promise<TestRedisResource> {
+    private async _withVolumeInternal(target: string, name?: string | null, isReadOnly?: boolean): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { resource: this._handle, target };
         if (name !== undefined) rpcArgs.name = name;
         if (isReadOnly !== undefined) rpcArgs.isReadOnly = isReadOnly;
@@ -50488,7 +50712,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _addTestChildDatabaseInternal(name: string, databaseName?: string): Promise<TestDatabaseResource> {
+    private async _addTestChildDatabaseInternal(name: string, databaseName?: string | null): Promise<TestDatabaseResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, name };
         if (databaseName !== undefined) rpcArgs.databaseName = databaseName;
         const result = await this._client.invokeCapability<TestDatabaseResourceHandle>(
@@ -50531,7 +50755,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<TestRedisResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -50927,7 +51151,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withDataVolumeInternal(name?: string, isReadOnly?: boolean): Promise<TestRedisResource> {
+    private async _withDataVolumeInternal(name?: string | null, isReadOnly?: boolean): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (name !== undefined) rpcArgs.name = name;
         if (isReadOnly !== undefined) rpcArgs.isReadOnly = isReadOnly;
@@ -51009,7 +51233,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<TestRedisResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -51031,7 +51255,7 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<TestRedisResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<TestRedisResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -51117,8 +51341,8 @@ class TestRedisResourcePromiseImpl implements TestRedisResourcePromise {
         return new TestRedisResourcePromiseImpl(this._promise.then(obj => obj.withImageTag(tag)), this._client);
     }
 
-    withImageRegistry(registry: string): TestRedisResourcePromise {
-        return new TestRedisResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(registry)), this._client);
+    withImageRegistry(options?: WithImageRegistryOptions): TestRedisResourcePromise {
+        return new TestRedisResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(options)), this._client);
     }
 
     withImage(image: string, options?: WithImageOptions): TestRedisResourcePromise {
@@ -51660,10 +51884,10 @@ export interface TestVaultResource {
     withImageTag(tag: string): TestVaultResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestVaultResourcePromise;
+    withImageRegistry(options?: WithImageRegistryOptions): TestVaultResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -52471,10 +52695,10 @@ export interface TestVaultResourcePromise extends PromiseLike<TestVaultResource>
     withImageTag(tag: string): TestVaultResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestVaultResourcePromise;
+    withImageRegistry(options?: WithImageRegistryOptions): TestVaultResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -53344,8 +53568,9 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withImageRegistryInternal(registry: string): Promise<TestVaultResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, registry };
+    private async _withImageRegistryInternal(registry?: string | null): Promise<TestVaultResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle };
+        if (registry !== undefined) rpcArgs.registry = registry;
         const result = await this._client.invokeCapability<TestVaultResourceHandle>(
             'Aspire.Hosting/withImageRegistry',
             rpcArgs
@@ -53355,15 +53580,16 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
 
     /**
      * Allows overriding the image registry on a container.
-     * @param registry Registry value.
+     * @param options Additional options.
      * @returns The resource builder.
      */
-    withImageRegistry(registry: string): TestVaultResourcePromise {
+    withImageRegistry(options?: WithImageRegistryOptions): TestVaultResourcePromise {
+        const registry = options?.registry;
         return new TestVaultResourcePromiseImpl(this._withImageRegistryInternal(registry), this._client);
     }
 
     /** @internal */
-    private async _withImageInternal(image: string, tag?: string): Promise<TestVaultResource> {
+    private async _withImageInternal(image: string, tag?: string | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, image };
         if (tag !== undefined) rpcArgs.tag = tag;
         const result = await this._client.invokeCapability<TestVaultResourceHandle>(
@@ -53489,7 +53715,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileInternal(contextPath: string, dockerfilePath?: string, stage?: string): Promise<TestVaultResource> {
+    private async _withDockerfileInternal(contextPath: string, dockerfilePath?: string | null, stage?: string | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, contextPath };
         if (dockerfilePath !== undefined) rpcArgs.dockerfilePath = dockerfilePath;
         if (stage !== undefined) rpcArgs.stage = stage;
@@ -53513,7 +53739,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileFactoryInternal(contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string): Promise<TestVaultResource> {
+    private async _withDockerfileFactoryInternal(contextPath: string, dockerfileFactory: (arg: DockerfileFactoryContext) => Promise<string>, stage?: string | null): Promise<TestVaultResource> {
         const dockerfileFactoryId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileFactoryContextHandle;
             const arg = new DockerfileFactoryContextImpl(argHandle, this._client);
@@ -53623,7 +53849,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withContainerCertificatePathsInternal(customCertificatesDestination?: string, defaultCertificateBundlePaths?: string[], defaultCertificateDirectoryPaths?: string[]): Promise<TestVaultResource> {
+    private async _withContainerCertificatePathsInternal(customCertificatesDestination?: string | null, defaultCertificateBundlePaths?: string[], defaultCertificateDirectoryPaths?: string[]): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (customCertificatesDestination !== undefined) rpcArgs.customCertificatesDestination = customCertificatesDestination;
         if (defaultCertificateBundlePaths !== undefined) rpcArgs.defaultCertificateBundlePaths = defaultCertificateBundlePaths;
@@ -53705,7 +53931,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileBuilderInternal(contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string): Promise<TestVaultResource> {
+    private async _withDockerfileBuilderInternal(contextPath: string, callback: (arg: DockerfileBuilderCallbackContext) => Promise<void>, stage?: string | null): Promise<TestVaultResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as DockerfileBuilderCallbackContextHandle;
             const arg = new DockerfileBuilderCallbackContextImpl(argHandle, this._client);
@@ -53753,7 +53979,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<TestVaultResource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -53812,7 +54038,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<TestVaultResource> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -53838,7 +54064,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<TestVaultResource> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<TestVaultResourceHandle>(
@@ -53879,7 +54105,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<TestVaultResource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<TestVaultResourceHandle>(
@@ -53906,7 +54132,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<TestVaultResource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<TestVaultResource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -54119,7 +54345,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<TestVaultResource> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<TestVaultResource> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -54169,7 +54395,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<TestVaultResource> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<TestVaultResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -54196,7 +54422,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<TestVaultResource> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<TestVaultResource> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -54223,7 +54449,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<TestVaultResource> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -54282,7 +54508,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<TestVaultResource> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -54314,7 +54540,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<TestVaultResource> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -54423,7 +54649,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<TestVaultResource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<TestVaultResourceHandle>(
@@ -54485,7 +54711,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<TestVaultResource> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<TestVaultResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -54506,7 +54732,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<TestVaultResource> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<TestVaultResource> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -54587,7 +54813,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<TestVaultResource> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -55125,7 +55351,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<TestVaultResource> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -55196,7 +55422,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<TestVaultResource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -55310,7 +55536,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<TestVaultResource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<TestVaultResource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -55368,7 +55594,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withVolumeInternal(target: string, name?: string, isReadOnly?: boolean): Promise<TestVaultResource> {
+    private async _withVolumeInternal(target: string, name?: string | null, isReadOnly?: boolean): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { resource: this._handle, target };
         if (name !== undefined) rpcArgs.name = name;
         if (isReadOnly !== undefined) rpcArgs.isReadOnly = isReadOnly;
@@ -55575,7 +55801,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<TestVaultResource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -55924,7 +56150,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<TestVaultResource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -55946,7 +56172,7 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<TestVaultResource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<TestVaultResource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -56032,8 +56258,8 @@ class TestVaultResourcePromiseImpl implements TestVaultResourcePromise {
         return new TestVaultResourcePromiseImpl(this._promise.then(obj => obj.withImageTag(tag)), this._client);
     }
 
-    withImageRegistry(registry: string): TestVaultResourcePromise {
-        return new TestVaultResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(registry)), this._client);
+    withImageRegistry(options?: WithImageRegistryOptions): TestVaultResourcePromise {
+        return new TestVaultResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(options)), this._client);
     }
 
     withImage(image: string, options?: WithImageOptions): TestVaultResourcePromise {
@@ -57475,7 +57701,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withDockerfileBaseImageInternal(buildImage?: string, runtimeImage?: string): Promise<Resource> {
+    private async _withDockerfileBaseImageInternal(buildImage?: string | null, runtimeImage?: string | null): Promise<Resource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (buildImage !== undefined) rpcArgs.buildImage = buildImage;
         if (runtimeImage !== undefined) rpcArgs.runtimeImage = runtimeImage;
@@ -57510,7 +57736,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withRequiredCommandInternal(command: string, helpLink?: string): Promise<Resource> {
+    private async _withRequiredCommandInternal(command: string, helpLink?: string | null): Promise<Resource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, command };
         if (helpLink !== undefined) rpcArgs.helpLink = helpLink;
         const result = await this._client.invokeCapability<IResourceHandle>(
@@ -57537,7 +57763,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string): Promise<Resource> {
+    private async _withRequiredCommandValidationInternal(command: string, validationCallback: (arg: RequiredCommandValidationContext) => Promise<RequiredCommandValidationResult>, helpLink?: string | null): Promise<Resource> {
         const validationCallbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as RequiredCommandValidationContextHandle;
             const arg = new RequiredCommandValidationContextImpl(argHandle, this._client);
@@ -57672,7 +57898,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string): Promise<Resource> {
+    private async _withUrlInternal(url: string | ReferenceExpression, displayText?: string | null): Promise<Resource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, url };
         if (displayText !== undefined) rpcArgs.displayText = displayText;
         const result = await this._client.invokeCapability<IResourceHandle>(
@@ -58088,7 +58314,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withHiddenOnCompletionInternal(exitCode?: number, exitCodes?: number[]): Promise<Resource> {
+    private async _withHiddenOnCompletionInternal(exitCode?: number | null, exitCodes?: number[]): Promise<Resource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (exitCode !== undefined) rpcArgs.exitCode = exitCode;
         if (exitCodes !== undefined) rpcArgs.exitCodes = exitCodes;
@@ -58130,7 +58356,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string): Promise<Resource> {
+    private async _withPipelineStepFactoryInternal(stepName: string, callback: (arg: PipelineStepContext) => Promise<void>, dependsOn?: string[], requiredBy?: string[], tags?: string[], description?: string | null): Promise<Resource> {
         const callbackId = registerCallback(async (argData: unknown) => {
             const argHandle = wrapIfHandle(argData) as PipelineStepContextHandle;
             const arg = new PipelineStepContextImpl(argHandle, this._client);
@@ -58340,7 +58566,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withOptionalStringInternal(value?: string, enabled?: boolean): Promise<Resource> {
+    private async _withOptionalStringInternal(value?: string | null, enabled?: boolean): Promise<Resource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (value !== undefined) rpcArgs.value = value;
         if (enabled !== undefined) rpcArgs.enabled = enabled;
@@ -58639,7 +58865,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number): Promise<Resource> {
+    private async _withMergeLoggingInternal(logLevel: string, enableConsole?: boolean, maxFiles?: number | null): Promise<Resource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -58661,7 +58887,7 @@ class ResourceImpl extends ResourceBuilderBase<IResourceHandle> implements Resou
     }
 
     /** @internal */
-    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number): Promise<Resource> {
+    private async _withMergeLoggingPathInternal(logLevel: string, logPath: string, enableConsole?: boolean, maxFiles?: number | null): Promise<Resource> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, logLevel, logPath };
         if (enableConsole !== undefined) rpcArgs.enableConsole = enableConsole;
         if (maxFiles !== undefined) rpcArgs.maxFiles = maxFiles;
@@ -59609,7 +59835,7 @@ class ResourceWithEndpointsImpl extends ResourceBuilderBase<IResourceWithEndpoin
     }
 
     /** @internal */
-    private async _withMcpServerInternal(path?: string, endpointName?: string): Promise<ResourceWithEndpoints> {
+    private async _withMcpServerInternal(path?: string | null, endpointName?: string | null): Promise<ResourceWithEndpoints> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (endpointName !== undefined) rpcArgs.endpointName = endpointName;
@@ -59660,7 +59886,7 @@ class ResourceWithEndpointsImpl extends ResourceBuilderBase<IResourceWithEndpoin
     }
 
     /** @internal */
-    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<ResourceWithEndpoints> {
+    private async _withHttpEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<ResourceWithEndpoints> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -59687,7 +59913,7 @@ class ResourceWithEndpointsImpl extends ResourceBuilderBase<IResourceWithEndpoin
     }
 
     /** @internal */
-    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string, createIfNotExists?: boolean): Promise<ResourceWithEndpoints> {
+    private async _withHttpsEndpointCallbackInternal(callback: (obj: EndpointUpdateContext) => Promise<void>, name?: string | null, createIfNotExists?: boolean): Promise<ResourceWithEndpoints> {
         const callbackId = registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as EndpointUpdateContextHandle;
             const obj = new EndpointUpdateContextImpl(objHandle, this._client);
@@ -59714,7 +59940,7 @@ class ResourceWithEndpointsImpl extends ResourceBuilderBase<IResourceWithEndpoin
     }
 
     /** @internal */
-    private async _withEndpointInternal(port?: number, targetPort?: number, scheme?: string, name?: string, env?: string, isProxied?: boolean, isExternal?: boolean, protocol?: ProtocolType): Promise<ResourceWithEndpoints> {
+    private async _withEndpointInternal(port?: number | null, targetPort?: number | null, scheme?: string | null, name?: string | null, env?: string | null, isProxied?: boolean | null, isExternal?: boolean | null, protocol?: ProtocolType | null): Promise<ResourceWithEndpoints> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -59773,7 +59999,7 @@ class ResourceWithEndpointsImpl extends ResourceBuilderBase<IResourceWithEndpoin
     }
 
     /** @internal */
-    private async _withHttpEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<ResourceWithEndpoints> {
+    private async _withHttpEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<ResourceWithEndpoints> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -59805,7 +60031,7 @@ class ResourceWithEndpointsImpl extends ResourceBuilderBase<IResourceWithEndpoin
     }
 
     /** @internal */
-    private async _withHttpsEndpointInternal(port?: number, targetPort?: number, name?: string, env?: string, isProxied?: boolean): Promise<ResourceWithEndpoints> {
+    private async _withHttpsEndpointInternal(port?: number | null, targetPort?: number | null, name?: string | null, env?: string | null, isProxied?: boolean | null): Promise<ResourceWithEndpoints> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (port !== undefined) rpcArgs.port = port;
         if (targetPort !== undefined) rpcArgs.targetPort = targetPort;
@@ -59890,7 +60116,7 @@ class ResourceWithEndpointsImpl extends ResourceBuilderBase<IResourceWithEndpoin
     }
 
     /** @internal */
-    private async _withHttpHealthCheckInternal(path?: string, statusCode?: number, endpointName?: string): Promise<ResourceWithEndpoints> {
+    private async _withHttpHealthCheckInternal(path?: string | null, statusCode?: number | null, endpointName?: string | null): Promise<ResourceWithEndpoints> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (path !== undefined) rpcArgs.path = path;
         if (statusCode !== undefined) rpcArgs.statusCode = statusCode;
@@ -59971,7 +60197,7 @@ class ResourceWithEndpointsImpl extends ResourceBuilderBase<IResourceWithEndpoin
     }
 
     /** @internal */
-    private async _withHttpProbeInternal(probeType: ProbeType, path?: string, initialDelaySeconds?: number, periodSeconds?: number, timeoutSeconds?: number, failureThreshold?: number, successThreshold?: number, endpointName?: string): Promise<ResourceWithEndpoints> {
+    private async _withHttpProbeInternal(probeType: ProbeType, path?: string | null, initialDelaySeconds?: number | null, periodSeconds?: number | null, timeoutSeconds?: number | null, failureThreshold?: number | null, successThreshold?: number | null, endpointName?: string | null): Promise<ResourceWithEndpoints> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle, probeType };
         if (path !== undefined) rpcArgs.path = path;
         if (initialDelaySeconds !== undefined) rpcArgs.initialDelaySeconds = initialDelaySeconds;
@@ -60354,7 +60580,7 @@ class ResourceWithEnvironmentImpl extends ResourceBuilderBase<IResourceWithEnvir
     }
 
     /** @internal */
-    private async _withOtlpExporterInternal(protocol?: OtlpProtocol): Promise<ResourceWithEnvironment> {
+    private async _withOtlpExporterInternal(protocol?: OtlpProtocol | null): Promise<ResourceWithEnvironment> {
         const rpcArgs: Record<string, unknown> = { builder: this._handle };
         if (protocol !== undefined) rpcArgs.protocol = protocol;
         const result = await this._client.invokeCapability<IResourceWithEnvironmentHandle>(
@@ -60433,7 +60659,7 @@ class ResourceWithEnvironmentImpl extends ResourceBuilderBase<IResourceWithEnvir
     }
 
     /** @internal */
-    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string, optional?: boolean, name?: string): Promise<ResourceWithEnvironment> {
+    private async _withReferenceInternal(source: CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference | string | Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource | EndpointReference>, connectionName?: string | null, optional?: boolean, name?: string | null): Promise<ResourceWithEnvironment> {
         source = isPromiseLike(source) ? await source : source;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, source };
         if (connectionName !== undefined) rpcArgs.connectionName = connectionName;
@@ -60775,7 +61001,7 @@ class ResourceWithWaitSupportImpl extends ResourceBuilderBase<IResourceWithWaitS
     }
 
     /** @internal */
-    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<ResourceWithWaitSupport> {
+    private async _waitForInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<ResourceWithWaitSupport> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;
@@ -60796,7 +61022,7 @@ class ResourceWithWaitSupportImpl extends ResourceBuilderBase<IResourceWithWaitS
     }
 
     /** @internal */
-    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior): Promise<ResourceWithWaitSupport> {
+    private async _waitForStartInternal(dependency: Awaitable<CSharpAppResource | ComputeEnvironmentResource | ComputeResource | ContainerFilesDestinationResource | ContainerRegistryResource | ContainerResource | DotnetToolResource | ExecutableResource | ExternalServiceResource | ParameterResource | ProjectResource | Resource | ResourceWithArgs | ResourceWithConnectionString | ResourceWithContainerFiles | ResourceWithEndpoints | ResourceWithEnvironment | ResourceWithWaitSupport | TestDatabaseResource | TestRedisResource | TestVaultResource>, waitBehavior?: WaitBehavior | null): Promise<ResourceWithWaitSupport> {
         dependency = isPromiseLike(dependency) ? await dependency : dependency;
         const rpcArgs: Record<string, unknown> = { builder: this._handle, dependency };
         if (waitBehavior !== undefined) rpcArgs.waitBehavior = waitBehavior;

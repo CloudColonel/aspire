@@ -1,4 +1,4 @@
-﻿{
+{
   CapabilityId: Aspire.Hosting.CodeGeneration.TypeScript.Tests/withOptionalString,
   MethodName: withOptionalString,
   QualifiedMethodName: withOptionalString,
@@ -14,13 +14,14 @@
         TypeId: string,
         ClrType: string,
         IsInterface: false,
+        IsNullable: true,
         IsReadOnly: false,
         IsResourceBuilder: false,
         IsDistributedApplicationBuilder: false,
         IsDistributedApplication: false
       },
       IsOptional: true,
-      IsNullable: false,
+      IsNullable: true,
       IsCallback: false
     },
     {
