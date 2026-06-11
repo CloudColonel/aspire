@@ -175,6 +175,50 @@ public class AddParameterTests
     }
 
     [Fact]
+    public async Task ParameterSetValueAsync_NotifiesAllObserversWhenOneThrows()
+    {
+        var parameter = new ParameterResource("test", _ => "initial", secret: false);
+        var secondObserverInvoked = false;
+
+        parameter.ValueChanged += (_, _, _) => throw new InvalidOperationException("boom");
+        parameter.ValueChanged += (_, _, _) =>
+        {
+            secondObserverInvoked = true;
+            return Task.CompletedTask;
+        };
+
+        var thrown = await Assert.ThrowsAsync<InvalidOperationException>(() => parameter.SetValueAsync("value")).DefaultTimeout();
+
+        Assert.Equal("boom", thrown.Message);
+        Assert.True(secondObserverInvoked);
+    }
+
+    [Fact]
+    public async Task ParameterSetValueAsync_AggregatesMultipleObserverFailures()
+    {
+        var parameter = new ParameterResource("test", _ => "initial", secret: false);
+
+        parameter.ValueChanged += (_, _, _) => throw new InvalidOperationException("first");
+        parameter.ValueChanged += (_, _, _) => throw new InvalidOperationException("second");
+
+        var aggregate = await Assert.ThrowsAsync<AggregateException>(() => parameter.SetValueAsync("value")).DefaultTimeout();
+
+        Assert.Equal(2, aggregate.InnerExceptions.Count);
+    }
+
+    [Fact]
+    public void ParameterSetValueAsync_TrySetSwallowsObserverFailures()
+    {
+        var parameter = new ParameterResource("test", _ => "initial", secret: false);
+
+        parameter.ValueChanged += (_, _, _) => throw new InvalidOperationException("boom");
+
+        Assert.True(parameter.TrySetValue("value"));
+        Assert.True(parameter.TryGetCurrentValue(out var value));
+        Assert.Equal("value", value);
+    }
+
+    [Fact]
     public void ParametersWithConfigurationValueDoNotGetDefaultValue()
     {
         var appBuilder = DistributedApplication.CreateBuilder();
@@ -672,6 +716,59 @@ public class AddParameterTests
         Assert.Equal("Custom: Custom description", input.Description);
         Assert.Equal("Enter number", input.Placeholder);
         Assert.True(input.EnableDescriptionMarkdown);
+    }
+
+    [Fact]
+    public void ParameterCreateInput_WithCustomGenerator_PreservesGeneratorRequiredForRequiredParameter()
+    {
+        var appBuilder = DistributedApplication.CreateBuilder();
+        var parameter = appBuilder.AddParameter("test")
+            .WithCustomInput(_ => new InteractionInput
+            {
+                Name = "CustomInput",
+                InputType = InputType.Text,
+                Required = false
+            });
+
+        var input = parameter.Resource.CreateInput();
+
+        Assert.False(input.Required);
+    }
+
+    [Fact]
+    public void ParameterCreateInput_WithCustomGenerator_ForcesNotRequiredForOptionalParameter()
+    {
+        var appBuilder = DistributedApplication.CreateBuilder();
+        var parameter = appBuilder.AddParameter("test")
+            .WithOptional()
+            .WithCustomInput(_ => new InteractionInput
+            {
+                Name = "CustomInput",
+                InputType = InputType.Text,
+                Required = true
+            });
+
+        var input = parameter.Resource.CreateInput();
+
+        Assert.False(input.Required);
+    }
+
+    [Fact]
+    public void ParameterCreateInput_WithCustomGeneratorAndExplicitRequired_OverridesGenerator()
+    {
+        var appBuilder = DistributedApplication.CreateBuilder();
+        var parameter = appBuilder.AddParameter("test")
+            .WithOptional()
+            .WithCustomInput(_ => new InteractionInput
+            {
+                Name = "CustomInput",
+                InputType = InputType.Text,
+                Required = false
+            });
+
+        var input = parameter.Resource.CreateInput(required: true);
+
+        Assert.True(input.Required);
     }
 
     [Fact]

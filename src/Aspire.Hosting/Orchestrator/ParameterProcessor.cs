@@ -406,7 +406,11 @@ public sealed class ParameterProcessor(
     /// </summary>
     /// <param name="parameterResource">The parameter resource to set the value for.</param>
     /// <param name="value">The value to use for the parameter.</param>
-    /// <param name="saveToUserSecrets">A value indicating whether to save the value to user secrets when running.</param>
+    /// <param name="saveToUserSecrets">
+    /// A value indicating whether to persist the value to user secrets. This only takes effect in run mode.
+    /// In publish mode it is ignored because parameter values are written to deployment state automatically
+    /// once initialization completes (see <see cref="SaveParametersToDeploymentStateAsync"/>).
+    /// </param>
     /// <param name="cancellationToken">The cancellation token to observe while updating state.</param>
     /// <returns>A task that completes when the value has been applied.</returns>
     public Task SetValueAsync(ParameterResource parameterResource, string value, bool saveToUserSecrets = false, CancellationToken cancellationToken = default)
@@ -546,7 +550,10 @@ public sealed class ParameterProcessor(
         loggerService.GetLogger(parameterResource)
             .LogInformation("Parameter resource {ResourceName} has been resolved via {ResolutionSource}.", parameterResource.Name, resolutionSource);
 
-        // Save to deployment state if requested and in run mode.
+        // Persist to user secrets only when explicitly requested and running. In run mode the deployment
+        // state manager is backed by user secrets; in publish mode it is file-backed and all parameter
+        // values are saved together once initialization completes (see SaveParametersToDeploymentStateAsync),
+        // so there is intentionally nothing to persist here for publish.
         if (executionContext.IsRunMode && saveToUserSecrets)
         {
             try

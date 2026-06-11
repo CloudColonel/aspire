@@ -3,6 +3,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Runtime.ExceptionServices;
 using Aspire.Hosting.Resources;
 
 namespace Aspire.Hosting.ApplicationModel;
@@ -351,10 +352,32 @@ public class ParameterResource : Resource, IExpressionValue
         }
 
         var handlers = valueChanged.GetInvocationList();
+        List<Exception>? exceptions = null;
         for (var i = 0; i < handlers.Length; i++)
         {
             var handler = (Func<ParameterResource, ParameterResourceValueChangedEventArgs, CancellationToken, Task>)handlers[i];
-            await handler(this, eventArgs, cancellationToken).ConfigureAwait(false);
+            try
+            {
+                await handler(this, eventArgs, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                // Notify every observer even if one throws so a single faulty subscriber cannot stop the
+                // others (for example the dashboard updater) from observing the change. Failures are collected
+                // and surfaced after all observers have run: awaited SetValueAsync/SetExceptionAsync callers
+                // see them, while TrySet* swallows them via ObserveValueChangedAsync.
+                (exceptions ??= []).Add(ex);
+            }
+        }
+
+        if (exceptions is { Count: 1 })
+        {
+            // Preserve the original exception type and stack for the common single-observer case.
+            ExceptionDispatchInfo.Capture(exceptions[0]).Throw();
+        }
+        else if (exceptions is { Count: > 1 })
+        {
+            throw new AggregateException(exceptions);
         }
     }
 
@@ -434,7 +457,19 @@ public class ParameterResource : Resource, IExpressionValue
                 generatedInput.SetName(name);
             }
 
-            generatedInput.SetRequired(required ?? Required);
+            // An explicit caller-provided value always wins. Otherwise only force the generated input to be
+            // optional when the parameter itself is optional, so optional parameters are never presented as
+            // required. For required parameters we preserve whatever the custom input generator chose (which
+            // may be false, e.g. when the generator supplies a default value), so WithCustomInput behavior is
+            // not silently changed.
+            if (required is not null)
+            {
+                generatedInput.SetRequired(required.Value);
+            }
+            else if (!Required)
+            {
+                generatedInput.SetRequired(false);
+            }
 
             if (dynamicLoading is not null)
             {
