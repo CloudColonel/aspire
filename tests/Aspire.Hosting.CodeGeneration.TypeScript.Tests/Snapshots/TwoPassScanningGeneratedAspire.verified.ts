@@ -1411,11 +1411,6 @@ export interface AddDockerfileOptions {
     stage?: string | null;
 }
 
-export interface AddExecutableOptions {
-    /** The arguments to the executable. */
-    args?: string[];
-}
-
 export interface AddForEndpointOptions {
     /** The optional display text to show for the URL. */
     displayText?: string | null;
@@ -1462,8 +1457,6 @@ export interface AddTestRedisOptions {
 }
 
 export interface AppendFormattedOptions {
-    /** The formatted string to be appended to the interpolated string. */
-    value?: string | null;
     /** The format to be applied to the value. e.g., "uri" */
     format?: string | null;
 }
@@ -1587,18 +1580,6 @@ export interface GetValueAsyncOptions {
     cancellationToken?: AbortSignal | CancellationToken;
 }
 
-export interface PromptInputOptions {
-    message?: string | null;
-    options?: InteractionInputsDialogOptions;
-    cancellationToken?: AbortSignal | CancellationToken;
-}
-
-export interface PromptInputsOptions {
-    message?: string | null;
-    options?: InteractionInputsDialogOptions;
-    cancellationToken?: AbortSignal | CancellationToken;
-}
-
 export interface PublishAsDockerFileOptions {
     /** Optional action to configure the container resource */
     configure?: (obj: ContainerResource) => Promise<void>;
@@ -1624,11 +1605,6 @@ export interface SetValueAsyncOptions {
     value?: string | null;
     /** The cancellation token to observe while applying the value. */
     cancellationToken?: AbortSignal | CancellationToken;
-}
-
-export interface SetValueOptions {
-    /** The value to assign. */
-    value?: string | null;
 }
 
 export interface UpdateTaskMarkdownOptions {
@@ -1813,11 +1789,6 @@ export interface WithImageOptions {
     tag?: string | null;
 }
 
-export interface WithImageRegistryOptions {
-    /** Registry value. */
-    registry?: string | null;
-}
-
 export interface WithMcpServerOptions {
     /** An optional path to append to the endpoint URL when forming the MCP server address. Defaults to `"/mcp"`. */
     path?: string | null;
@@ -1886,11 +1857,6 @@ export interface WithRequiredOptions {
 
 export interface WithUrlOptions {
     displayText?: string | null;
-}
-
-export interface WithValueOptions {
-    /** The value to assign. */
-    value?: string | null;
 }
 
 export interface WithVolumeOptions {
@@ -6687,10 +6653,10 @@ export interface InteractionInputBuilder {
     withChoiceOptions(choices: InteractionChoiceOption[]): InteractionInputBuilderPromise;
     /**
      * Sets the value of the input.
-     * @param options Additional options.
+     * @param value The value to assign.
      * @returns The same builder handle.
      */
-    withValue(options?: WithValueOptions): InteractionInputBuilderPromise;
+    withValue(value: string | null): InteractionInputBuilderPromise;
     /**
      * Attaches a callback that dynamically loads or updates the input after the prompt starts.
      * @param callback The callback invoked to load the input. Use the supplied context to read other inputs and update this input.
@@ -6709,10 +6675,10 @@ export interface InteractionInputBuilderPromise extends PromiseLike<InteractionI
     withChoiceOptions(choices: InteractionChoiceOption[]): InteractionInputBuilderPromise;
     /**
      * Sets the value of the input.
-     * @param options Additional options.
+     * @param value The value to assign.
      * @returns The same builder handle.
      */
-    withValue(options?: WithValueOptions): InteractionInputBuilderPromise;
+    withValue(value: string | null): InteractionInputBuilderPromise;
     /**
      * Attaches a callback that dynamically loads or updates the input after the prompt starts.
      * @param callback The callback invoked to load the input. Use the supplied context to read other inputs and update this input.
@@ -6759,9 +6725,8 @@ class InteractionInputBuilderImpl implements InteractionInputBuilder {
     }
 
     /** @internal */
-    async _withValueInternal(value?: string | null): Promise<InteractionInputBuilder> {
-        const rpcArgs: Record<string, unknown> = { context: this._handle };
-        if (value !== undefined) rpcArgs.value = value;
+    async _withValueInternal(value: string | null): Promise<InteractionInputBuilder> {
+        const rpcArgs: Record<string, unknown> = { context: this._handle, value };
         const result = await this._client.invokeCapability<InteractionInputBuilderHandle>(
             'Aspire.Hosting.Ats/withValue',
             rpcArgs
@@ -6771,11 +6736,10 @@ class InteractionInputBuilderImpl implements InteractionInputBuilder {
 
     /**
      * Sets the value of the input.
-     * @param options Additional options.
+     * @param value The value to assign.
      * @returns The same builder handle.
      */
-    withValue(options?: WithValueOptions): InteractionInputBuilderPromise {
-        const value = options?.value;
+    withValue(value: string | null): InteractionInputBuilderPromise {
         return new InteractionInputBuilderPromiseImpl(this._withValueInternal(value), this._client);
     }
 
@@ -6826,8 +6790,8 @@ class InteractionInputBuilderPromiseImpl implements InteractionInputBuilderPromi
         return new InteractionInputBuilderPromiseImpl(this._promise.then(obj => obj.withChoiceOptions(choices)), this._client);
     }
 
-    withValue(options?: WithValueOptions): InteractionInputBuilderPromise {
-        return new InteractionInputBuilderPromiseImpl(this._promise.then(obj => obj.withValue(options)), this._client);
+    withValue(value: string | null): InteractionInputBuilderPromise {
+        return new InteractionInputBuilderPromiseImpl(this._promise.then(obj => obj.withValue(value)), this._client);
     }
 
     withDynamicLoading(callback: (arg: InteractionInputLoadContext) => Promise<void>, options?: DynamicLoadingOptions): InteractionInputBuilderPromise {
@@ -6980,9 +6944,9 @@ export interface InteractionLoadingInput {
     setChoiceOptions(choices: InteractionChoiceOption[]): InteractionLoadingInputPromise;
     /**
      * Sets the value of the input.
-     * @param options Additional options.
+     * @param value The value to assign.
      */
-    setValue(options?: SetValueOptions): InteractionLoadingInputPromise;
+    setValue(value: string | null): InteractionLoadingInputPromise;
 }
 
 export interface InteractionLoadingInputPromise extends PromiseLike<InteractionLoadingInput> {
@@ -6998,9 +6962,9 @@ export interface InteractionLoadingInputPromise extends PromiseLike<InteractionL
     setChoiceOptions(choices: InteractionChoiceOption[]): InteractionLoadingInputPromise;
     /**
      * Sets the value of the input.
-     * @param options Additional options.
+     * @param value The value to assign.
      */
-    setValue(options?: SetValueOptions): InteractionLoadingInputPromise;
+    setValue(value: string | null): InteractionLoadingInputPromise;
 }
 
 // ============================================================================
@@ -7051,9 +7015,8 @@ class InteractionLoadingInputImpl implements InteractionLoadingInput {
     }
 
     /** @internal */
-    async _setValueInternal(value?: string | null): Promise<InteractionLoadingInput> {
-        const rpcArgs: Record<string, unknown> = { context: this._handle };
-        if (value !== undefined) rpcArgs.value = value;
+    async _setValueInternal(value: string | null): Promise<InteractionLoadingInput> {
+        const rpcArgs: Record<string, unknown> = { context: this._handle, value };
         await this._client.invokeCapability<void>(
             'Aspire.Hosting.Ats/setValue',
             rpcArgs
@@ -7063,10 +7026,9 @@ class InteractionLoadingInputImpl implements InteractionLoadingInput {
 
     /**
      * Sets the value of the input.
-     * @param options Additional options.
+     * @param value The value to assign.
      */
-    setValue(options?: SetValueOptions): InteractionLoadingInputPromise {
-        const value = options?.value;
+    setValue(value: string | null): InteractionLoadingInputPromise {
         return new InteractionLoadingInputPromiseImpl(this._setValueInternal(value), this._client);
     }
 
@@ -7095,8 +7057,8 @@ class InteractionLoadingInputPromiseImpl implements InteractionLoadingInputPromi
         return new InteractionLoadingInputPromiseImpl(this._promise.then(obj => obj.setChoiceOptions(choices)), this._client);
     }
 
-    setValue(options?: SetValueOptions): InteractionLoadingInputPromise {
-        return new InteractionLoadingInputPromiseImpl(this._promise.then(obj => obj.setValue(options)), this._client);
+    setValue(value: string | null): InteractionLoadingInputPromise {
+        return new InteractionLoadingInputPromiseImpl(this._promise.then(obj => obj.setValue(value)), this._client);
     }
 
 }
@@ -8409,9 +8371,10 @@ export interface ReferenceExpressionBuilder {
     appendLiteral(value: string): ReferenceExpressionBuilderPromise;
     /**
      * Appends a formatted value to the expression.
+     * @param value The formatted string to be appended to the interpolated string.
      * @param options Additional options.
      */
-    appendFormatted(options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise;
+    appendFormatted(value: string | null, options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise;
     /**
      * Appends a value provider to the reference expression
      * @param valueProvider The value provider to append.
@@ -8432,9 +8395,10 @@ export interface ReferenceExpressionBuilderPromise extends PromiseLike<Reference
     appendLiteral(value: string): ReferenceExpressionBuilderPromise;
     /**
      * Appends a formatted value to the expression.
+     * @param value The formatted string to be appended to the interpolated string.
      * @param options Additional options.
      */
-    appendFormatted(options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise;
+    appendFormatted(value: string | null, options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise;
     /**
      * Appends a value provider to the reference expression
      * @param valueProvider The value provider to append.
@@ -8482,9 +8446,8 @@ class ReferenceExpressionBuilderImpl implements ReferenceExpressionBuilder {
     }
 
     /** @internal */
-    async _appendFormattedInternal(value?: string | null, format?: string | null): Promise<ReferenceExpressionBuilder> {
-        const rpcArgs: Record<string, unknown> = { context: this._handle };
-        if (value !== undefined) rpcArgs.value = value;
+    async _appendFormattedInternal(value: string | null, format?: string | null): Promise<ReferenceExpressionBuilder> {
+        const rpcArgs: Record<string, unknown> = { context: this._handle, value };
         if (format !== undefined) rpcArgs.format = format;
         await this._client.invokeCapability<void>(
             'Aspire.Hosting.ApplicationModel/appendFormatted',
@@ -8495,10 +8458,10 @@ class ReferenceExpressionBuilderImpl implements ReferenceExpressionBuilder {
 
     /**
      * Appends a formatted value to the expression.
+     * @param value The formatted string to be appended to the interpolated string.
      * @param options Additional options.
      */
-    appendFormatted(options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise {
-        const value = options?.value;
+    appendFormatted(value: string | null, options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise {
         const format = options?.format;
         return new ReferenceExpressionBuilderPromiseImpl(this._appendFormattedInternal(value, format), this._client);
     }
@@ -8558,8 +8521,8 @@ class ReferenceExpressionBuilderPromiseImpl implements ReferenceExpressionBuilde
         return new ReferenceExpressionBuilderPromiseImpl(this._promise.then(obj => obj.appendLiteral(value)), this._client);
     }
 
-    appendFormatted(options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise {
-        return new ReferenceExpressionBuilderPromiseImpl(this._promise.then(obj => obj.appendFormatted(options)), this._client);
+    appendFormatted(value: string | null, options?: AppendFormattedOptions): ReferenceExpressionBuilderPromise {
+        return new ReferenceExpressionBuilderPromiseImpl(this._promise.then(obj => obj.appendFormatted(value, options)), this._client);
     }
 
     appendValueProvider(valueProvider: any, options?: AppendValueProviderOptions): ReferenceExpressionBuilderPromise {
@@ -10731,10 +10694,10 @@ export interface DistributedApplicationBuilder {
      * @param name The name of the resource.
      * @param command The executable path. This can be a fully qualified path or a executable to run from the shell/command line.
      * @param workingDirectory The working directory of the executable.
-     * @param options Additional options.
+     * @param args The arguments to the executable.
      * @returns The resource builder.
      */
-    addExecutable(name: string, command: string, workingDirectory: string, options?: AddExecutableOptions): ExecutableResourcePromise;
+    addExecutable(name: string, command: string, workingDirectory: string, args: string[]): ExecutableResourcePromise;
     /** Adds an external service resource */
     addExternalService(name: string, url: string | ParameterResource | Awaitable<ParameterResource>): ExternalServiceResourcePromise;
     /**
@@ -10952,10 +10915,10 @@ export interface DistributedApplicationBuilderPromise extends PromiseLike<Distri
      * @param name The name of the resource.
      * @param command The executable path. This can be a fully qualified path or a executable to run from the shell/command line.
      * @param workingDirectory The working directory of the executable.
-     * @param options Additional options.
+     * @param args The arguments to the executable.
      * @returns The resource builder.
      */
-    addExecutable(name: string, command: string, workingDirectory: string, options?: AddExecutableOptions): ExecutableResourcePromise;
+    addExecutable(name: string, command: string, workingDirectory: string, args: string[]): ExecutableResourcePromise;
     /** Adds an external service resource */
     addExternalService(name: string, url: string | ParameterResource | Awaitable<ParameterResource>): ExternalServiceResourcePromise;
     /**
@@ -11324,9 +11287,8 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
     }
 
     /** @internal */
-    async _addExecutableInternal(name: string, command: string, workingDirectory: string, args?: string[]): Promise<ExecutableResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle, name, command, workingDirectory };
-        if (args !== undefined) rpcArgs.args = args;
+    async _addExecutableInternal(name: string, command: string, workingDirectory: string, args: string[]): Promise<ExecutableResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle, name, command, workingDirectory, args };
         const result = await this._client.invokeCapability<ExecutableResourceHandle>(
             'Aspire.Hosting/addExecutable',
             rpcArgs
@@ -11343,11 +11305,10 @@ class DistributedApplicationBuilderImpl implements DistributedApplicationBuilder
      * @param name The name of the resource.
      * @param command The executable path. This can be a fully qualified path or a executable to run from the shell/command line.
      * @param workingDirectory The working directory of the executable.
-     * @param options Additional options.
+     * @param args The arguments to the executable.
      * @returns The resource builder.
      */
-    addExecutable(name: string, command: string, workingDirectory: string, options?: AddExecutableOptions): ExecutableResourcePromise {
-        const args = options?.args;
+    addExecutable(name: string, command: string, workingDirectory: string, args: string[]): ExecutableResourcePromise {
         return new ExecutableResourcePromiseImpl(this._addExecutableInternal(name, command, workingDirectory, args), this._client);
     }
 
@@ -11774,8 +11735,8 @@ class DistributedApplicationBuilderPromiseImpl implements DistributedApplication
         return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.addDotnetTool(name, packageId)), this._client);
     }
 
-    addExecutable(name: string, command: string, workingDirectory: string, options?: AddExecutableOptions): ExecutableResourcePromise {
-        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.addExecutable(name, command, workingDirectory, options)), this._client);
+    addExecutable(name: string, command: string, workingDirectory: string, args: string[]): ExecutableResourcePromise {
+        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.addExecutable(name, command, workingDirectory, args)), this._client);
     }
 
     addExternalService(name: string, url: string | ParameterResource | Awaitable<ParameterResource>): ExternalServiceResourcePromise {
@@ -12654,12 +12615,12 @@ export interface InteractionService {
      * Prompts the user for a single input.
      * @param options Additional options.
      */
-    promptInput(title: string, input: Awaitable<InteractionInputBuilder>, options?: PromptInputOptions): Promise<InputInteractionResult>;
+    promptInput(title: string, message: string | null, input: Awaitable<InteractionInputBuilder>, options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputInteractionResult>;
     /**
      * Prompts the user for multiple inputs.
      * @param options Additional options.
      */
-    promptInputs(title: string, inputs: InteractionInputBuilder[], options?: PromptInputsOptions): InputsInteractionResultPromise;
+    promptInputs(title: string, message: string | null, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): InputsInteractionResultPromise;
     /**
      * Creates a single-line text input.
      * @param options Additional options.
@@ -12713,12 +12674,12 @@ export interface InteractionServicePromise extends PromiseLike<InteractionServic
      * Prompts the user for a single input.
      * @param options Additional options.
      */
-    promptInput(title: string, input: Awaitable<InteractionInputBuilder>, options?: PromptInputOptions): Promise<InputInteractionResult>;
+    promptInput(title: string, message: string | null, input: Awaitable<InteractionInputBuilder>, options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputInteractionResult>;
     /**
      * Prompts the user for multiple inputs.
      * @param options Additional options.
      */
-    promptInputs(title: string, inputs: InteractionInputBuilder[], options?: PromptInputsOptions): InputsInteractionResultPromise;
+    promptInputs(title: string, message: string | null, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): InputsInteractionResultPromise;
     /**
      * Creates a single-line text input.
      * @param options Additional options.
@@ -12814,12 +12775,9 @@ class InteractionServiceImpl implements InteractionService {
 
     /**
      * Prompts the user for a single input.
-     * @param optionsBag Additional options.
+     * @param options Additional options.
      */
-    async promptInput(title: string, input: Awaitable<InteractionInputBuilder>, optionsBag?: PromptInputOptions): Promise<InputInteractionResult> {
-        const message = optionsBag?.message;
-        const options = optionsBag?.options;
-        const cancellationToken = optionsBag?.cancellationToken;
+    async promptInput(title: string, message: string | null, input: Awaitable<InteractionInputBuilder>, options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputInteractionResult> {
         input = isPromiseLike(input) ? await input : input;
         const __optionsForRpc = options === undefined || options === null ? options : { ...options };
         if (__optionsForRpc !== undefined && __optionsForRpc !== null) {
@@ -12834,8 +12792,7 @@ class InteractionServiceImpl implements InteractionService {
                 __optionsForRpcData["validationCallback"] = ____optionsForRpcValidationCallbackId;
             }
         }
-        const rpcArgs: Record<string, unknown> = { interactionService: this._handle, title, input };
-        if (message !== undefined) rpcArgs.message = message;
+        const rpcArgs: Record<string, unknown> = { interactionService: this._handle, title, message, input };
         if (options !== undefined) rpcArgs.options = __optionsForRpc;
         if (cancellationToken !== undefined) rpcArgs.cancellationToken = CancellationToken.fromValue(cancellationToken);
         return await this._client.invokeCapability<InputInteractionResult>(
@@ -12845,7 +12802,7 @@ class InteractionServiceImpl implements InteractionService {
     }
 
     /** @internal */
-    async _promptInputsInternal(title: string, message?: string | null, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputsInteractionResult> {
+    async _promptInputsInternal(title: string, message: string | null, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputsInteractionResult> {
         const __optionsForRpc = options === undefined || options === null ? options : { ...options };
         if (__optionsForRpc !== undefined && __optionsForRpc !== null) {
             const __optionsForRpcData = __optionsForRpc as Record<string, unknown>;
@@ -12859,8 +12816,7 @@ class InteractionServiceImpl implements InteractionService {
                 __optionsForRpcData["validationCallback"] = ____optionsForRpcValidationCallbackId;
             }
         }
-        const rpcArgs: Record<string, unknown> = { interactionService: this._handle, title, inputs };
-        if (message !== undefined) rpcArgs.message = message;
+        const rpcArgs: Record<string, unknown> = { interactionService: this._handle, title, message, inputs };
         if (options !== undefined) rpcArgs.options = __optionsForRpc;
         if (cancellationToken !== undefined) rpcArgs.cancellationToken = CancellationToken.fromValue(cancellationToken);
         const result = await this._client.invokeCapability<InputsInteractionResultHandle>(
@@ -12872,12 +12828,9 @@ class InteractionServiceImpl implements InteractionService {
 
     /**
      * Prompts the user for multiple inputs.
-     * @param optionsBag Additional options.
+     * @param options Additional options.
      */
-    promptInputs(title: string, inputs: InteractionInputBuilder[], optionsBag?: PromptInputsOptions): InputsInteractionResultPromise {
-        const message = optionsBag?.message;
-        const options = optionsBag?.options;
-        const cancellationToken = optionsBag?.cancellationToken;
+    promptInputs(title: string, message: string | null, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): InputsInteractionResultPromise {
         return new InputsInteractionResultPromiseImpl(this._promptInputsInternal(title, message, inputs, options, cancellationToken), this._client);
     }
 
@@ -13013,12 +12966,12 @@ class InteractionServicePromiseImpl implements InteractionServicePromise {
         return this._promise.then(obj => obj.promptNotification(title, message, options, cancellationToken));
     }
 
-    promptInput(title: string, input: Awaitable<InteractionInputBuilder>, options?: PromptInputOptions): Promise<InputInteractionResult> {
-        return this._promise.then(obj => obj.promptInput(title, input, options));
+    promptInput(title: string, message: string | null, input: Awaitable<InteractionInputBuilder>, options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): Promise<InputInteractionResult> {
+        return this._promise.then(obj => obj.promptInput(title, message, input, options, cancellationToken));
     }
 
-    promptInputs(title: string, inputs: InteractionInputBuilder[], options?: PromptInputsOptions): InputsInteractionResultPromise {
-        return new InputsInteractionResultPromiseImpl(this._promise.then(obj => obj.promptInputs(title, inputs, options)), this._client);
+    promptInputs(title: string, message: string | null, inputs: InteractionInputBuilder[], options?: InteractionInputsDialogOptions, cancellationToken?: AbortSignal | CancellationToken): InputsInteractionResultPromise {
+        return new InputsInteractionResultPromiseImpl(this._promise.then(obj => obj.promptInputs(title, message, inputs, options, cancellationToken)), this._client);
     }
 
     createTextInput(name: string, options?: CreateInteractionInputOptions): InteractionInputBuilderPromise {
@@ -16435,10 +16388,10 @@ export interface ContainerResource {
     withImageTag(tag: string): ContainerResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): ContainerResourcePromise;
+    withImageRegistry(registry: string | null): ContainerResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -17244,10 +17197,10 @@ export interface ContainerResourcePromise extends PromiseLike<ContainerResource>
     withImageTag(tag: string): ContainerResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): ContainerResourcePromise;
+    withImageRegistry(registry: string | null): ContainerResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -18116,9 +18069,8 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
     }
 
     /** @internal */
-    private async _withImageRegistryInternal(registry?: string | null): Promise<ContainerResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle };
-        if (registry !== undefined) rpcArgs.registry = registry;
+    private async _withImageRegistryInternal(registry: string | null): Promise<ContainerResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle, registry };
         const result = await this._client.invokeCapability<ContainerResourceHandle>(
             'Aspire.Hosting/withImageRegistry',
             rpcArgs
@@ -18128,11 +18080,10 @@ class ContainerResourceImpl extends ResourceBuilderBase<ContainerResourceHandle>
 
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): ContainerResourcePromise {
-        const registry = options?.registry;
+    withImageRegistry(registry: string | null): ContainerResourcePromise {
         return new ContainerResourcePromiseImpl(this._withImageRegistryInternal(registry), this._client);
     }
 
@@ -20791,8 +20742,8 @@ class ContainerResourcePromiseImpl implements ContainerResourcePromise {
         return new ContainerResourcePromiseImpl(this._promise.then(obj => obj.withImageTag(tag)), this._client);
     }
 
-    withImageRegistry(options?: WithImageRegistryOptions): ContainerResourcePromise {
-        return new ContainerResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(options)), this._client);
+    withImageRegistry(registry: string | null): ContainerResourcePromise {
+        return new ContainerResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(registry)), this._client);
     }
 
     withImage(image: string, options?: WithImageOptions): ContainerResourcePromise {
@@ -25267,10 +25218,10 @@ export interface DotnetToolResource {
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param options Additional options.
+     * @param configure Optional action to configure the container resource
      * @returns The resource builder.
      */
-    publishAsDockerFile(options?: PublishAsDockerFileOptions): DotnetToolResourcePromise;
+    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): DotnetToolResourcePromise;
     /**
      * Sets the command for the executable resource.
      * @param command Command.
@@ -25913,10 +25864,10 @@ export interface DotnetToolResourcePromise extends PromiseLike<DotnetToolResourc
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param options Additional options.
+     * @param configure Optional action to configure the container resource
      * @returns The resource builder.
      */
-    publishAsDockerFile(options?: PublishAsDockerFileOptions): DotnetToolResourcePromise;
+    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): DotnetToolResourcePromise;
     /**
      * Sets the command for the executable resource.
      * @param command Command.
@@ -26671,14 +26622,13 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
     }
 
     /** @internal */
-    private async _publishAsDockerFileInternal(configure?: (obj: ContainerResource) => Promise<void>): Promise<DotnetToolResource> {
+    private async _publishAsDockerFileInternal(configure: (obj: ContainerResource) => Promise<void>): Promise<DotnetToolResource> {
         const configureId = configure ? registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as ContainerResourceHandle;
             const obj = new ContainerResourceImpl(objHandle, this._client);
             await configure(obj);
         }) : undefined;
-        const rpcArgs: Record<string, unknown> = { builder: this._handle };
-        if (configure !== undefined) rpcArgs.configure = configureId;
+        const rpcArgs: Record<string, unknown> = { builder: this._handle, configure: configureId };
         const result = await this._client.invokeCapability<DotnetToolResourceHandle>(
             'Aspire.Hosting/publishAsDockerFile',
             rpcArgs
@@ -26692,11 +26642,10 @@ class DotnetToolResourceImpl extends ResourceBuilderBase<DotnetToolResourceHandl
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param options Additional options.
+     * @param configure Optional action to configure the container resource
      * @returns The resource builder.
      */
-    publishAsDockerFile(options?: PublishAsDockerFileOptions): DotnetToolResourcePromise {
-        const configure = options?.configure;
+    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): DotnetToolResourcePromise {
         return new DotnetToolResourcePromiseImpl(this._publishAsDockerFileInternal(configure), this._client);
     }
 
@@ -28908,8 +28857,8 @@ class DotnetToolResourcePromiseImpl implements DotnetToolResourcePromise {
         return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.withToolIgnoreFailedSources()), this._client);
     }
 
-    publishAsDockerFile(options?: PublishAsDockerFileOptions): DotnetToolResourcePromise {
-        return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.publishAsDockerFile(options)), this._client);
+    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): DotnetToolResourcePromise {
+        return new DotnetToolResourcePromiseImpl(this._promise.then(obj => obj.publishAsDockerFile(configure)), this._client);
     }
 
     withExecutableCommand(command: string): DotnetToolResourcePromise {
@@ -29332,10 +29281,10 @@ export interface ExecutableResource {
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param options Additional options.
+     * @param configure Optional action to configure the container resource
      * @returns The resource builder.
      */
-    publishAsDockerFile(options?: PublishAsDockerFileOptions): ExecutableResourcePromise;
+    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): ExecutableResourcePromise;
     /**
      * Sets the command for the executable resource.
      * @param command Command.
@@ -29945,10 +29894,10 @@ export interface ExecutableResourcePromise extends PromiseLike<ExecutableResourc
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param options Additional options.
+     * @param configure Optional action to configure the container resource
      * @returns The resource builder.
      */
-    publishAsDockerFile(options?: PublishAsDockerFileOptions): ExecutableResourcePromise;
+    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): ExecutableResourcePromise;
     /**
      * Sets the command for the executable resource.
      * @param command Command.
@@ -30599,14 +30548,13 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
     }
 
     /** @internal */
-    private async _publishAsDockerFileInternal(configure?: (obj: ContainerResource) => Promise<void>): Promise<ExecutableResource> {
+    private async _publishAsDockerFileInternal(configure: (obj: ContainerResource) => Promise<void>): Promise<ExecutableResource> {
         const configureId = configure ? registerCallback(async (objData: unknown) => {
             const objHandle = wrapIfHandle(objData) as ContainerResourceHandle;
             const obj = new ContainerResourceImpl(objHandle, this._client);
             await configure(obj);
         }) : undefined;
-        const rpcArgs: Record<string, unknown> = { builder: this._handle };
-        if (configure !== undefined) rpcArgs.configure = configureId;
+        const rpcArgs: Record<string, unknown> = { builder: this._handle, configure: configureId };
         const result = await this._client.invokeCapability<ExecutableResourceHandle>(
             'Aspire.Hosting/publishAsDockerFile',
             rpcArgs
@@ -30620,11 +30568,10 @@ class ExecutableResourceImpl extends ResourceBuilderBase<ExecutableResourceHandl
      * When the executable resource is converted to a container resource, the arguments to the executable
      * are not used. This is because arguments to the executable often contain physical paths that are not valid
      * in the container. The container can be set up with the correct arguments using the `configure` action.
-     * @param options Additional options.
+     * @param configure Optional action to configure the container resource
      * @returns The resource builder.
      */
-    publishAsDockerFile(options?: PublishAsDockerFileOptions): ExecutableResourcePromise {
-        const configure = options?.configure;
+    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): ExecutableResourcePromise {
         return new ExecutableResourcePromiseImpl(this._publishAsDockerFileInternal(configure), this._client);
     }
 
@@ -32812,8 +32759,8 @@ class ExecutableResourcePromiseImpl implements ExecutableResourcePromise {
         return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.withDockerfileBaseImage(options)), this._client);
     }
 
-    publishAsDockerFile(options?: PublishAsDockerFileOptions): ExecutableResourcePromise {
-        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.publishAsDockerFile(options)), this._client);
+    publishAsDockerFile(configure: (obj: ContainerResource) => Promise<void>): ExecutableResourcePromise {
+        return new ExecutableResourcePromiseImpl(this._promise.then(obj => obj.publishAsDockerFile(configure)), this._client);
     }
 
     withExecutableCommand(command: string): ExecutableResourcePromise {
@@ -41773,10 +41720,10 @@ export interface TestDatabaseResource {
     withImageTag(tag: string): TestDatabaseResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestDatabaseResourcePromise;
+    withImageRegistry(registry: string | null): TestDatabaseResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -42582,10 +42529,10 @@ export interface TestDatabaseResourcePromise extends PromiseLike<TestDatabaseRes
     withImageTag(tag: string): TestDatabaseResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestDatabaseResourcePromise;
+    withImageRegistry(registry: string | null): TestDatabaseResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -43453,9 +43400,8 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
     }
 
     /** @internal */
-    private async _withImageRegistryInternal(registry?: string | null): Promise<TestDatabaseResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle };
-        if (registry !== undefined) rpcArgs.registry = registry;
+    private async _withImageRegistryInternal(registry: string | null): Promise<TestDatabaseResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle, registry };
         const result = await this._client.invokeCapability<TestDatabaseResourceHandle>(
             'Aspire.Hosting/withImageRegistry',
             rpcArgs
@@ -43465,11 +43411,10 @@ class TestDatabaseResourceImpl extends ResourceBuilderBase<TestDatabaseResourceH
 
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestDatabaseResourcePromise {
-        const registry = options?.registry;
+    withImageRegistry(registry: string | null): TestDatabaseResourcePromise {
         return new TestDatabaseResourcePromiseImpl(this._withImageRegistryInternal(registry), this._client);
     }
 
@@ -46128,8 +46073,8 @@ class TestDatabaseResourcePromiseImpl implements TestDatabaseResourcePromise {
         return new TestDatabaseResourcePromiseImpl(this._promise.then(obj => obj.withImageTag(tag)), this._client);
     }
 
-    withImageRegistry(options?: WithImageRegistryOptions): TestDatabaseResourcePromise {
-        return new TestDatabaseResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(options)), this._client);
+    withImageRegistry(registry: string | null): TestDatabaseResourcePromise {
+        return new TestDatabaseResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(registry)), this._client);
     }
 
     withImage(image: string, options?: WithImageOptions): TestDatabaseResourcePromise {
@@ -46611,10 +46556,10 @@ export interface TestRedisResource {
     withImageTag(tag: string): TestRedisResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestRedisResourcePromise;
+    withImageRegistry(registry: string | null): TestRedisResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -47484,10 +47429,10 @@ export interface TestRedisResourcePromise extends PromiseLike<TestRedisResource>
     withImageTag(tag: string): TestRedisResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestRedisResourcePromise;
+    withImageRegistry(registry: string | null): TestRedisResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -48419,9 +48364,8 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
     }
 
     /** @internal */
-    private async _withImageRegistryInternal(registry?: string | null): Promise<TestRedisResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle };
-        if (registry !== undefined) rpcArgs.registry = registry;
+    private async _withImageRegistryInternal(registry: string | null): Promise<TestRedisResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle, registry };
         const result = await this._client.invokeCapability<TestRedisResourceHandle>(
             'Aspire.Hosting/withImageRegistry',
             rpcArgs
@@ -48431,11 +48375,10 @@ class TestRedisResourceImpl extends ResourceBuilderBase<TestRedisResourceHandle>
 
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestRedisResourcePromise {
-        const registry = options?.registry;
+    withImageRegistry(registry: string | null): TestRedisResourcePromise {
         return new TestRedisResourcePromiseImpl(this._withImageRegistryInternal(registry), this._client);
     }
 
@@ -51341,8 +51284,8 @@ class TestRedisResourcePromiseImpl implements TestRedisResourcePromise {
         return new TestRedisResourcePromiseImpl(this._promise.then(obj => obj.withImageTag(tag)), this._client);
     }
 
-    withImageRegistry(options?: WithImageRegistryOptions): TestRedisResourcePromise {
-        return new TestRedisResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(options)), this._client);
+    withImageRegistry(registry: string | null): TestRedisResourcePromise {
+        return new TestRedisResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(registry)), this._client);
     }
 
     withImage(image: string, options?: WithImageOptions): TestRedisResourcePromise {
@@ -51884,10 +51827,10 @@ export interface TestVaultResource {
     withImageTag(tag: string): TestVaultResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestVaultResourcePromise;
+    withImageRegistry(registry: string | null): TestVaultResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -52695,10 +52638,10 @@ export interface TestVaultResourcePromise extends PromiseLike<TestVaultResource>
     withImageTag(tag: string): TestVaultResourcePromise;
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestVaultResourcePromise;
+    withImageRegistry(registry: string | null): TestVaultResourcePromise;
     /**
      * Allows overriding the image on a container.
      * @param image Image value.
@@ -53568,9 +53511,8 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
     }
 
     /** @internal */
-    private async _withImageRegistryInternal(registry?: string | null): Promise<TestVaultResource> {
-        const rpcArgs: Record<string, unknown> = { builder: this._handle };
-        if (registry !== undefined) rpcArgs.registry = registry;
+    private async _withImageRegistryInternal(registry: string | null): Promise<TestVaultResource> {
+        const rpcArgs: Record<string, unknown> = { builder: this._handle, registry };
         const result = await this._client.invokeCapability<TestVaultResourceHandle>(
             'Aspire.Hosting/withImageRegistry',
             rpcArgs
@@ -53580,11 +53522,10 @@ class TestVaultResourceImpl extends ResourceBuilderBase<TestVaultResourceHandle>
 
     /**
      * Allows overriding the image registry on a container.
-     * @param options Additional options.
+     * @param registry Registry value.
      * @returns The resource builder.
      */
-    withImageRegistry(options?: WithImageRegistryOptions): TestVaultResourcePromise {
-        const registry = options?.registry;
+    withImageRegistry(registry: string | null): TestVaultResourcePromise {
         return new TestVaultResourcePromiseImpl(this._withImageRegistryInternal(registry), this._client);
     }
 
@@ -56258,8 +56199,8 @@ class TestVaultResourcePromiseImpl implements TestVaultResourcePromise {
         return new TestVaultResourcePromiseImpl(this._promise.then(obj => obj.withImageTag(tag)), this._client);
     }
 
-    withImageRegistry(options?: WithImageRegistryOptions): TestVaultResourcePromise {
-        return new TestVaultResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(options)), this._client);
+    withImageRegistry(registry: string | null): TestVaultResourcePromise {
+        return new TestVaultResourcePromiseImpl(this._promise.then(obj => obj.withImageRegistry(registry)), this._client);
     }
 
     withImage(image: string, options?: WithImageOptions): TestVaultResourcePromise {

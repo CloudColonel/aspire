@@ -1515,7 +1515,7 @@ TestResourceStatus = typing.Literal["Pending", "Running", "Stopped", "Failed"]
 
 
 class OptionalStringParameters(typing.TypedDict, total=False):
-    value: str
+    value: str | None
     enabled: bool
 
 
@@ -1529,7 +1529,7 @@ class MergeLoggingParameters(typing.TypedDict, total=False):
     log_level: typing.Required[str]
     log_path: str
     enable_console: bool
-    max_files: int
+    max_files: int | None
 
 
 class MergeRouteParameters(typing.TypedDict, total=False):
@@ -1541,7 +1541,7 @@ class MergeRouteParameters(typing.TypedDict, total=False):
 
 
 class DataVolumeParameters(typing.TypedDict, total=False):
-    name: str
+    name: str | None
     is_read_only: bool
 
 # ============================================================================
@@ -2548,7 +2548,7 @@ class ContainerResource(_BaseResource, AbstractResourceWithEnvironment, Abstract
 class TestDatabaseResourceKwargs(ContainerResourceKwargs, total=False):
     """TestDatabaseResource options."""
 
-    data_volume: str | typing.Literal[True]
+    data_volume: str | None | typing.Literal[True]
 
 class TestDatabaseResource(ContainerResource):
     """TestDatabaseResource resource."""
@@ -2570,15 +2570,15 @@ class TestDatabaseResource(ContainerResource):
 
     def __init__(self, handle: Handle, client: AspireClient, **kwargs: typing.Unpack[TestDatabaseResourceKwargs]) -> None:
         if _data_volume := kwargs.pop("data_volume", None):
-            if _validate_type(_data_volume, str):
+            if _validate_type(_data_volume, str | None):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["name"] = typing.cast(str, _data_volume)
+                rpc_args["name"] = typing.cast(str | None, _data_volume)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting.CodeGeneration.Python.Tests/withDataVolume', rpc_args))
             elif _data_volume is True:
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting.CodeGeneration.Python.Tests/withDataVolume', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'data_volume'. Expected: str or Literal[True]")
+                raise TypeError("Invalid type for option 'data_volume'. Expected: str | None or Literal[True]")
         super().__init__(handle, client, **kwargs)
 
 

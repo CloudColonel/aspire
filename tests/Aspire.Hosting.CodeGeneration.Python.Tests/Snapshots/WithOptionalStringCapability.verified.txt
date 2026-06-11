@@ -14,13 +14,14 @@
         TypeId: string,
         ClrType: string,
         IsInterface: false,
+        IsNullable: true,
         IsReadOnly: false,
         IsResourceBuilder: false,
         IsDistributedApplicationBuilder: false,
         IsDistributedApplication: false
       },
       IsOptional: true,
-      IsNullable: false,
+      IsNullable: true,
       IsCallback: false
     },
     {

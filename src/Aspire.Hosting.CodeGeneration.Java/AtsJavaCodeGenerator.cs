@@ -885,7 +885,11 @@ internal sealed class AtsJavaCodeGenerator : ICodeGenerator
 
         foreach (var parameter in parameters)
         {
-            if (parameter.IsOptional || parameter.IsNullable)
+            // Optional = the caller can omit the argument (the C# parameter has a default value).
+            // Nullability is intentionally NOT considered: a non-defaulted nullable parameter
+            // (e.g. string? registry) is still positionally required. Treating it as optional
+            // would move it into the trailing-optional group and generate overloads that omit it.
+            if (parameter.IsOptional)
             {
                 optional.Add(parameter);
             }
@@ -1915,7 +1919,12 @@ internal sealed class AtsJavaCodeGenerator : ICodeGenerator
         return MapTypeRefToJava(typeRef, true, useBoxedTypes: true);
     }
 
-    private static bool IsOmittableParameter(AtsParameterInfo parameter) => parameter.IsOptional || parameter.IsNullable;
+    // A parameter is omittable only when the caller can leave it out, i.e. the C# parameter has a
+    // default value (IsOptional). Nullability must NOT make a parameter omittable: a non-defaulted
+    // nullable parameter (e.g. string? registry) is positionally required and the caller must pass
+    // a value (possibly null), which is serialized unconditionally so the server receives the
+    // explicit null rather than falling back to a (non-existent) default.
+    private static bool IsOmittableParameter(AtsParameterInfo parameter) => parameter.IsOptional;
 
     private static bool IsListOrDictPropertyGetter(AtsTypeRef? returnType)
     {

@@ -338,14 +338,17 @@ internal sealed class AtsPythonCodeGenerator : ICodeGenerator
             var capWithExtra = items.First(c => c.Parameters.Any(p => string.Equals(p.Name, extraParamName, StringComparison.Ordinal)));
             var extraParam = capWithExtra.Parameters.First(p => string.Equals(p.Name, extraParamName, StringComparison.Ordinal));
 
-            // Only merge if the extra param is required (not already optional).
+            // Only merge if the extra param is required (not already optional). "Optional" here means
+            // the caller can omit the argument (the C# parameter has a default value); a non-defaulted
+            // nullable parameter (e.g. string? registry) is still positionally required, so it remains
+            // eligible for merging - nullability only affects the rendered type, never optionality.
             // Never merge when the differing parameter is a callback: a callback cannot be represented as a
             // positional tuple element, so merging would (a) change the option shape from the published
             // `str | tuple[...]` shorthand to a TypedDict (a breaking change for the non-callback overload)
             // and (b) require conditional capability dispatch that always registers the callback argument even
             // when routing to the non-callback capability. Keeping the callback overload as its own separate
             // option avoids both problems.
-            if (extraParam.IsOptional || extraParam.IsNullable || extraParam.IsCallback)
+            if (extraParam.IsOptional || extraParam.IsCallback)
             {
                 result.AddRange(items);
                 continue;
@@ -488,17 +491,25 @@ internal sealed class AtsPythonCodeGenerator : ICodeGenerator
         if (pythonDefault == "None")
         {
             var paramType = MapParameterToPython(param);
-            return $"{paramType} | None = None";
+            return $"{EnsureNullablePythonType(paramType)} = None";
         }
 
         var type = MapParameterToPython(param);
-        // When we have a real default, the type doesn't need "| None" unless the param is also nullable
+        // When we have a real default, the type only needs "| None" if the param is also nullable.
         if (param.IsNullable)
         {
-            return $"{type} | None = {pythonDefault}";
+            return $"{EnsureNullablePythonType(type)} = {pythonDefault}";
         }
         return $"{type} = {pythonDefault}";
     }
+
+    // MapParameterToPython (via ApplyNullableType) already appends "| None" for nullable primitive/enum
+    // types, so guard against emitting a duplicate "| None" when building an optional parameter suffix.
+    // Other nullable categories (Dto, Handle, list/dict, ...) are not annotated by ApplyNullableType, so
+    // they still need the suffix added here to allow the None default. Checking the rendered text keeps this
+    // robust regardless of which categories ApplyNullableType chooses to annotate.
+    private static string EnsureNullablePythonType(string pythonType)
+        => pythonType.EndsWith("| None", StringComparison.Ordinal) ? pythonType : $"{pythonType} | None";
 
     /// <summary>
     /// Maps an enum type ID to the generated Python enum name.
@@ -1270,7 +1281,10 @@ internal sealed class AtsPythonCodeGenerator : ICodeGenerator
 
         var targetParamName = capability.TargetParameterName ?? "context";
         var userParams = FilterMethodParameters(capability.Parameters, targetParamName);
-        var requiredParams = userParams.Where(p => !p.IsOptional && !p.IsNullable).ToList();
+        // Required = the caller cannot omit it (no C# default). Nullability is intentionally excluded:
+        // a non-defaulted nullable parameter stays positional/required and renders as e.g. `str | None`,
+        // rather than becoming a keyword-only argument defaulted to None.
+        var requiredParams = userParams.Where(p => !p.IsOptional).ToList();
         var optionalParams = userParams.Where(p => !requiredParams.Contains(p)).ToList();
 
         // Determine return type
@@ -1316,7 +1330,7 @@ internal sealed class AtsPythonCodeGenerator : ICodeGenerator
             var paramName = GetParamName(param);
             var paramHandler = GetParamHandler(param, paramName);
 
-            if (param.IsOptional || param.IsNullable)
+            if (param.IsOptional)
             {
                 sb.AppendLine(CultureInfo.InvariantCulture, $"        if {paramName} is not None:");
                 sb.AppendLine(CultureInfo.InvariantCulture, $"            rpc_args['{param.Name}'] = {paramHandler}");
@@ -1574,7 +1588,9 @@ internal sealed class AtsPythonCodeGenerator : ICodeGenerator
         var returnsBuilder = capability.ReturnsBuilder && capability.ReturnType!.TypeId == capability.TargetTypeId;
         var returnsChildBuilder = capability.ReturnsBuilder && capability.ReturnType != null && IsHandleType(capability.ReturnType) && capability.ReturnType.TypeId != capability.TargetTypeId;
         var returnType = returnsBuilder ? "typing.Self" : MapTypeRefToPython(capability.ReturnType);
-        var requiredParams = userParams.Where(p => !p.IsOptional && !p.IsNullable).ToList();
+        // Required = the caller cannot omit it (no C# default). Nullability is intentionally excluded
+        // so a non-defaulted nullable parameter stays positional/required (rendered as e.g. `str | None`).
+        var requiredParams = userParams.Where(p => !p.IsOptional).ToList();
         var optionalParams = userParams.Where(p => !requiredParams.Contains(p)).ToList();
 
         if (isInterface)
@@ -1651,7 +1667,7 @@ internal sealed class AtsPythonCodeGenerator : ICodeGenerator
             var paramName = GetParamName(param);
             var paramHandler = GetParamHandler(param, paramName);
 
-            if (param.IsOptional || param.IsNullable)
+            if (param.IsOptional)
             {
                 sb.AppendLine(CultureInfo.InvariantCulture, $"        if {paramName} is not None:");
                 sb.AppendLine(CultureInfo.InvariantCulture, $"            rpc_args['{param.Name}'] = {paramHandler}");
@@ -1731,7 +1747,7 @@ internal sealed class AtsPythonCodeGenerator : ICodeGenerator
         foreach (var param in userParams)
         {
             var paramName = GetParamName(param);
-            if (param.IsOptional || param.IsNullable)
+            if (param.IsOptional)
             {
                 paramDefs.Add($"{paramName}: {GetOptionalParamSuffix(param)}");
             }
@@ -1767,7 +1783,7 @@ internal sealed class AtsPythonCodeGenerator : ICodeGenerator
         foreach (var param in userParams)
         {
             var paramName = GetParamName(param);
-            if (param.IsOptional || param.IsNullable)
+            if (param.IsOptional)
             {
                 sb.AppendLine(CultureInfo.InvariantCulture, $"    if {paramName} is not None:");
                 sb.AppendLine(CultureInfo.InvariantCulture, $"        rpc_args['{param.Name}'] = {paramName}");

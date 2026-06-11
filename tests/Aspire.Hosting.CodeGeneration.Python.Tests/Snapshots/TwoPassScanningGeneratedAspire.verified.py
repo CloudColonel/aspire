@@ -1559,14 +1559,14 @@ WaitBehavior = typing.Literal["WaitOnResourceUnavailable", "StopOnResourceUnavai
 
 
 class DockerfileBaseImageParameters(typing.TypedDict, total=False):
-    build_image: str
-    runtime_image: str
+    build_image: str | None
+    runtime_image: str | None
 
 
 class RequiredCommandValidationParameters(typing.TypedDict, total=False):
     command: typing.Required[str]
     validation_callback: typing.Required[typing.Callable[[RequiredCommandValidationContext], RequiredCommandValidationResult]]
-    help_link: str
+    help_link: str | None
 
 
 class CommandParameters(typing.TypedDict, total=False):
@@ -1584,7 +1584,7 @@ class ProcessCommandFactoryParameters(typing.TypedDict, total=False):
 
 
 class HiddenOnCompletionParameters(typing.TypedDict, total=False):
-    exit_code: int
+    exit_code: int | None
     exit_codes: typing.Iterable[int]
 
 
@@ -1594,11 +1594,11 @@ class PipelineStepFactoryParameters(typing.TypedDict, total=False):
     depends_on: typing.Iterable[str]
     required_by: typing.Iterable[str]
     tags: typing.Iterable[str]
-    description: str
+    description: str | None
 
 
 class OptionalStringParameters(typing.TypedDict, total=False):
-    value: str
+    value: str | None
     enabled: bool
 
 
@@ -1612,7 +1612,7 @@ class MergeLoggingParameters(typing.TypedDict, total=False):
     log_level: typing.Required[str]
     log_path: str
     enable_console: bool
-    max_files: int
+    max_files: int | None
 
 
 class MergeRouteParameters(typing.TypedDict, total=False):
@@ -1631,18 +1631,18 @@ class BindMountParameters(typing.TypedDict, total=False):
 
 class DockerfileParameters(typing.TypedDict, total=False):
     context_path: typing.Required[str]
-    dockerfile_path: str
-    stage: str
+    dockerfile_path: str | None
+    stage: str | None
 
 
 class DockerfileFactoryParameters(typing.TypedDict, total=False):
     context_path: typing.Required[str]
     dockerfile_factory: typing.Required[typing.Callable[[DockerfileFactoryContext], str]]
-    stage: str
+    stage: str | None
 
 
 class ContainerCertificatePathsParameters(typing.TypedDict, total=False):
-    custom_certificates_destination: str
+    custom_certificates_destination: str | None
     default_certificate_bundle_paths: typing.Iterable[str]
     default_certificate_dir_paths: typing.Iterable[str]
 
@@ -1662,19 +1662,19 @@ class ContainerFilesCallbackParameters(typing.TypedDict, total=False):
 class DockerfileBuilderParameters(typing.TypedDict, total=False):
     context_path: typing.Required[str]
     callback: typing.Required[typing.Callable[[DockerfileBuilderCallbackContext], None]]
-    stage: str
+    stage: str | None
 
 
 class McpServerParameters(typing.TypedDict, total=False):
-    path: str
-    endpoint_name: str
+    path: str | None
+    endpoint_name: str | None
 
 
 class ReferenceParameters(typing.TypedDict, total=False):
     source: typing.Required[AbstractResource | EndpointReference | str]
-    connection_name: str
+    connection_name: str | None
     optional: bool
-    name: str
+    name: str | None
 
 
 class EndpointCallbackParameters(typing.TypedDict, total=False):
@@ -1685,47 +1685,47 @@ class EndpointCallbackParameters(typing.TypedDict, total=False):
 
 class HttpEndpointCallbackParameters(typing.TypedDict, total=False):
     callback: typing.Required[typing.Callable[[EndpointUpdateContext], None]]
-    name: str
+    name: str | None
     create_if_not_exists: bool
 
 
 class HttpsEndpointCallbackParameters(typing.TypedDict, total=False):
     callback: typing.Required[typing.Callable[[EndpointUpdateContext], None]]
-    name: str
+    name: str | None
     create_if_not_exists: bool
 
 
 class EndpointParameters(typing.TypedDict, total=False):
-    port: int
-    target_port: int
-    scheme: str
-    name: str
-    env: str
-    is_proxied: bool
-    is_external: bool
-    protocol: ProtocolType
+    port: int | None
+    target_port: int | None
+    scheme: str | None
+    name: str | None
+    env: str | None
+    is_proxied: bool | None
+    is_external: bool | None
+    protocol: ProtocolType | None
 
 
 class HttpEndpointParameters(typing.TypedDict, total=False):
-    port: int
-    target_port: int
-    name: str
-    env: str
-    is_proxied: bool
+    port: int | None
+    target_port: int | None
+    name: str | None
+    env: str | None
+    is_proxied: bool | None
 
 
 class HttpsEndpointParameters(typing.TypedDict, total=False):
-    port: int
-    target_port: int
-    name: str
-    env: str
-    is_proxied: bool
+    port: int | None
+    target_port: int | None
+    name: str | None
+    env: str | None
+    is_proxied: bool | None
 
 
 class HttpHealthCheckParameters(typing.TypedDict, total=False):
-    path: str
-    status_code: int
-    endpoint_name: str
+    path: str | None
+    status_code: int | None
+    endpoint_name: str | None
 
 
 class HttpCommandParameters(typing.TypedDict, total=False):
@@ -1736,23 +1736,23 @@ class HttpCommandParameters(typing.TypedDict, total=False):
 
 class HttpProbeParameters(typing.TypedDict, total=False):
     probe_type: typing.Required[ProbeType]
-    path: str
-    initial_delay_seconds: int
-    period_seconds: int
-    timeout_seconds: int
-    failure_threshold: int
-    success_threshold: int
-    endpoint_name: str
+    path: str | None
+    initial_delay_seconds: int | None
+    period_seconds: int | None
+    timeout_seconds: int | None
+    failure_threshold: int | None
+    success_threshold: int | None
+    endpoint_name: str | None
 
 
 class VolumeParameters(typing.TypedDict, total=False):
     target: typing.Required[str]
-    name: str
+    name: str | None
     is_read_only: bool
 
 
 class DataVolumeParameters(typing.TypedDict, total=False):
-    name: str
+    name: str | None
     is_read_only: bool
 
 # ============================================================================
@@ -2128,7 +2128,7 @@ class AbstractConfiguration:
         """The underlying object reference handle."""
         return self._handle
 
-    def get_config_value(self, key: str) -> str:
+    def get_config_value(self, key: str) -> str | None:
         """Gets a configuration value by key."""
         rpc_args: dict[str, typing.Any] = {'configuration': self._handle}
         rpc_args['key'] = key
@@ -2138,7 +2138,7 @@ class AbstractConfiguration:
         )
         return result
 
-    def get_connection_string(self, name: str) -> str:
+    def get_connection_string(self, name: str) -> str | None:
         """Gets a connection string by name."""
         rpc_args: dict[str, typing.Any] = {'configuration': self._handle}
         rpc_args['name'] = name
@@ -2993,7 +2993,7 @@ class AbstractInteractionService:
         )
         return typing.cast(BoolInteractionResult, result)
 
-    def prompt_input(self, title: str, message: str, input: InteractionInputBuilder, *, options: InteractionInputsDialogOptions | None = None, timeout: int | None = None) -> InputInteractionResult:
+    def prompt_input(self, title: str, message: str | None, input: InteractionInputBuilder, *, options: InteractionInputsDialogOptions | None = None, timeout: int | None = None) -> InputInteractionResult:
         """Prompts the user for a single input."""
         rpc_args: dict[str, typing.Any] = {'interactionService': self._handle}
         rpc_args['title'] = title
@@ -3009,7 +3009,7 @@ class AbstractInteractionService:
         )
         return typing.cast(InputInteractionResult, result)
 
-    def prompt_inputs(self, title: str, message: str, inputs: typing.Iterable[InteractionInputBuilder], *, options: InteractionInputsDialogOptions | None = None, timeout: int | None = None) -> InputsInteractionResult:
+    def prompt_inputs(self, title: str, message: str | None, inputs: typing.Iterable[InteractionInputBuilder], *, options: InteractionInputsDialogOptions | None = None, timeout: int | None = None) -> InputsInteractionResult:
         """Prompts the user for multiple inputs."""
         rpc_args: dict[str, typing.Any] = {'interactionService': self._handle}
         rpc_args['title'] = title
@@ -4881,7 +4881,7 @@ class EndpointReference:
         )
         return typing.cast(str, result)
 
-    def get_value(self, *, timeout: int | None = None) -> str:
+    def get_value(self, *, timeout: int | None = None) -> str | None:
         """Gets the URL of the endpoint asynchronously. Waits for the endpoint to be allocated if necessary."""
         rpc_args: dict[str, typing.Any] = {'context': self._handle}
         if timeout is not None:
@@ -5724,7 +5724,7 @@ class InteractionInputBuilder:
         )
         return typing.cast(InteractionInputBuilder, result)
 
-    def with_value(self, value: str) -> InteractionInputBuilder:
+    def with_value(self, value: str | None) -> InteractionInputBuilder:
         """Sets the value of the input."""
         rpc_args: dict[str, typing.Any] = {'context': self._handle}
         rpc_args['value'] = value
@@ -5866,7 +5866,7 @@ class InteractionLoadingInput:
             rpc_args
         )
 
-    def set_value(self, value: str) -> None:
+    def set_value(self, value: str | None) -> None:
         """Sets the value of the input."""
         rpc_args: dict[str, typing.Any] = {'context': self._handle}
         rpc_args['value'] = value
@@ -6421,7 +6421,7 @@ class ReferenceExpressionBuilder:
             rpc_args
         )
 
-    def append_formatted(self, value: str, *, format: str | None = None) -> None:
+    def append_formatted(self, value: str | None, *, format: str | None = None) -> None:
         """Appends a formatted value to the expression."""
         rpc_args: dict[str, typing.Any] = {'context': self._handle}
         rpc_args['value'] = value
@@ -7529,7 +7529,7 @@ class AbstractResourceWithEndpoints(AbstractResource):
     """Abstract base class for AbstractResourceWithEndpoints interface."""
 
     @abc.abstractmethod
-    def with_mcp_server(self, *, path: str = "/mcp", endpoint_name: str | None = None) -> typing.Self:
+    def with_mcp_server(self, *, path: str | None = "/mcp", endpoint_name: str | None = None) -> typing.Self:
         """Marks the resource as hosting a Model Context Protocol (MCP) server on the specified endpoint."""
 
     @abc.abstractmethod
@@ -7682,14 +7682,14 @@ class _BaseResourceKwargs(typing.TypedDict, total=False):
 
     container_registry: AbstractResource
     dockerfile_base_image: DockerfileBaseImageParameters | typing.Literal[True]
-    required_command: str | tuple[str, str]
+    required_command: str | tuple[str, str | None]
     required_command_validation: tuple[str, typing.Callable[[RequiredCommandValidationContext], RequiredCommandValidationResult]] | RequiredCommandValidationParameters
     session_lifetime: typing.Literal[True]
     persistent_lifetime: typing.Literal[True]
     lifetime_of: AbstractResource
     parent_process_lifetime: int
     urls: typing.Callable[[ResourceUrlsCallbackContext], None]
-    url: str | ReferenceExpression | tuple[str | ReferenceExpression, str]
+    url: str | ReferenceExpression | tuple[str | ReferenceExpression, str | None]
     url_for_endpoint: tuple[str, typing.Callable[[ResourceUrlAnnotation], None]]
     exclude_from_manifest: typing.Literal[True]
     explicit_start: typing.Literal[True]
@@ -8401,13 +8401,13 @@ class _BaseResource(AbstractResource):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["command"] = typing.cast(str, _required_command)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withRequiredCommand', rpc_args))
-            elif _validate_tuple_types(_required_command, (str, str)):
+            elif _validate_tuple_types(_required_command, (str, str | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["command"] = typing.cast(tuple[str, str], _required_command)[0]
-                rpc_args["helpLink"] = typing.cast(tuple[str, str], _required_command)[1]
+                rpc_args["command"] = typing.cast(tuple[str, str | None], _required_command)[0]
+                rpc_args["helpLink"] = typing.cast(tuple[str, str | None], _required_command)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withRequiredCommand', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'required_command'. Expected: str or (str, str)")
+                raise TypeError("Invalid type for option 'required_command'. Expected: str or (str, str | None)")
         if _required_command_validation := kwargs.pop("required_command_validation", None):
             if _validate_tuple_types(_required_command_validation, (str, typing.Callable[[RequiredCommandValidationContext], RequiredCommandValidationResult])):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -8460,13 +8460,13 @@ class _BaseResource(AbstractResource):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["url"] = typing.cast(str | ReferenceExpression, _url)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withUrl', rpc_args))
-            elif _validate_tuple_types(_url, (str | ReferenceExpression, str)):
+            elif _validate_tuple_types(_url, (str | ReferenceExpression, str | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["url"] = typing.cast(tuple[str | ReferenceExpression, str], _url)[0]
-                rpc_args["displayText"] = typing.cast(tuple[str | ReferenceExpression, str], _url)[1]
+                rpc_args["url"] = typing.cast(tuple[str | ReferenceExpression, str | None], _url)[0]
+                rpc_args["displayText"] = typing.cast(tuple[str | ReferenceExpression, str | None], _url)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withUrl', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'url'. Expected: str | ReferenceExpression or (str | ReferenceExpression, str)")
+                raise TypeError("Invalid type for option 'url'. Expected: str | ReferenceExpression or (str | ReferenceExpression, str | None)")
         if _url_for_endpoint := kwargs.pop("url_for_endpoint", None):
             if _validate_tuple_types(_url_for_endpoint, (str, typing.Callable[[ResourceUrlAnnotation], None])):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -8849,8 +8849,8 @@ class ContainerResourceKwargs(_BaseResourceKwargs, total=False):
     bind_mount: tuple[str, str] | BindMountParameters
     entrypoint: str
     image_tag: str
-    image_registry: str
-    image: str | tuple[str, str]
+    image_registry: str | None
+    image: str | tuple[str, str | None]
     image_sha256: str
     container_runtime_args: typing.Iterable[str]
     lifetime: ContainerLifetime
@@ -8867,7 +8867,7 @@ class ContainerResourceKwargs(_BaseResourceKwargs, total=False):
     dockerfile_builder: tuple[str, typing.Callable[[DockerfileBuilderCallbackContext], None]] | DockerfileBuilderParameters
     container_network_alias: str
     mcp_server: McpServerParameters | typing.Literal[True]
-    otlp_exporter: OtlpProtocol | typing.Literal[True]
+    otlp_exporter: OtlpProtocol | None | typing.Literal[True]
     publish_as_connection_string: typing.Literal[True]
     env: tuple[str, str | ReferenceExpression | EndpointReference | ParameterResource | ExternalServiceResource | AbstractResourceWithConnectionString | AbstractExpressionValue]
     env_callback: typing.Callable[[EnvironmentCallbackContext], None]
@@ -8884,8 +8884,8 @@ class ContainerResourceKwargs(_BaseResourceKwargs, total=False):
     https_endpoint: HttpsEndpointParameters | typing.Literal[True]
     external_http_endpoints: typing.Literal[True]
     as_http2_service: typing.Literal[True]
-    wait_for: AbstractResource | tuple[AbstractResource, WaitBehavior]
-    wait_for_start: AbstractResource | tuple[AbstractResource, WaitBehavior]
+    wait_for: AbstractResource | tuple[AbstractResource, WaitBehavior | None]
+    wait_for_start: AbstractResource | tuple[AbstractResource, WaitBehavior | None]
     wait_for_completion: AbstractResource | tuple[AbstractResource, int]
     http_health_check: HttpHealthCheckParameters | typing.Literal[True]
     http_command: tuple[str, str] | HttpCommandParameters
@@ -8946,7 +8946,7 @@ class ContainerResource(_BaseResource, AbstractResourceWithEnvironment, Abstract
         self._handle = self._wrap_builder(result)
         return self
 
-    def with_image_registry(self, registry: str) -> typing.Self:
+    def with_image_registry(self, registry: str | None) -> typing.Self:
         """Allows overriding the image registry on a container."""
         rpc_args: dict[str, typing.Any] = {'builder': self._handle}
         rpc_args['registry'] = registry
@@ -9157,7 +9157,7 @@ class ContainerResource(_BaseResource, AbstractResourceWithEnvironment, Abstract
         self._handle = self._wrap_builder(result)
         return self
 
-    def with_mcp_server(self, *, path: str = "/mcp", endpoint_name: str | None = None) -> typing.Self:
+    def with_mcp_server(self, *, path: str | None = "/mcp", endpoint_name: str | None = None) -> typing.Self:
         """Marks the resource as hosting a Model Context Protocol (MCP) server on the specified endpoint."""
         rpc_args: dict[str, typing.Any] = {'builder': self._handle}
         if path is not None:
@@ -9688,24 +9688,24 @@ class ContainerResource(_BaseResource, AbstractResourceWithEnvironment, Abstract
             else:
                 raise TypeError("Invalid type for option 'image_tag'. Expected: str")
         if _image_registry := kwargs.pop("image_registry", None):
-            if _validate_type(_image_registry, str):
+            if _validate_type(_image_registry, str | None):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["registry"] = typing.cast(str, _image_registry)
+                rpc_args["registry"] = typing.cast(str | None, _image_registry)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withImageRegistry', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'image_registry'. Expected: str")
+                raise TypeError("Invalid type for option 'image_registry'. Expected: str | None")
         if _image := kwargs.pop("image", None):
             if _validate_type(_image, str):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["image"] = typing.cast(str, _image)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withImage', rpc_args))
-            elif _validate_tuple_types(_image, (str, str)):
+            elif _validate_tuple_types(_image, (str, str | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["image"] = typing.cast(tuple[str, str], _image)[0]
-                rpc_args["tag"] = typing.cast(tuple[str, str], _image)[1]
+                rpc_args["image"] = typing.cast(tuple[str, str | None], _image)[0]
+                rpc_args["tag"] = typing.cast(tuple[str, str | None], _image)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withImage', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'image'. Expected: str or (str, str)")
+                raise TypeError("Invalid type for option 'image'. Expected: str or (str, str | None)")
         if _image_sha256 := kwargs.pop("image_sha256", None):
             if _validate_type(_image_sha256, str):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -9863,15 +9863,15 @@ class ContainerResource(_BaseResource, AbstractResourceWithEnvironment, Abstract
             else:
                 raise TypeError("Invalid type for option 'mcp_server'. Expected: McpServerParameters or Literal[True]")
         if _otlp_exporter := kwargs.pop("otlp_exporter", None):
-            if _validate_type(_otlp_exporter, OtlpProtocol):
+            if _validate_type(_otlp_exporter, OtlpProtocol | None):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["protocol"] = typing.cast(OtlpProtocol, _otlp_exporter)
+                rpc_args["protocol"] = typing.cast(OtlpProtocol | None, _otlp_exporter)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withOtlpExporter', rpc_args))
             elif _otlp_exporter is True:
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withOtlpExporter', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'otlp_exporter'. Expected: OtlpProtocol or Literal[True]")
+                raise TypeError("Invalid type for option 'otlp_exporter'. Expected: OtlpProtocol | None or Literal[True]")
         if _publish_as_connection_string := kwargs.pop("publish_as_connection_string", None):
             if _publish_as_connection_string is True:
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -10037,25 +10037,25 @@ class ContainerResource(_BaseResource, AbstractResourceWithEnvironment, Abstract
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["dependency"] = typing.cast(AbstractResource, _wait_for)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitFor', rpc_args))
-            elif _validate_tuple_types(_wait_for, (AbstractResource, WaitBehavior)):
+            elif _validate_tuple_types(_wait_for, (AbstractResource, WaitBehavior | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for)[0]
-                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for)[1]
+                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for)[0]
+                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitFor', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'wait_for'. Expected: AbstractResource or (AbstractResource, WaitBehavior)")
+                raise TypeError("Invalid type for option 'wait_for'. Expected: AbstractResource or (AbstractResource, WaitBehavior | None)")
         if _wait_for_start := kwargs.pop("wait_for_start", None):
             if _validate_type(_wait_for_start, AbstractResource):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["dependency"] = typing.cast(AbstractResource, _wait_for_start)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitForStart', rpc_args))
-            elif _validate_tuple_types(_wait_for_start, (AbstractResource, WaitBehavior)):
+            elif _validate_tuple_types(_wait_for_start, (AbstractResource, WaitBehavior | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for_start)[0]
-                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for_start)[1]
+                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for_start)[0]
+                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for_start)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitForStart', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'wait_for_start'. Expected: AbstractResource or (AbstractResource, WaitBehavior)")
+                raise TypeError("Invalid type for option 'wait_for_start'. Expected: AbstractResource or (AbstractResource, WaitBehavior | None)")
         if _wait_for_completion := kwargs.pop("wait_for_completion", None):
             if _validate_type(_wait_for_completion, AbstractResource):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -10218,7 +10218,7 @@ class ProjectResourceKwargs(_BaseResourceKwargs, total=False):
     """ProjectResource options."""
 
     mcp_server: McpServerParameters | typing.Literal[True]
-    otlp_exporter: OtlpProtocol | typing.Literal[True]
+    otlp_exporter: OtlpProtocol | None | typing.Literal[True]
     replicas: int
     disable_forwarded_headers: typing.Literal[True]
     publish_as_docker_file: typing.Callable[[ContainerResource], None] | typing.Literal[True]
@@ -10238,8 +10238,8 @@ class ProjectResourceKwargs(_BaseResourceKwargs, total=False):
     external_http_endpoints: typing.Literal[True]
     as_http2_service: typing.Literal[True]
     publish_with_container_files: tuple[AbstractResourceWithContainerFiles, str]
-    wait_for: AbstractResource | tuple[AbstractResource, WaitBehavior]
-    wait_for_start: AbstractResource | tuple[AbstractResource, WaitBehavior]
+    wait_for: AbstractResource | tuple[AbstractResource, WaitBehavior | None]
+    wait_for_start: AbstractResource | tuple[AbstractResource, WaitBehavior | None]
     wait_for_completion: AbstractResource | tuple[AbstractResource, int]
     http_health_check: HttpHealthCheckParameters | typing.Literal[True]
     http_command: tuple[str, str] | HttpCommandParameters
@@ -10264,7 +10264,7 @@ class ProjectResource(_BaseResource, AbstractResourceWithEnvironment, AbstractRe
     def __repr__(self) -> str:
         return "ProjectResource(handle={self._handle.handle_id})"
 
-    def with_mcp_server(self, *, path: str = "/mcp", endpoint_name: str | None = None) -> typing.Self:
+    def with_mcp_server(self, *, path: str | None = "/mcp", endpoint_name: str | None = None) -> typing.Self:
         """Marks the resource as hosting a Model Context Protocol (MCP) server on the specified endpoint."""
         rpc_args: dict[str, typing.Any] = {'builder': self._handle}
         if path is not None:
@@ -10809,15 +10809,15 @@ class ProjectResource(_BaseResource, AbstractResourceWithEnvironment, AbstractRe
             else:
                 raise TypeError("Invalid type for option 'mcp_server'. Expected: McpServerParameters or Literal[True]")
         if _otlp_exporter := kwargs.pop("otlp_exporter", None):
-            if _validate_type(_otlp_exporter, OtlpProtocol):
+            if _validate_type(_otlp_exporter, OtlpProtocol | None):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["protocol"] = typing.cast(OtlpProtocol, _otlp_exporter)
+                rpc_args["protocol"] = typing.cast(OtlpProtocol | None, _otlp_exporter)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withOtlpExporter', rpc_args))
             elif _otlp_exporter is True:
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withOtlpExporter', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'otlp_exporter'. Expected: OtlpProtocol or Literal[True]")
+                raise TypeError("Invalid type for option 'otlp_exporter'. Expected: OtlpProtocol | None or Literal[True]")
         if _replicas := kwargs.pop("replicas", None):
             if _validate_type(_replicas, int):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -11008,25 +11008,25 @@ class ProjectResource(_BaseResource, AbstractResourceWithEnvironment, AbstractRe
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["dependency"] = typing.cast(AbstractResource, _wait_for)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitFor', rpc_args))
-            elif _validate_tuple_types(_wait_for, (AbstractResource, WaitBehavior)):
+            elif _validate_tuple_types(_wait_for, (AbstractResource, WaitBehavior | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for)[0]
-                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for)[1]
+                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for)[0]
+                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitFor', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'wait_for'. Expected: AbstractResource or (AbstractResource, WaitBehavior)")
+                raise TypeError("Invalid type for option 'wait_for'. Expected: AbstractResource or (AbstractResource, WaitBehavior | None)")
         if _wait_for_start := kwargs.pop("wait_for_start", None):
             if _validate_type(_wait_for_start, AbstractResource):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["dependency"] = typing.cast(AbstractResource, _wait_for_start)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitForStart', rpc_args))
-            elif _validate_tuple_types(_wait_for_start, (AbstractResource, WaitBehavior)):
+            elif _validate_tuple_types(_wait_for_start, (AbstractResource, WaitBehavior | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for_start)[0]
-                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for_start)[1]
+                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for_start)[0]
+                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for_start)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitForStart', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'wait_for_start'. Expected: AbstractResource or (AbstractResource, WaitBehavior)")
+                raise TypeError("Invalid type for option 'wait_for_start'. Expected: AbstractResource or (AbstractResource, WaitBehavior | None)")
         if _wait_for_completion := kwargs.pop("wait_for_completion", None):
             if _validate_type(_wait_for_completion, AbstractResource):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -11200,7 +11200,7 @@ class ExecutableResourceKwargs(_BaseResourceKwargs, total=False):
     executable_command: str
     working_dir: str
     mcp_server: McpServerParameters | typing.Literal[True]
-    otlp_exporter: OtlpProtocol | typing.Literal[True]
+    otlp_exporter: OtlpProtocol | None | typing.Literal[True]
     env: tuple[str, str | ReferenceExpression | EndpointReference | ParameterResource | ExternalServiceResource | AbstractResourceWithConnectionString | AbstractExpressionValue]
     env_callback: typing.Callable[[EnvironmentCallbackContext], None]
     args: typing.Iterable[str]
@@ -11216,8 +11216,8 @@ class ExecutableResourceKwargs(_BaseResourceKwargs, total=False):
     https_endpoint: HttpsEndpointParameters | typing.Literal[True]
     external_http_endpoints: typing.Literal[True]
     as_http2_service: typing.Literal[True]
-    wait_for: AbstractResource | tuple[AbstractResource, WaitBehavior]
-    wait_for_start: AbstractResource | tuple[AbstractResource, WaitBehavior]
+    wait_for: AbstractResource | tuple[AbstractResource, WaitBehavior | None]
+    wait_for_start: AbstractResource | tuple[AbstractResource, WaitBehavior | None]
     wait_for_completion: AbstractResource | tuple[AbstractResource, int]
     http_health_check: HttpHealthCheckParameters | typing.Literal[True]
     http_command: tuple[str, str] | HttpCommandParameters
@@ -11274,7 +11274,7 @@ class ExecutableResource(_BaseResource, AbstractResourceWithEnvironment, Abstrac
         self._handle = self._wrap_builder(result)
         return self
 
-    def with_mcp_server(self, *, path: str = "/mcp", endpoint_name: str | None = None) -> typing.Self:
+    def with_mcp_server(self, *, path: str | None = "/mcp", endpoint_name: str | None = None) -> typing.Self:
         """Marks the resource as hosting a Model Context Protocol (MCP) server on the specified endpoint."""
         rpc_args: dict[str, typing.Any] = {'builder': self._handle}
         if path is not None:
@@ -11784,15 +11784,15 @@ class ExecutableResource(_BaseResource, AbstractResourceWithEnvironment, Abstrac
             else:
                 raise TypeError("Invalid type for option 'mcp_server'. Expected: McpServerParameters or Literal[True]")
         if _otlp_exporter := kwargs.pop("otlp_exporter", None):
-            if _validate_type(_otlp_exporter, OtlpProtocol):
+            if _validate_type(_otlp_exporter, OtlpProtocol | None):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["protocol"] = typing.cast(OtlpProtocol, _otlp_exporter)
+                rpc_args["protocol"] = typing.cast(OtlpProtocol | None, _otlp_exporter)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withOtlpExporter', rpc_args))
             elif _otlp_exporter is True:
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withOtlpExporter', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'otlp_exporter'. Expected: OtlpProtocol or Literal[True]")
+                raise TypeError("Invalid type for option 'otlp_exporter'. Expected: OtlpProtocol | None or Literal[True]")
         if _env := kwargs.pop("env", None):
             if _validate_tuple_types(_env, (str, str | ReferenceExpression | EndpointReference | ParameterResource | ExternalServiceResource | AbstractResourceWithConnectionString | AbstractExpressionValue)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -11952,25 +11952,25 @@ class ExecutableResource(_BaseResource, AbstractResourceWithEnvironment, Abstrac
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["dependency"] = typing.cast(AbstractResource, _wait_for)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitFor', rpc_args))
-            elif _validate_tuple_types(_wait_for, (AbstractResource, WaitBehavior)):
+            elif _validate_tuple_types(_wait_for, (AbstractResource, WaitBehavior | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for)[0]
-                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for)[1]
+                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for)[0]
+                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitFor', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'wait_for'. Expected: AbstractResource or (AbstractResource, WaitBehavior)")
+                raise TypeError("Invalid type for option 'wait_for'. Expected: AbstractResource or (AbstractResource, WaitBehavior | None)")
         if _wait_for_start := kwargs.pop("wait_for_start", None):
             if _validate_type(_wait_for_start, AbstractResource):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
                 rpc_args["dependency"] = typing.cast(AbstractResource, _wait_for_start)
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitForStart', rpc_args))
-            elif _validate_tuple_types(_wait_for_start, (AbstractResource, WaitBehavior)):
+            elif _validate_tuple_types(_wait_for_start, (AbstractResource, WaitBehavior | None)):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
-                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for_start)[0]
-                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior], _wait_for_start)[1]
+                rpc_args["dependency"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for_start)[0]
+                rpc_args["waitBehavior"] = typing.cast(tuple[AbstractResource, WaitBehavior | None], _wait_for_start)[1]
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/waitForStart', rpc_args))
             else:
-                raise TypeError("Invalid type for option 'wait_for_start'. Expected: AbstractResource or (AbstractResource, WaitBehavior)")
+                raise TypeError("Invalid type for option 'wait_for_start'. Expected: AbstractResource or (AbstractResource, WaitBehavior | None)")
         if _wait_for_completion := kwargs.pop("wait_for_completion", None):
             if _validate_type(_wait_for_completion, AbstractResource):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}
@@ -12285,6 +12285,8 @@ class ParameterResourceKwargs(_BaseResourceKwargs, total=False):
     """ParameterResource options."""
 
     description: str | tuple[str, bool]
+    optional: typing.Literal[True]
+    required: bool | typing.Literal[True]
     custom_input: ParameterCustomInputOptions
 
 class ParameterResource(_BaseResource, AbstractExpressionValue):
@@ -12306,6 +12308,28 @@ class ParameterResource(_BaseResource, AbstractExpressionValue):
         self._handle = self._wrap_builder(result)
         return self
 
+    def with_optional(self) -> typing.Self:
+        """Marks the parameter resource as optional."""
+        rpc_args: dict[str, typing.Any] = {'builder': self._handle}
+        result = self._client.invoke_capability(
+            'Aspire.Hosting/withOptional',
+            rpc_args,
+        )
+        self._handle = self._wrap_builder(result)
+        return self
+
+    def with_required(self, *, required: bool = True) -> typing.Self:
+        """Sets whether the parameter resource requires a value."""
+        rpc_args: dict[str, typing.Any] = {'builder': self._handle}
+        if required is not None:
+            rpc_args['required'] = required
+        result = self._client.invoke_capability(
+            'Aspire.Hosting/withRequired',
+            rpc_args,
+        )
+        self._handle = self._wrap_builder(result)
+        return self
+
     def with_custom_input(self, options: ParameterCustomInputOptions) -> typing.Self:
         """Sets a custom input for the parameter resource from a polyglot app host."""
         rpc_args: dict[str, typing.Any] = {'builder': self._handle}
@@ -12316,6 +12340,27 @@ class ParameterResource(_BaseResource, AbstractExpressionValue):
         )
         self._handle = self._wrap_builder(result)
         return self
+
+    def try_get_current_value(self) -> str | None:
+        """Gets the current value for this parameter without waiting for unresolved input."""
+        rpc_args: dict[str, typing.Any] = {'context': self._handle}
+        result = self._client.invoke_capability(
+            'Aspire.Hosting.ApplicationModel/ParameterResource.tryGetCurrentValue',
+            rpc_args,
+        )
+        return typing.cast(str | None, result)
+
+    def set_value(self, *, value: str | None = None, timeout: int | None = None) -> None:
+        """Sets or replaces the value for this parameter."""
+        rpc_args: dict[str, typing.Any] = {'context': self._handle}
+        if value is not None:
+            rpc_args['value'] = value
+        if timeout is not None:
+            rpc_args['cancellationToken'] = self._client.register_cancellation_token(timeout)
+        self._client.invoke_capability(
+            'Aspire.Hosting.ApplicationModel/ParameterResource.setValueAsync',
+            rpc_args
+        )
 
     def __init__(self, handle: Handle, client: AspireClient, **kwargs: typing.Unpack[ParameterResourceKwargs]) -> None:
         if _description := kwargs.pop("description", None):
@@ -12330,6 +12375,22 @@ class ParameterResource(_BaseResource, AbstractExpressionValue):
                 handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withDescription', rpc_args))
             else:
                 raise TypeError("Invalid type for option 'description'. Expected: str or (str, bool)")
+        if _optional := kwargs.pop("optional", None):
+            if _optional is True:
+                rpc_args: dict[str, typing.Any] = {"builder": handle}
+                handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withOptional', rpc_args))
+            else:
+                raise TypeError("Invalid type for option 'optional'. Expected: Literal[True]")
+        if _required := kwargs.pop("required", None):
+            if _validate_type(_required, bool):
+                rpc_args: dict[str, typing.Any] = {"builder": handle}
+                rpc_args["required"] = typing.cast(bool, _required)
+                handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withRequired', rpc_args))
+            elif _required is True:
+                rpc_args: dict[str, typing.Any] = {"builder": handle}
+                handle = self._wrap_builder(client.invoke_capability('Aspire.Hosting/withRequired', rpc_args))
+            else:
+                raise TypeError("Invalid type for option 'required'. Expected: bool or Literal[True]")
         if _custom_input := kwargs.pop("custom_input", None):
             if _validate_type(_custom_input, ParameterCustomInputOptions):
                 rpc_args: dict[str, typing.Any] = {"builder": handle}

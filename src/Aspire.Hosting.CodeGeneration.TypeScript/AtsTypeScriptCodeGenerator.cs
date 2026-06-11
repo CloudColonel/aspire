@@ -1404,7 +1404,13 @@ internal sealed class AtsTypeScriptCodeGenerator : ICodeGenerator
 
     /// <summary>
     /// Separates parameters into required and optional lists.
-    /// Required = not optional and not nullable.
+    /// Optional = the caller can omit the argument (the C# parameter has a default value).
+    /// Nullability is intentionally NOT considered here: a non-defaulted nullable parameter
+    /// (e.g. <c>string? registry</c>) is still positionally required - the caller must pass a
+    /// value (which may be null). Treating it as optional would bundle it into an options bag
+    /// or move it after required parameters, producing invalid TypeScript
+    /// (TS1016: a required parameter cannot follow an optional parameter). Nullability only
+    /// affects how the parameter type is rendered (e.g. <c>string | null</c>).
     /// </summary>
     private static (List<AtsParameterInfo> Required, List<AtsParameterInfo> Optional) SeparateParameters(
         IEnumerable<AtsParameterInfo> parameters)
@@ -1414,7 +1420,7 @@ internal sealed class AtsTypeScriptCodeGenerator : ICodeGenerator
 
         foreach (var param in parameters)
         {
-            if (param.IsOptional || param.IsNullable)
+            if (param.IsOptional)
             {
                 optional.Add(param);
             }
@@ -2132,7 +2138,9 @@ internal sealed class AtsTypeScriptCodeGenerator : ICodeGenerator
         foreach (var param in userParams)
         {
             var tsType = MapParameterToTypeScript(param);
-            var optional = param.IsOptional || param.IsNullable ? "?" : "";
+            // Only defaulted parameters are emitted as optional (?). A non-defaulted nullable
+            // parameter stays required so it cannot follow/precede other params incorrectly.
+            var optional = param.IsOptional ? "?" : "";
             internalParamDefs.Add($"{param.Name}{optional}: {tsType}");
         }
         var internalParamsString = string.Join(", ", internalParamDefs);
@@ -2845,7 +2853,8 @@ internal sealed class AtsTypeScriptCodeGenerator : ICodeGenerator
         foreach (var param in capability.Parameters)
         {
             var tsType = MapParameterToTypeScript(param);
-            var optional = param.IsOptional || param.IsNullable ? "?" : "";
+            // Only defaulted parameters are emitted as optional (?); nullability only affects the type.
+            var optional = param.IsOptional ? "?" : "";
             paramDefs.Add($"{param.Name}{optional}: {tsType}");
         }
 
@@ -4092,7 +4101,9 @@ internal sealed class AtsTypeScriptCodeGenerator : ICodeGenerator
         foreach (var param in userParams)
         {
             var tsType = MapParameterToTypeScript(param);
-            var optional = param.IsOptional || param.IsNullable ? "?" : "";
+            // Only defaulted parameters are emitted as optional (?). A non-defaulted nullable
+            // parameter stays required so it cannot follow/precede other params incorrectly.
+            var optional = param.IsOptional ? "?" : "";
             internalParamDefs.Add($"{param.Name}{optional}: {tsType}");
         }
         var internalParamsString = string.Join(", ", internalParamDefs);
