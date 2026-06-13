@@ -12,7 +12,7 @@ namespace Aspire.Cli.DotNet;
 /// <summary>
 /// Default implementation of <see cref="IDotNetSdkInstaller"/> that checks for dotnet on the system PATH.
 /// </summary>
-internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration configuration) : IDotNetSdkInstaller
+internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration configuration, IServiceProvider serviceProvider) : IDotNetSdkInstaller
 {
     /// <summary>
     /// The minimum .NET SDK version required for Aspire.
@@ -25,7 +25,7 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
         // Check for configuration override first
         var overrideVersion = configuration["overrideMinimumSdkVersion"];
         var minimumVersion = !string.IsNullOrEmpty(overrideVersion) ? overrideVersion : MinimumSdkVersion;
-        
+
         return CheckAsync(minimumVersion, cancellationToken);
     }
 
@@ -38,6 +38,11 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
             return true;
         }
 
+        // Resolve the dotnet executable path from the runtime selector if available.
+        // The runtime selector may have already validated a private SDK, in which case
+        // we should check using that dotnet executable rather than the system PATH.
+        var dotnetPath = GetDotNetExecutablePath();
+
         try
         {
             // Add --arch flag to ensure we only get SDKs that match the current architecture
@@ -48,7 +53,7 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
             {
                 StartInfo = new ProcessStartInfo
                 {
-                    FileName = "dotnet",
+                    FileName = dotnetPath,
                     Arguments = arguments,
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
@@ -105,6 +110,29 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
     {
         // Reserved for future implementation
         throw new NotImplementedException("SDK installation is not yet implemented.");
+    }
+
+    /// <summary>
+    /// Gets the dotnet executable path to use for SDK checks.
+    /// Uses the runtime selector's path if it has been initialized with a private or custom SDK,
+    /// otherwise falls back to the system "dotnet".
+    /// </summary>
+    private string GetDotNetExecutablePath()
+    {
+        try
+        {
+            var runtimeSelector = serviceProvider.GetService(typeof(IDotNetRuntimeSelector)) as IDotNetRuntimeSelector;
+            if (runtimeSelector is not null && runtimeSelector.Mode != DotNetRuntimeMode.System)
+            {
+                return runtimeSelector.DotNetExecutablePath;
+            }
+        }
+        catch
+        {
+            // If the runtime selector is not available, fall back to the system dotnet
+        }
+
+        return "dotnet";
     }
 
     /// <summary>
