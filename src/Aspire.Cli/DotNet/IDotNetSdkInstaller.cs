@@ -29,4 +29,11 @@ internal interface IDotNetSdkInstaller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A task representing the asynchronous operation.</returns>
     Task InstallAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Sets the dotnet executable path to use for SDK checks. This allows the SDK installer
+    /// to check a private or custom SDK installation rather than just the system PATH.
+    /// </summary>
+    /// <param name="dotnetExecutablePath">The path to the dotnet executable to use for checks.</param>
+    void SetDotNetExecutablePath(string dotnetExecutablePath);
 }

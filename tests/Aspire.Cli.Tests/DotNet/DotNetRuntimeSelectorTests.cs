@@ -146,6 +146,7 @@ public class DotNetRuntimeSelectorTests
     {
         public bool CheckResult { get; set; } = true;
         public string? LastCheckedVersion { get; private set; }
+        public string? DotNetExecutablePath { get; private set; }
 
         public Task<bool> CheckAsync(CancellationToken cancellationToken = default)
         {
@@ -161,6 +162,11 @@ public class DotNetRuntimeSelectorTests
         public Task InstallAsync(CancellationToken cancellationToken = default)
         {
             throw new NotImplementedException();
+        }
+
+        public void SetDotNetExecutablePath(string dotnetExecutablePath)
+        {
+            DotNetExecutablePath = dotnetExecutablePath;
         }
     }
 

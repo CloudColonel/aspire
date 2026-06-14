@@ -100,6 +100,10 @@ internal sealed class DotNetRuntimeSelector(
                 {
                     _mode = DotNetRuntimeMode.Custom;
                     _dotNetExecutablePath = customPath;
+
+                    // Update the SDK installer to use the custom SDK executable for subsequent checks
+                    sdkInstaller.SetDotNetExecutablePath(customPath);
+
                     return true;
                 }
                 logger.LogError("Custom dotnet path not found: {Path}", customPath);
@@ -182,11 +186,14 @@ internal sealed class DotNetRuntimeSelector(
         {
             _mode = DotNetRuntimeMode.Private;
             _dotNetExecutablePath = privateDotNetPath;
-            
+
+            // Update the SDK installer to use the private SDK executable for subsequent checks
+            sdkInstaller.SetDotNetExecutablePath(privateDotNetPath);
+
             // Set environment variables to isolate the private SDK
             _environmentVariables["DOTNET_ROOT"] = privateSdkPath;
             _environmentVariables["DOTNET_HOST_PATH"] = privateDotNetPath;
-            
+
             return true;
         }
 
@@ -218,11 +225,14 @@ internal sealed class DotNetRuntimeSelector(
         {
             _mode = DotNetRuntimeMode.Private;
             _dotNetExecutablePath = privateDotNetPath;
-            
+
+            // Update the SDK installer to use the private SDK executable for subsequent checks
+            sdkInstaller.SetDotNetExecutablePath(privateDotNetPath);
+
             // Set environment variables to isolate the private SDK
             _environmentVariables["DOTNET_ROOT"] = privateSdkPath;
             _environmentVariables["DOTNET_HOST_PATH"] = privateDotNetPath;
-            
+
             return true;
         }
 
@@ -242,14 +252,17 @@ internal sealed class DotNetRuntimeSelector(
             if (File.Exists(privateDotNetPath))
             {
                 console.MarkupLine($"[green]Successfully installed private .NET SDK to {privateSdkPath}[/]");
-                
+
                 _mode = DotNetRuntimeMode.Private;
                 _dotNetExecutablePath = privateDotNetPath;
-                
+
+                // Update the SDK installer to use the private SDK executable for subsequent checks
+                sdkInstaller.SetDotNetExecutablePath(privateDotNetPath);
+
                 // Set environment variables to isolate the private SDK
                 _environmentVariables["DOTNET_ROOT"] = privateSdkPath;
                 _environmentVariables["DOTNET_HOST_PATH"] = privateDotNetPath;
-                
+
                 return true;
             }
             else

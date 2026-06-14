@@ -10,6 +10,7 @@ internal sealed class TestDotNetSdkInstaller : IDotNetSdkInstaller
     public Func<CancellationToken, bool>? CheckAsyncCallback { get; set; }
     public Func<string, CancellationToken, bool>? CheckAsyncWithVersionCallback { get; set; }
     public Func<CancellationToken, Task>? InstallAsyncCallback { get; set; }
+    public string? DotNetExecutablePath { get; private set; }
 
     public Task<bool> CheckAsync(CancellationToken cancellationToken = default)
     {
@@ -30,5 +31,10 @@ internal sealed class TestDotNetSdkInstaller : IDotNetSdkInstaller
         return InstallAsyncCallback != null
             ? InstallAsyncCallback(cancellationToken)
             : throw new NotImplementedException();
+    }
+
+    public void SetDotNetExecutablePath(string dotnetExecutablePath)
+    {
+        DotNetExecutablePath = dotnetExecutablePath;
     }
 }
