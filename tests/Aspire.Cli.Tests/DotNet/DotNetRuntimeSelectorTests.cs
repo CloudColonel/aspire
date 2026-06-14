@@ -158,6 +158,12 @@ public class DotNetRuntimeSelectorTests
             return Task.FromResult(CheckResult);
         }
 
+        public Task<bool> CheckAsync(string dotNetExecutablePath, string minimumVersion, CancellationToken cancellationToken = default)
+        {
+            LastCheckedVersion = minimumVersion;
+            return Task.FromResult(CheckResult);
+        }
+
         public Task InstallAsync(CancellationToken cancellationToken = default)
         {
             throw new NotImplementedException();
