@@ -33,7 +33,7 @@ internal static class SdkInstallHelper
 
         // First, try to initialize the runtime selector (which may install a private SDK)
         var isInitialized = await runtimeSelector.InitializeAsync(cancellationToken);
-        
+
         if (!isInitialized)
         {
             var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
@@ -41,7 +41,15 @@ internal static class SdkInstallHelper
             return false;
         }
 
-        // Re-check the SDK after initialization
+        // When using a private or custom SDK, the runtime selector has already verified the SDK
+        // is available at the configured path. Calling sdkInstaller.CheckAsync() would incorrectly
+        // check the system PATH dotnet, which may not be installed.
+        if (runtimeSelector.Mode != DotNetRuntimeMode.System)
+        {
+            return true;
+        }
+
+        // For the system SDK, verify it is still available on the system PATH.
         var isSdkAvailable = await sdkInstaller.CheckAsync(cancellationToken);
 
         if (!isSdkAvailable)
