@@ -26,6 +26,7 @@ internal sealed class DotNetRuntimeSelector(
     private string? _dotNetExecutablePath;
     private DotNetRuntimeMode _mode = DotNetRuntimeMode.System;
     private readonly Dictionary<string, string> _environmentVariables = new();
+    private bool? _initializeResult;
 
     /// <inheritdoc />
     public string DotNetExecutablePath => _dotNetExecutablePath ?? "dotnet";
@@ -36,6 +37,11 @@ internal sealed class DotNetRuntimeSelector(
     /// <inheritdoc />
     public async Task<bool> InitializeAsync(CancellationToken cancellationToken = default)
     {
+        // Return cached result if already initialized to avoid re-prompting and redundant SDK checks.
+        if (_initializeResult.HasValue)
+        {
+            return _initializeResult.Value;
+        }
         // Check configuration first, then environment variables
         var disablePrivateSdk = configuration["ASPIRE_DISABLE_PRIVATE_SDK"] == "1" 
             || Environment.GetEnvironmentVariable("ASPIRE_DISABLE_PRIVATE_SDK") == "1";
@@ -64,23 +70,23 @@ internal sealed class DotNetRuntimeSelector(
                 {
                     _mode = DotNetRuntimeMode.System;
                     _dotNetExecutablePath = "dotnet";
-                    return true;
+                    return _initializeResult = true;
                 }
                 else if (!disablePrivateSdk)
                 {
                     // Fall back to private if system doesn't work
-                    return await TryInitializePrivateAsync(requiredVersion, cancellationToken);
+                    return _initializeResult = await TryInitializePrivateAsync(requiredVersion, cancellationToken);
                 }
                 else
                 {
                     logger.LogError("System .NET SDK {Version} not available and private SDK disabled", requiredVersion);
-                    return false;
+                    return _initializeResult = false;
                 }
 
             case DotNetRuntimeMode.Private:
                 if (!disablePrivateSdk)
                 {
-                    return await TryInitializePrivateAsync(requiredVersion, cancellationToken);
+                    return _initializeResult = await TryInitializePrivateAsync(requiredVersion, cancellationToken);
                 }
                 else
                 {
@@ -89,9 +95,9 @@ internal sealed class DotNetRuntimeSelector(
                     {
                         _mode = DotNetRuntimeMode.System;
                         _dotNetExecutablePath = "dotnet";
-                        return true;
+                        return _initializeResult = true;
                     }
-                    return false;
+                    return _initializeResult = false;
                 }
 
             case DotNetRuntimeMode.Custom:
@@ -100,13 +106,13 @@ internal sealed class DotNetRuntimeSelector(
                 {
                     _mode = DotNetRuntimeMode.Custom;
                     _dotNetExecutablePath = customPath;
-                    return true;
+                    return _initializeResult = true;
                 }
                 logger.LogError("Custom dotnet path not found: {Path}", customPath);
-                return false;
+                return _initializeResult = false;
 
             default:
-                return false;
+                return _initializeResult = false;
         }
     }
 

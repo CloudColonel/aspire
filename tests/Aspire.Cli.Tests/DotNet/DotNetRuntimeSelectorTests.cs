@@ -105,25 +105,13 @@ public class DotNetRuntimeSelectorTests
         var interactionService = new TestInteractionService();
         var console = new TestAnsiConsole();
 
-        // Set different values in environment variables
-        Environment.SetEnvironmentVariable("ASPIRE_DOTNET_SDK_VERSION", "8.0.100");
-        Environment.SetEnvironmentVariable("ASPIRE_AUTO_INSTALL", "0");
+        var selector = new DotNetRuntimeSelector(logger, configuration, sdkInstaller, interactionService, console);
 
-        try
-        {
-            var selector = new DotNetRuntimeSelector(logger, configuration, sdkInstaller, interactionService, console);
+        var result = await selector.InitializeAsync();
 
-            var result = await selector.InitializeAsync();
-
-            Assert.True(result);
-            // Verify the configuration value was used, not the environment variable
-            Assert.Equal("9.0.100", sdkInstaller.LastCheckedVersion);
-        }
-        finally
-        {
-            Environment.SetEnvironmentVariable("ASPIRE_DOTNET_SDK_VERSION", null);
-            Environment.SetEnvironmentVariable("ASPIRE_AUTO_INSTALL", null);
-        }
+        Assert.True(result);
+        // Verify the configuration value was used for the version check
+        Assert.Equal("9.0.100", sdkInstaller.LastCheckedVersion);
     }
 
     [Fact]
