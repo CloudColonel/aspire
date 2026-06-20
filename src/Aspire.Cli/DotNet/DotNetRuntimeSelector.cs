@@ -37,18 +37,18 @@ internal sealed class DotNetRuntimeSelector(
     public async Task<bool> InitializeAsync(CancellationToken cancellationToken = default)
     {
         // Check configuration first, then environment variables
-        var disablePrivateSdk = configuration["ASPIRE_DISABLE_PRIVATE_SDK"] == "1" 
+        var disablePrivateSdk = configuration["ASPIRE_DISABLE_PRIVATE_SDK"] == "1"
             || Environment.GetEnvironmentVariable("ASPIRE_DISABLE_PRIVATE_SDK") == "1";
         var overrideVersion = configuration["ASPIRE_DOTNET_SDK_VERSION"]
-            ?? Environment.GetEnvironmentVariable("ASPIRE_DOTNET_SDK_VERSION") 
+            ?? Environment.GetEnvironmentVariable("ASPIRE_DOTNET_SDK_VERSION")
             ?? configuration["overrideMinimumSdkVersion"];
-        
+
         // Load settings from ~/.aspire/settings.json
         var settings = await LoadSettingsAsync();
-        
+
         // Determine the required SDK version
-        var requiredVersion = overrideVersion 
-            ?? settings?.DotNet?.SdkVersion 
+        var requiredVersion = overrideVersion
+            ?? settings?.DotNet?.SdkVersion
             ?? DotNetSdkInstaller.MinimumSdkVersion;
 
         // Determine the preferred mode
@@ -62,8 +62,7 @@ internal sealed class DotNetRuntimeSelector(
             case DotNetRuntimeMode.System:
                 if (systemSdkAvailable)
                 {
-                    _mode = DotNetRuntimeMode.System;
-                    _dotNetExecutablePath = "dotnet";
+                    SetDotNetPath(DotNetRuntimeMode.System, "dotnet");
                     return true;
                 }
                 else if (!disablePrivateSdk)
@@ -87,8 +86,7 @@ internal sealed class DotNetRuntimeSelector(
                     logger.LogWarning("Private SDK requested but disabled by environment variable");
                     if (systemSdkAvailable)
                     {
-                        _mode = DotNetRuntimeMode.System;
-                        _dotNetExecutablePath = "dotnet";
+                        SetDotNetPath(DotNetRuntimeMode.System, "dotnet");
                         return true;
                     }
                     return false;
@@ -98,8 +96,7 @@ internal sealed class DotNetRuntimeSelector(
                 var customPath = settings?.DotNet?.CustomPath;
                 if (!string.IsNullOrEmpty(customPath) && File.Exists(customPath))
                 {
-                    _mode = DotNetRuntimeMode.Custom;
-                    _dotNetExecutablePath = customPath;
+                    SetDotNetPath(DotNetRuntimeMode.Custom, customPath);
                     return true;
                 }
                 logger.LogError("Custom dotnet path not found: {Path}", customPath);
@@ -116,16 +113,23 @@ internal sealed class DotNetRuntimeSelector(
         return new Dictionary<string, string>(_environmentVariables);
     }
 
+    private void SetDotNetPath(DotNetRuntimeMode mode, string dotnetPath)
+    {
+        _mode = mode;
+        _dotNetExecutablePath = dotnetPath;
+        sdkInstaller.SetDotNetExecutablePath(dotnetPath);
+    }
+
     private async Task<AspireSettings?> LoadSettingsAsync()
     {
         try
         {
             var aspireHome = configuration["ASPIRE_HOME"]
-                ?? Environment.GetEnvironmentVariable("ASPIRE_HOME") 
+                ?? Environment.GetEnvironmentVariable("ASPIRE_HOME")
                 ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".aspire");
-            
+
             var settingsPath = Path.Combine(aspireHome, "settings.json");
-            
+
             if (!File.Exists(settingsPath))
             {
                 return null;
@@ -166,12 +170,12 @@ internal sealed class DotNetRuntimeSelector(
     private async Task<bool> TryInitializePrivateAsync(string requiredVersion, CancellationToken cancellationToken)
     {
         var aspireHome = configuration["ASPIRE_HOME"]
-            ?? Environment.GetEnvironmentVariable("ASPIRE_HOME") 
+            ?? Environment.GetEnvironmentVariable("ASPIRE_HOME")
             ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".aspire");
-        
+
         var privateSdkPath = Path.Combine(aspireHome, "sdk", requiredVersion);
         var privateDotNetPath = Path.Combine(privateSdkPath, "dotnet");
-        
+
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
             privateDotNetPath += ".exe";
@@ -180,13 +184,12 @@ internal sealed class DotNetRuntimeSelector(
         // Check if private SDK already exists and works
         if (File.Exists(privateDotNetPath))
         {
-            _mode = DotNetRuntimeMode.Private;
-            _dotNetExecutablePath = privateDotNetPath;
-            
+            SetDotNetPath(DotNetRuntimeMode.Private, privateDotNetPath);
+
             // Set environment variables to isolate the private SDK
             _environmentVariables["DOTNET_ROOT"] = privateSdkPath;
             _environmentVariables["DOTNET_HOST_PATH"] = privateDotNetPath;
-            
+
             return true;
         }
 
@@ -198,12 +201,12 @@ internal sealed class DotNetRuntimeSelector(
     {
         var autoInstall = configuration["ASPIRE_AUTO_INSTALL"] == "1"
             || Environment.GetEnvironmentVariable("ASPIRE_AUTO_INSTALL") == "1";
-        
+
         if (!autoInstall)
         {
             console.MarkupLine($"[yellow]Required .NET SDK version {requiredVersion} is not available on the system PATH.[/]");
             console.MarkupLine($"[green]Would you like to install a private copy under ~/.aspire/sdk?[/]");
-            
+
             if (!await interactionService.ConfirmAsync("Install private .NET SDK?", defaultValue: false, cancellationToken))
             {
                 return false;
@@ -216,13 +219,12 @@ internal sealed class DotNetRuntimeSelector(
         // Check again if SDK was installed by another process while we were waiting for the lock
         if (File.Exists(privateDotNetPath))
         {
-            _mode = DotNetRuntimeMode.Private;
-            _dotNetExecutablePath = privateDotNetPath;
-            
+            SetDotNetPath(DotNetRuntimeMode.Private, privateDotNetPath);
+
             // Set environment variables to isolate the private SDK
             _environmentVariables["DOTNET_ROOT"] = privateSdkPath;
             _environmentVariables["DOTNET_HOST_PATH"] = privateDotNetPath;
-            
+
             return true;
         }
 
@@ -242,14 +244,13 @@ internal sealed class DotNetRuntimeSelector(
             if (File.Exists(privateDotNetPath))
             {
                 console.MarkupLine($"[green]Successfully installed private .NET SDK to {privateSdkPath}[/]");
-                
-                _mode = DotNetRuntimeMode.Private;
-                _dotNetExecutablePath = privateDotNetPath;
-                
+
+                SetDotNetPath(DotNetRuntimeMode.Private, privateDotNetPath);
+
                 // Set environment variables to isolate the private SDK
                 _environmentVariables["DOTNET_ROOT"] = privateSdkPath;
                 _environmentVariables["DOTNET_HOST_PATH"] = privateDotNetPath;
-                
+
                 return true;
             }
             else
@@ -272,10 +273,10 @@ internal sealed class DotNetRuntimeSelector(
         var scriptUrl = configuration["ASPIRE_DOTNET_INSTALL_SCRIPT_URL"]
             ?? Environment.GetEnvironmentVariable("ASPIRE_DOTNET_INSTALL_SCRIPT_URL");
         var isWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-        
+
         if (string.IsNullOrEmpty(scriptUrl))
         {
-            scriptUrl = isWindows 
+            scriptUrl = isWindows
                 ? "https://dot.net/v1/dotnet-install.ps1"
                 : "https://dot.net/v1/dotnet-install.sh";
         }
@@ -301,7 +302,7 @@ internal sealed class DotNetRuntimeSelector(
             : $"\"{scriptPath}\" --version {requiredVersion} --install-dir \"{installPath}\" --no-path";
 
         var executable = isWindows ? "powershell" : "bash";
-        
+
         var startInfo = new ProcessStartInfo
         {
             FileName = executable,
@@ -314,9 +315,9 @@ internal sealed class DotNetRuntimeSelector(
 
         using var process = new Process { StartInfo = startInfo };
         process.Start();
-        
+
         await process.WaitForExitAsync(cancellationToken);
-        
+
         if (process.ExitCode != 0)
         {
             var error = await process.StandardError.ReadToEndAsync(cancellationToken);

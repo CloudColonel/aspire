@@ -146,6 +146,7 @@ public class DotNetRuntimeSelectorTests
     {
         public bool CheckResult { get; set; } = true;
         public string? LastCheckedVersion { get; private set; }
+        public string? DotNetExecutablePathSet { get; private set; }
 
         public Task<bool> CheckAsync(CancellationToken cancellationToken = default)
         {
@@ -156,6 +157,11 @@ public class DotNetRuntimeSelectorTests
         {
             LastCheckedVersion = minimumVersion;
             return Task.FromResult(CheckResult);
+        }
+
+        public void SetDotNetExecutablePath(string dotnetExecutablePath)
+        {
+            DotNetExecutablePathSet = dotnetExecutablePath;
         }
 
         public Task InstallAsync(CancellationToken cancellationToken = default)
