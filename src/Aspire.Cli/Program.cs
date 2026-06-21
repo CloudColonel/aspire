@@ -117,9 +117,10 @@ public class Program
         builder.Services.AddSingleton<AspireCliTelemetry>();
         builder.Services.AddTransient<IDotNetCliRunner, DotNetCliRunner>();
         builder.Services.AddSingleton<IDotNetSdkInstaller, DotNetSdkInstaller>();
-        
+
         // .NET Runtime Selection and Process Launching
         builder.Services.AddSingleton<IDotNetRuntimeSelector, DotNetRuntimeSelector>();
+        builder.Services.AddSingleton(sp => new Lazy<IDotNetRuntimeSelector>(sp.GetRequiredService<IDotNetRuntimeSelector>));
         builder.Services.AddSingleton<IProcessLauncher, ProcessLauncher>();
         
         builder.Services.AddTransient<IAppHostBackchannel, AppHostBackchannel>();
