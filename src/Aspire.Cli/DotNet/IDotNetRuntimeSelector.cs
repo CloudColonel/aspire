@@ -19,7 +19,13 @@ internal interface IDotNetRuntimeSelector
     DotNetRuntimeMode Mode { get; }
 
     /// <summary>
+    /// Gets a value indicating whether <see cref="InitializeAsync"/> has been called and succeeded.
+    /// </summary>
+    bool IsInitialized { get; }
+
+    /// <summary>
     /// Initializes the runtime selector, potentially installing a private SDK if needed.
+    /// Subsequent calls return the cached result without repeating initialization.
     /// </summary>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>True if initialization succeeded, false otherwise.</returns>
