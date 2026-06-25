@@ -14,13 +14,15 @@ namespace Aspire.Cli.Utils;
 internal static class SdkInstallHelper
 {
     /// <summary>
-    /// Ensures that the .NET SDK is installed and available, attempting installation if needed.
+    /// Ensures that the .NET SDK is installed and available. When a private or custom SDK has
+    /// already been selected by the <see cref="IDotNetRuntimeSelector"/>, the system PATH check
+    /// is skipped because the SDK was already verified during runtime selector initialization.
     /// </summary>
     /// <param name="sdkInstaller">The SDK installer service.</param>
     /// <param name="interactionService">The interaction service for user communication.</param>
-    /// <param name="runtimeSelector">The runtime selector for managing private SDK installation.</param>
+    /// <param name="runtimeSelector">The runtime selector that has already been initialized.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>True if the SDK is available or was successfully installed, false otherwise.</returns>
+    /// <returns>True if the SDK is available, false otherwise.</returns>
     public static async Task<bool> EnsureSdkInstalledAsync(
         IDotNetSdkInstaller sdkInstaller,
         IInteractionService interactionService,
@@ -31,17 +33,16 @@ internal static class SdkInstallHelper
         ArgumentNullException.ThrowIfNull(interactionService);
         ArgumentNullException.ThrowIfNull(runtimeSelector);
 
-        // First, try to initialize the runtime selector (which may install a private SDK)
-        var isInitialized = await runtimeSelector.InitializeAsync(cancellationToken);
-        
-        if (!isInitialized)
+        // When the runtime selector is using a private or custom SDK, it has already verified
+        // that the SDK is available during InitializeAsync() (called from Program.Main).
+        // We do not call sdkInstaller.CheckAsync() in this case because that method checks the
+        // system PATH, which will not contain the private/custom SDK path.
+        if (runtimeSelector.Mode != DotNetRuntimeMode.System)
         {
-            var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
-            interactionService.DisplayError(sdkErrorMessage);
-            return false;
+            return true;
         }
 
-        // Re-check the SDK after initialization
+        // For the system SDK mode, verify the SDK is available on the system PATH.
         var isSdkAvailable = await sdkInstaller.CheckAsync(cancellationToken);
 
         if (!isSdkAvailable)
@@ -56,7 +57,7 @@ internal static class SdkInstallHelper
 
     /// <summary>
     /// Ensures that the .NET SDK is installed and available, displaying an error message if it's not.
-    /// This is the legacy method signature for backwards compatibility.
+    /// This overload checks only the system PATH and does not consider private SDK installations.
     /// </summary>
     /// <param name="sdkInstaller">The SDK installer service.</param>
     /// <param name="interactionService">The interaction service for user communication.</param>
