@@ -25,7 +25,7 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
         // Check for configuration override first
         var overrideVersion = configuration["overrideMinimumSdkVersion"];
         var minimumVersion = !string.IsNullOrEmpty(overrideVersion) ? overrideVersion : MinimumSdkVersion;
-        
+
         return CheckAsync(minimumVersion, cancellationToken);
     }
 
@@ -66,32 +66,7 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
                 return false;
             }
 
-            // Parse the minimum version requirement
-            if (!SemVersion.TryParse(minimumVersion, SemVersionStyles.Strict, out var minVersion))
-            {
-                return false;
-            }
-
-            // Parse each line of the output to find SDK versions
-            var lines = output.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
-            foreach (var line in lines)
-            {
-                // Each line is in format: "version [path]"
-                var spaceIndex = line.IndexOf(' ');
-                if (spaceIndex > 0)
-                {
-                    var versionString = line[..spaceIndex];
-                    if (SemVersion.TryParse(versionString, SemVersionStyles.Strict, out var sdkVersion))
-                    {
-                        if (SemVersion.ComparePrecedence(sdkVersion, minVersion) >= 0)
-                        {
-                            return true;
-                        }
-                    }
-                }
-            }
-
-            return false;
+            return ContainsSatisfyingVersion(output, minimumVersion);
         }
         catch
         {
@@ -121,5 +96,35 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
             Architecture.Arm => "arm",
             _ => "x64" // Default to x64 for unknown architectures
         };
+    }
+
+    private static bool ContainsSatisfyingVersion(string dotnetListSdksOutput, string minimumVersion)
+    {
+        // Parse the minimum version requirement
+        if (!SemVersion.TryParse(minimumVersion, SemVersionStyles.Strict, out var minVersion))
+        {
+            return false;
+        }
+
+        // Parse each line of the output to find SDK versions
+        var lines = dotnetListSdksOutput.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+        foreach (var line in lines)
+        {
+            // Each line is in format: "version [path]"
+            var spaceIndex = line.IndexOf(' ');
+            if (spaceIndex > 0)
+            {
+                var versionString = line[..spaceIndex];
+                if (SemVersion.TryParse(versionString, SemVersionStyles.Strict, out var sdkVersion))
+                {
+                    if (SemVersion.ComparePrecedence(sdkVersion, minVersion) >= 0)
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 }

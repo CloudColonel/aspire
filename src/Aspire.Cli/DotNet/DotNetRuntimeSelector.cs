@@ -26,6 +26,8 @@ internal sealed class DotNetRuntimeSelector(
     private string? _dotNetExecutablePath;
     private DotNetRuntimeMode _mode = DotNetRuntimeMode.System;
     private readonly Dictionary<string, string> _environmentVariables = new();
+    private bool _isInitialized;
+    private bool _initializationResult;
 
     /// <inheritdoc />
     public string DotNetExecutablePath => _dotNetExecutablePath ?? "dotnet";
@@ -36,19 +38,25 @@ internal sealed class DotNetRuntimeSelector(
     /// <inheritdoc />
     public async Task<bool> InitializeAsync(CancellationToken cancellationToken = default)
     {
+        // Return cached result if already initialized to avoid re-running the full initialization
+        if (_isInitialized)
+        {
+            return _initializationResult;
+        }
+
         // Check configuration first, then environment variables
-        var disablePrivateSdk = configuration["ASPIRE_DISABLE_PRIVATE_SDK"] == "1" 
+        var disablePrivateSdk = configuration["ASPIRE_DISABLE_PRIVATE_SDK"] == "1"
             || Environment.GetEnvironmentVariable("ASPIRE_DISABLE_PRIVATE_SDK") == "1";
         var overrideVersion = configuration["ASPIRE_DOTNET_SDK_VERSION"]
-            ?? Environment.GetEnvironmentVariable("ASPIRE_DOTNET_SDK_VERSION") 
+            ?? Environment.GetEnvironmentVariable("ASPIRE_DOTNET_SDK_VERSION")
             ?? configuration["overrideMinimumSdkVersion"];
-        
+
         // Load settings from ~/.aspire/settings.json
         var settings = await LoadSettingsAsync();
-        
+
         // Determine the required SDK version
-        var requiredVersion = overrideVersion 
-            ?? settings?.DotNet?.SdkVersion 
+        var requiredVersion = overrideVersion
+            ?? settings?.DotNet?.SdkVersion
             ?? DotNetSdkInstaller.MinimumSdkVersion;
 
         // Determine the preferred mode
@@ -57,6 +65,7 @@ internal sealed class DotNetRuntimeSelector(
         // Check if system SDK meets requirements
         var systemSdkAvailable = await sdkInstaller.CheckAsync(requiredVersion, cancellationToken);
 
+        bool result;
         switch (preferredMode)
         {
             case DotNetRuntimeMode.System:
@@ -64,23 +73,24 @@ internal sealed class DotNetRuntimeSelector(
                 {
                     _mode = DotNetRuntimeMode.System;
                     _dotNetExecutablePath = "dotnet";
-                    return true;
+                    result = true;
                 }
                 else if (!disablePrivateSdk)
                 {
                     // Fall back to private if system doesn't work
-                    return await TryInitializePrivateAsync(requiredVersion, cancellationToken);
+                    result = await TryInitializePrivateAsync(requiredVersion, cancellationToken);
                 }
                 else
                 {
                     logger.LogError("System .NET SDK {Version} not available and private SDK disabled", requiredVersion);
-                    return false;
+                    result = false;
                 }
+                break;
 
             case DotNetRuntimeMode.Private:
                 if (!disablePrivateSdk)
                 {
-                    return await TryInitializePrivateAsync(requiredVersion, cancellationToken);
+                    result = await TryInitializePrivateAsync(requiredVersion, cancellationToken);
                 }
                 else
                 {
@@ -89,10 +99,14 @@ internal sealed class DotNetRuntimeSelector(
                     {
                         _mode = DotNetRuntimeMode.System;
                         _dotNetExecutablePath = "dotnet";
-                        return true;
+                        result = true;
                     }
-                    return false;
+                    else
+                    {
+                        result = false;
+                    }
                 }
+                break;
 
             case DotNetRuntimeMode.Custom:
                 var customPath = settings?.DotNet?.CustomPath;
@@ -100,14 +114,23 @@ internal sealed class DotNetRuntimeSelector(
                 {
                     _mode = DotNetRuntimeMode.Custom;
                     _dotNetExecutablePath = customPath;
-                    return true;
+                    result = true;
                 }
-                logger.LogError("Custom dotnet path not found: {Path}", customPath);
-                return false;
+                else
+                {
+                    logger.LogError("Custom dotnet path not found: {Path}", customPath);
+                    result = false;
+                }
+                break;
 
             default:
-                return false;
+                result = false;
+                break;
         }
+
+        _isInitialized = true;
+        _initializationResult = result;
+        return result;
     }
 
     /// <inheritdoc />

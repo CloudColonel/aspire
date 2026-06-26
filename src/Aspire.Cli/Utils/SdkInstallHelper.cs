@@ -33,7 +33,7 @@ internal static class SdkInstallHelper
 
         // First, try to initialize the runtime selector (which may install a private SDK)
         var isInitialized = await runtimeSelector.InitializeAsync(cancellationToken);
-        
+
         if (!isInitialized)
         {
             var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
@@ -41,14 +41,18 @@ internal static class SdkInstallHelper
             return false;
         }
 
-        // Re-check the SDK after initialization
-        var isSdkAvailable = await sdkInstaller.CheckAsync(cancellationToken);
-
-        if (!isSdkAvailable)
+        // When using a private or custom runtime, the selector has already verified the SDK is present.
+        // Only perform an additional system check when using the system runtime.
+        if (runtimeSelector.Mode == DotNetRuntimeMode.System)
         {
-            var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
-            interactionService.DisplayError(sdkErrorMessage);
-            return false;
+            var isSdkAvailable = await sdkInstaller.CheckAsync(cancellationToken);
+
+            if (!isSdkAvailable)
+            {
+                var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
+                interactionService.DisplayError(sdkErrorMessage);
+                return false;
+            }
         }
 
         return true;
