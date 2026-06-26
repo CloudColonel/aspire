@@ -20,17 +20,17 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
     public const string MinimumSdkVersion = "9.0.302";
 
     /// <inheritdoc />
-    public Task<bool> CheckAsync(CancellationToken cancellationToken = default)
+    public Task<bool> CheckAsync(string dotnetPath, CancellationToken cancellationToken = default)
     {
         // Check for configuration override first
         var overrideVersion = configuration["overrideMinimumSdkVersion"];
         var minimumVersion = !string.IsNullOrEmpty(overrideVersion) ? overrideVersion : MinimumSdkVersion;
-        
-        return CheckAsync(minimumVersion, cancellationToken);
+
+        return CheckAsync(dotnetPath, minimumVersion, cancellationToken);
     }
 
     /// <inheritdoc />
-    public async Task<bool> CheckAsync(string minimumVersion, CancellationToken cancellationToken = default)
+    public async Task<bool> CheckAsync(string dotnetPath, string minimumVersion, CancellationToken cancellationToken = default)
     {
         if (!features.IsFeatureEnabled(KnownFeatures.MinimumSdkCheckEnabled, true))
         {
@@ -48,7 +48,7 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
             {
                 StartInfo = new ProcessStartInfo
                 {
-                    FileName = "dotnet",
+                    FileName = dotnetPath,
                     Arguments = arguments,
                     UseShellExecute = false,
                     RedirectStandardOutput = true,

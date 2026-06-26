@@ -147,12 +147,12 @@ public class DotNetRuntimeSelectorTests
         public bool CheckResult { get; set; } = true;
         public string? LastCheckedVersion { get; private set; }
 
-        public Task<bool> CheckAsync(CancellationToken cancellationToken = default)
+        public Task<bool> CheckAsync(string dotnetPath, CancellationToken cancellationToken = default)
         {
             return Task.FromResult(CheckResult);
         }
 
-        public Task<bool> CheckAsync(string minimumVersion, CancellationToken cancellationToken = default)
+        public Task<bool> CheckAsync(string dotnetPath, string minimumVersion, CancellationToken cancellationToken = default)
         {
             LastCheckedVersion = minimumVersion;
             return Task.FromResult(CheckResult);
