@@ -16,35 +16,23 @@ internal static class SdkInstallHelper
     /// <summary>
     /// Ensures that the .NET SDK is installed and available, attempting installation if needed.
     /// </summary>
-    /// <param name="sdkInstaller">The SDK installer service.</param>
-    /// <param name="interactionService">The interaction service for user communication.</param>
     /// <param name="runtimeSelector">The runtime selector for managing private SDK installation.</param>
+    /// <param name="interactionService">The interaction service for user communication.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>True if the SDK is available or was successfully installed, false otherwise.</returns>
     public static async Task<bool> EnsureSdkInstalledAsync(
-        IDotNetSdkInstaller sdkInstaller,
-        IInteractionService interactionService,
         IDotNetRuntimeSelector runtimeSelector,
+        IInteractionService interactionService,
         CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(sdkInstaller);
-        ArgumentNullException.ThrowIfNull(interactionService);
         ArgumentNullException.ThrowIfNull(runtimeSelector);
+        ArgumentNullException.ThrowIfNull(interactionService);
 
-        // First, try to initialize the runtime selector (which may install a private SDK)
+        // Initialize the runtime selector, which handles both system and private SDK scenarios.
+        // If initialization succeeds the SDK is available (system or private); no further check needed.
         var isInitialized = await runtimeSelector.InitializeAsync(cancellationToken);
-        
+
         if (!isInitialized)
-        {
-            var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
-            interactionService.DisplayError(sdkErrorMessage);
-            return false;
-        }
-
-        // Re-check the SDK after initialization
-        var isSdkAvailable = await sdkInstaller.CheckAsync(cancellationToken);
-
-        if (!isSdkAvailable)
         {
             var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
             interactionService.DisplayError(sdkErrorMessage);
