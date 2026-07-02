@@ -14,13 +14,15 @@ namespace Aspire.Cli.Utils;
 internal static class SdkInstallHelper
 {
     /// <summary>
-    /// Ensures that the .NET SDK is installed and available, attempting installation if needed.
+    /// Ensures that the .NET SDK is installed and available.
+    /// If the runtime selector has already been initialized (e.g. with a private SDK), that result is trusted.
+    /// Otherwise, falls back to checking for a system SDK.
     /// </summary>
     /// <param name="sdkInstaller">The SDK installer service.</param>
     /// <param name="interactionService">The interaction service for user communication.</param>
-    /// <param name="runtimeSelector">The runtime selector for managing private SDK installation.</param>
+    /// <param name="runtimeSelector">The runtime selector for managing SDK selection.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>True if the SDK is available or was successfully installed, false otherwise.</returns>
+    /// <returns>True if the SDK is available, false otherwise.</returns>
     public static async Task<bool> EnsureSdkInstalledAsync(
         IDotNetSdkInstaller sdkInstaller,
         IInteractionService interactionService,
@@ -31,17 +33,14 @@ internal static class SdkInstallHelper
         ArgumentNullException.ThrowIfNull(interactionService);
         ArgumentNullException.ThrowIfNull(runtimeSelector);
 
-        // First, try to initialize the runtime selector (which may install a private SDK)
-        var isInitialized = await runtimeSelector.InitializeAsync(cancellationToken);
-        
-        if (!isInitialized)
+        // If the runtime selector was already successfully initialized (e.g. with a private or custom SDK),
+        // trust that result and skip the system SDK check which would fail for non-system modes.
+        if (runtimeSelector.IsInitialized)
         {
-            var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
-            interactionService.DisplayError(sdkErrorMessage);
-            return false;
+            return true;
         }
 
-        // Re-check the SDK after initialization
+        // Runtime selector was not yet initialized or failed, fall back to checking the system SDK.
         var isSdkAvailable = await sdkInstaller.CheckAsync(cancellationToken);
 
         if (!isSdkAvailable)
@@ -56,7 +55,7 @@ internal static class SdkInstallHelper
 
     /// <summary>
     /// Ensures that the .NET SDK is installed and available, displaying an error message if it's not.
-    /// This is the legacy method signature for backwards compatibility.
+    /// This overload should only be used in contexts where a runtime selector is not available.
     /// </summary>
     /// <param name="sdkInstaller">The SDK installer service.</param>
     /// <param name="interactionService">The interaction service for user communication.</param>

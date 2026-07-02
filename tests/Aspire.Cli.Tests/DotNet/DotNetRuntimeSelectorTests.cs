@@ -26,6 +26,7 @@ public class DotNetRuntimeSelectorTests
 
         Assert.Equal(DotNetRuntimeMode.System, selector.Mode);
         Assert.Equal("dotnet", selector.DotNetExecutablePath);
+        Assert.False(selector.IsInitialized);
     }
 
     [Fact]
@@ -44,6 +45,7 @@ public class DotNetRuntimeSelectorTests
         Assert.True(result);
         Assert.Equal(DotNetRuntimeMode.System, selector.Mode);
         Assert.Equal("dotnet", selector.DotNetExecutablePath);
+        Assert.True(selector.IsInitialized);
     }
 
     [Fact]

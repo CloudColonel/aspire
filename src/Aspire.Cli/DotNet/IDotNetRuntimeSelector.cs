@@ -19,6 +19,11 @@ internal interface IDotNetRuntimeSelector
     DotNetRuntimeMode Mode { get; }
 
     /// <summary>
+    /// Gets whether the runtime selector has been successfully initialized.
+    /// </summary>
+    bool IsInitialized { get; }
+
+    /// <summary>
     /// Initializes the runtime selector, potentially installing a private SDK if needed.
     /// </summary>
     /// <param name="cancellationToken">Cancellation token.</param>

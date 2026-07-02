@@ -57,6 +57,7 @@ public class ProcessLauncherTests
     {
         public string DotNetExecutablePath { get; set; } = "dotnet";
         public DotNetRuntimeMode Mode { get; set; } = DotNetRuntimeMode.System;
+        public bool IsInitialized { get; set; } = false;
         public IDictionary<string, string> EnvironmentVariables { get; set; } = new Dictionary<string, string>();
 
         public Task<bool> InitializeAsync(CancellationToken cancellationToken = default)
