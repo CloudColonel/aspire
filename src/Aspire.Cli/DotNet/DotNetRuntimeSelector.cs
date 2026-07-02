@@ -55,7 +55,7 @@ internal sealed class DotNetRuntimeSelector(
         var preferredMode = DetermineModeFromSettings(settings, disablePrivateSdk);
 
         // Check if system SDK meets requirements
-        var systemSdkAvailable = await sdkInstaller.CheckAsync(requiredVersion, cancellationToken);
+        var systemSdkAvailable = await sdkInstaller.CheckAsync("dotnet", requiredVersion, cancellationToken);
 
         switch (preferredMode)
         {

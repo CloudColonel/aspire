@@ -15,6 +15,7 @@ internal static class SdkInstallHelper
 {
     /// <summary>
     /// Ensures that the .NET SDK is installed and available, attempting installation if needed.
+    /// Uses the runtime selector to determine the correct dotnet executable (system or private SDK).
     /// </summary>
     /// <param name="sdkInstaller">The SDK installer service.</param>
     /// <param name="interactionService">The interaction service for user communication.</param>
@@ -31,18 +32,11 @@ internal static class SdkInstallHelper
         ArgumentNullException.ThrowIfNull(interactionService);
         ArgumentNullException.ThrowIfNull(runtimeSelector);
 
-        // First, try to initialize the runtime selector (which may install a private SDK)
-        var isInitialized = await runtimeSelector.InitializeAsync(cancellationToken);
-        
-        if (!isInitialized)
-        {
-            var sdkErrorMessage = string.Format(CultureInfo.InvariantCulture, ErrorStrings.MininumSdkVersionMissing, DotNetSdkInstaller.MinimumSdkVersion);
-            interactionService.DisplayError(sdkErrorMessage);
-            return false;
-        }
-
-        // Re-check the SDK after initialization
-        var isSdkAvailable = await sdkInstaller.CheckAsync(cancellationToken);
+        // Check the SDK using the dotnet executable selected by the runtime selector.
+        // The runtime selector is a singleton initialized in Program.Main, so it already
+        // has the correct dotnet path (either system or private SDK).
+        // This correctly handles private SDK installs where dotnet is not on the system PATH.
+        var isSdkAvailable = await sdkInstaller.CheckAsync(runtimeSelector.DotNetExecutablePath, DotNetSdkInstaller.MinimumSdkVersion, cancellationToken);
 
         if (!isSdkAvailable)
         {
@@ -56,7 +50,7 @@ internal static class SdkInstallHelper
 
     /// <summary>
     /// Ensures that the .NET SDK is installed and available, displaying an error message if it's not.
-    /// This is the legacy method signature for backwards compatibility.
+    /// Checks the system PATH for the dotnet executable.
     /// </summary>
     /// <param name="sdkInstaller">The SDK installer service.</param>
     /// <param name="interactionService">The interaction service for user communication.</param>
@@ -70,7 +64,7 @@ internal static class SdkInstallHelper
         ArgumentNullException.ThrowIfNull(sdkInstaller);
         ArgumentNullException.ThrowIfNull(interactionService);
 
-        var isSdkAvailable = await sdkInstaller.CheckAsync(cancellationToken);
+        var isSdkAvailable = await sdkInstaller.CheckAsync("dotnet", DotNetSdkInstaller.MinimumSdkVersion, cancellationToken);
 
         if (!isSdkAvailable)
         {

@@ -4,7 +4,6 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Aspire.Cli.Configuration;
-using Microsoft.Extensions.Configuration;
 using Semver;
 
 namespace Aspire.Cli.DotNet;
@@ -12,7 +11,7 @@ namespace Aspire.Cli.DotNet;
 /// <summary>
 /// Default implementation of <see cref="IDotNetSdkInstaller"/> that checks for dotnet on the system PATH.
 /// </summary>
-internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration configuration) : IDotNetSdkInstaller
+internal sealed class DotNetSdkInstaller(IFeatures features) : IDotNetSdkInstaller
 {
     /// <summary>
     /// The minimum .NET SDK version required for Aspire.
@@ -20,17 +19,7 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
     public const string MinimumSdkVersion = "9.0.302";
 
     /// <inheritdoc />
-    public Task<bool> CheckAsync(CancellationToken cancellationToken = default)
-    {
-        // Check for configuration override first
-        var overrideVersion = configuration["overrideMinimumSdkVersion"];
-        var minimumVersion = !string.IsNullOrEmpty(overrideVersion) ? overrideVersion : MinimumSdkVersion;
-        
-        return CheckAsync(minimumVersion, cancellationToken);
-    }
-
-    /// <inheritdoc />
-    public async Task<bool> CheckAsync(string minimumVersion, CancellationToken cancellationToken = default)
+    public async Task<bool> CheckAsync(string dotnetExecutable, string minimumVersion, CancellationToken cancellationToken = default)
     {
         if (!features.IsFeatureEnabled(KnownFeatures.MinimumSdkCheckEnabled, true))
         {
@@ -48,7 +37,7 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
             {
                 StartInfo = new ProcessStartInfo
                 {
-                    FileName = "dotnet",
+                    FileName = dotnetExecutable,
                     Arguments = arguments,
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
