@@ -19,6 +19,12 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
     /// </summary>
     public const string MinimumSdkVersion = "9.0.302";
 
+    /// <summary>
+    /// Gets or sets the dotnet executable path to use for SDK checks.
+    /// Defaults to "dotnet" (system PATH). Can be overridden to use a private SDK installation.
+    /// </summary>
+    public string DotNetExecutablePath { get; set; } = "dotnet";
+
     /// <inheritdoc />
     public Task<bool> CheckAsync(CancellationToken cancellationToken = default)
     {
@@ -48,7 +54,7 @@ internal sealed class DotNetSdkInstaller(IFeatures features, IConfiguration conf
             {
                 StartInfo = new ProcessStartInfo
                 {
-                    FileName = "dotnet",
+                    FileName = DotNetExecutablePath,
                     Arguments = arguments,
                     UseShellExecute = false,
                     RedirectStandardOutput = true,

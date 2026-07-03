@@ -144,6 +144,7 @@ public class DotNetRuntimeSelectorTests
 
     private sealed class TestSdkInstaller : IDotNetSdkInstaller
     {
+        public string DotNetExecutablePath { get; set; } = "dotnet";
         public bool CheckResult { get; set; } = true;
         public string? LastCheckedVersion { get; private set; }
 

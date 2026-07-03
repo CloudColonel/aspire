@@ -9,6 +9,12 @@ namespace Aspire.Cli.DotNet;
 internal interface IDotNetSdkInstaller
 {
     /// <summary>
+    /// Gets or sets the dotnet executable path used for SDK checks.
+    /// Defaults to "dotnet" (system PATH). Can be updated to point to a private SDK installation.
+    /// </summary>
+    string DotNetExecutablePath { get; set; }
+
+    /// <summary>
     /// Checks if the .NET SDK is available on the system PATH.
     /// </summary>
     /// <param name="cancellationToken">Cancellation token.</param>

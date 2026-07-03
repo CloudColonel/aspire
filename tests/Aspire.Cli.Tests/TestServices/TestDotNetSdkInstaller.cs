@@ -7,6 +7,7 @@ namespace Aspire.Cli.Tests.TestServices;
 
 internal sealed class TestDotNetSdkInstaller : IDotNetSdkInstaller
 {
+    public string DotNetExecutablePath { get; set; } = "dotnet";
     public Func<CancellationToken, bool>? CheckAsyncCallback { get; set; }
     public Func<string, CancellationToken, bool>? CheckAsyncWithVersionCallback { get; set; }
     public Func<CancellationToken, Task>? InstallAsyncCallback { get; set; }
